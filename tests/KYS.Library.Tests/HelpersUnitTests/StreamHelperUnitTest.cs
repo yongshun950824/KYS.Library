@@ -1,7 +1,4 @@
-﻿using System;
-using System.IO;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Text;
 using KYS.Library.Helpers;
 using NUnit.Framework;
 
@@ -191,6 +188,37 @@ namespace KYS.Library.Tests.HelpersUnitTests
 
             // Assert
             Assert.IsFalse(result.IsSuccess);
+        }
+
+        [Test]
+        public void ToBase64_WithNullValue_ShouldReturnResultFailure()
+        {
+            // Arrange
+            Stream stream = null;
+
+            // Act
+            var result = StreamHelper.ToBase64(stream);
+
+            // Assert
+            Assert.IsFalse(result.IsSuccess);
+            Assert.AreEqual(DomainErrors.CannotBeNull("stream"), result.Error);
+        }
+
+        [Test]
+        public void ToBase64_WithStream_ShouldReturnBase64()
+        {
+            // Arrange
+            var value = "Hello World!";
+            var bytes = Encoding.UTF8.GetBytes(value);
+            var expectedBase64 = Convert.ToBase64String(bytes);
+            using var stream = new MemoryStream(bytes);
+
+            // Act
+            var result = StreamHelper.ToBase64(stream);
+
+            // Assert
+            Assert.IsTrue(result.IsSuccess);
+            Assert.AreEqual(expectedBase64, result.Value);
         }
 
         [Test]

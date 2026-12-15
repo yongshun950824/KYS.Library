@@ -1,8 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Globalization;
-using System.Linq;
 using System.Text.RegularExpressions;
 using CSharpFunctionalExtensions;
 using KYS.Library.Extensions;
@@ -188,7 +185,7 @@ namespace KYS.Library.Helpers
         {
             const string INVALID_FLATTEN_FORMAT_ERROR_MSG = "Invalid formatting option (flattenFormat): {0}.";
 
-            if (!Enum.IsDefined(typeof(FlattenFormat), flattenFormat))
+            if (!Enum.IsDefined(flattenFormat))
                 return Result.Failure(String.Format(INVALID_FLATTEN_FORMAT_ERROR_MSG, flattenFormat));
 
             return Result.Success();
