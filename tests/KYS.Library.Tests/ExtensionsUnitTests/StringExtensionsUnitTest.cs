@@ -1,17 +1,10 @@
 ﻿using KYS.Library.Extensions;
 using NUnit.Framework;
-using System;
 
 namespace KYS.Library.Tests.ExtensionsUnitTests
 {
     internal class StringExtensionsUnitTest
     {
-        [SetUp]
-        public void Setup()
-        {
-
-        }
-
         [Test]
         public void RemovePostFix_WithNull_ShouldReturnNull()
         {
@@ -205,6 +198,32 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
 
             // Assert
             Assert.AreEqual(expectedValue, actualValue);
+        }
+
+        [Test]
+        public void IsValidBase64_WithValidBase64_ShouldReturnTrue()
+        {
+            // Arrange
+            string input = "SGVsbG8gV29ybGQh"; // "Hello World!" in Base64
+
+            // Act
+            bool actualValue = StringExtensions.IsValidBase64(input);
+
+            // Assert
+            Assert.IsTrue(actualValue);
+        }
+
+        [Test]
+        public void IsValidBase64_WithInvalidBase64_ShouldReturnFalse()
+        {
+            // Arrange
+            string input = "InvalidBase64String";
+
+            // Act
+            bool actualValue = StringExtensions.IsValidBase64(input);
+
+            // Assert
+            Assert.IsFalse(actualValue);
         }
 
         [Test]

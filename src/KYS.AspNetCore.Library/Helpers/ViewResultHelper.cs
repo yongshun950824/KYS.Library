@@ -41,7 +41,7 @@ namespace KYS.AspNetCore.Library.Helpers
         {
             if (!response.IsSuccessStatusCode)
             {
-                var errorRespContentString = await response.Content.ReadAsStringAsync();
+                var errorRespContentString = await response.Content.ReadAsStringAsync(httpContext.RequestAborted);
 
                 return new ViewResult
                 {
@@ -58,7 +58,7 @@ namespace KYS.AspNetCore.Library.Helpers
                 };
             }
 
-            var respContentString = await response.Content.ReadAsStringAsync();
+            var respContentString = await response.Content.ReadAsStringAsync(httpContext.RequestAborted);
 
             return new ViewResult
             {
