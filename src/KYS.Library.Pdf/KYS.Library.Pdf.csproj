@@ -1,17 +1,13 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-	<Nullable>enable</Nullable>
-  </PropertyGroup>
-
-	<ItemGroup>
-		<PackageReference Include="CSharpFunctionalExtensions" />
-		<PackageReference Include="itext7" />
-		<PackageReference Include="itext7.pdfhtml" />
+  <ItemGroup>
+    <PackageReference Include="CSharpFunctionalExtensions" />
+    <PackageReference Include="itext7" />
+    <PackageReference Include="itext7.pdfhtml" />
   </ItemGroup>
 
-	<ItemGroup>
-	  <ProjectReference Include="..\KYS.Library\KYS.Library.csproj" />
-	</ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\KYS.Library\KYS.Library.csproj" />
+  </ItemGroup>
 
 </Project>

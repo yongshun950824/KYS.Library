@@ -1,8 +1,5 @@
-using System;
-using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
-using System.IO;
 using System.Text;
 using KYS.Library.Extensions;
 using KYS.Library.Helpers;
@@ -20,7 +17,7 @@ public class DataTableHelperUnitTest
         new Student {  Id = 2, Name = "Bob" }
     };
     private const char SEPARATOR = ';';
-    private string _csvFilePath;
+    private string _csvFilePath = null!;
 
     [SetUp]
     public void Setup()
@@ -190,7 +187,7 @@ public class DataTableHelperUnitTest
     public void ReadCSV_WithInvalidFilePath_ShouldReturnResultFailure()
     {
         // Act
-        var result = DataTableHelper.ReadCSV((string)null);
+        var result = DataTableHelper.ReadCSV((string)null!);
 
         // Assert
         Assert.IsFalse(result.IsSuccess);
@@ -215,7 +212,7 @@ public class DataTableHelperUnitTest
     public void ReadCSV_WithNullStream_ShouldReturnResultFailure()
     {
         // Act
-        var result = DataTableHelper.ReadCSV((Stream)null);
+        var result = DataTableHelper.ReadCSV((Stream)null!);
 
         // Assert
         Assert.IsFalse(result.IsSuccess);
@@ -242,6 +239,6 @@ public class DataTableHelperUnitTest
     private class Student
     {
         public int Id { get; set; }
-        public string Name { get; set; }
+        public string Name { get; set; } = null!;
     }
 }

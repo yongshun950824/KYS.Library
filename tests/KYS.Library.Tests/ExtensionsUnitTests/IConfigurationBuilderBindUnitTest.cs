@@ -1,17 +1,17 @@
-﻿using KYS.Library.Extensions;
+﻿using System;
+using System.Collections.Generic;
+using System.Globalization;
+using KYS.Library.Extensions;
 using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 using NUnit.Framework;
-using System;
-using System.Collections.Generic;
-using System.Globalization;
 
 namespace KYS.Library.Tests.ExtensionsUnitTests
 {
     internal class IConfigurationBuilderBindUnitTest
     {
-        private IConfiguration _configuration;
+        private IConfiguration _configuration = null!;
 
         private const string AppName = "AppName";
         private const string RetryCount = "RetryCount";
@@ -54,7 +54,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
             var configRoot = config.Build();
 
             // Assert
-            string newAppName = configRoot[AppName];
+            string newAppName = configRoot[AppName]!;
             int newRetryCount = int.Parse(configRoot[RetryCount] ?? "0");
 
             Assert.AreNotEqual(oldAppName, newAppName);
@@ -68,7 +68,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         public void Bind_WithObject_ShouldBindCorrectly()
         {
             // Arrange
-            var oldFeatures = _configuration.GetSection(Features).Get<FeaturesConfig>();
+            var oldFeatures = _configuration.GetSection(Features).Get<FeaturesConfig>()!;
 
             var configValue = new FeaturesConfig
             {
@@ -84,7 +84,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
             var configRoot = config.Build();
 
             // Assert
-            var newFeatures = configRoot.GetSection(Features).Get<FeaturesConfig>();
+            var newFeatures = configRoot.GetSection(Features).Get<FeaturesConfig>()!;
 
             Assert.AreNotEqual(oldFeatures.EnableLogging, newFeatures.EnableLogging);
             Assert.AreNotEqual(oldFeatures.MaxItems, newFeatures.MaxItems);
@@ -97,8 +97,6 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         public void Bind_WithArray_ShouldBindCorrectly()
         {
             // Arrange
-            var oldCultures = _configuration.GetSection(Cultures).Get<List<string>>();
-
             var configValue = new string[] { "en-US", "es-ES", "zh-CN" };
 
             // Act
@@ -109,7 +107,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
             var configRoot = config.Build();
 
             // Assert
-            var newCultures = configRoot.GetSection(Cultures).Get<List<string>>();
+            var newCultures = configRoot.GetSection(Cultures).Get<List<string>>()!;
 
             Assert.AreEqual(newCultures[0], configValue[0]);
             Assert.AreEqual(newCultures[1], configValue[1]);
@@ -120,7 +118,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         public void Bind_WithArrayOfObjects_ShouldBindCorrectly()
         {
             // Arrange
-            var oldUsers = _configuration.GetSection(Users).Get<List<UserConfig>>();
+            var oldUsers = _configuration.GetSection(Users).Get<List<UserConfig>>()!;
 
             var configValue = new UserConfig
             {
@@ -139,7 +137,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
             var configRoot = config.Build();
 
             // Assert
-            var newUsers = configRoot.GetSection(Users).Get<List<UserConfig>>();
+            var newUsers = configRoot.GetSection(Users).Get<List<UserConfig>>()!;
 
             Assert.AreEqual(oldUsers[0].Name, newUsers[0].Name);
             Assert.AreEqual(oldUsers[0].Age, newUsers[0].Age);
@@ -152,12 +150,12 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         public void Bind_WithArrayOfObjectsAndSetEmploymentInfo_ShouldBindCorrectly()
         {
             // Arrange
-            var oldUsers = _configuration.GetSection(Users).Get<List<UserConfig>>();
+            var oldUsers = _configuration.GetSection(Users).Get<List<UserConfig>>()!;
 
             var configValueForAlice = new EmploymentInfo
             {
-                JoinedDate = new DateTime(2025, 3, 1),
-                LastDate = new DateTime(2025, 6, 1),
+                JoinedDate = new DateTime(2025, 3, 1, 0, 0, 0, DateTimeKind.Unspecified),
+                LastDate = new DateTime(2025, 6, 1, 0, 0, 0, DateTimeKind.Unspecified),
                 Department = "HR",
                 EmploymentType = EmploymentType.PartTime,
                 Position = "Intern",
@@ -166,7 +164,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
 
             var configValueForBob = new EmploymentInfo
             {
-                JoinedDate = new DateTime(2025, 1, 1),
+                JoinedDate = new DateTime(2025, 1, 1, 0, 0, 0, DateTimeKind.Unspecified),
                 Department = "Tech",
                 EmploymentType = EmploymentType.Permanent,
                 Position = "Software Dev",
@@ -184,15 +182,8 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
             var configRoot = config.Build();
 
             // Assert
-            var newUsers = configRoot.GetSection(Users).Get<List<UserConfig>>();
+            var newUsers = configRoot.GetSection(Users).Get<List<UserConfig>>()!;
 
-            var settings = new JsonSerializerSettings
-            {
-                DateFormatHandling = DateFormatHandling.IsoDateFormat,
-                DateParseHandling = DateParseHandling.DateTime,
-                Culture = CultureInfo.InvariantCulture,
-                Converters = { new IsoDateTimeConverter() }
-            };
             Assert.AreEqual(
                 Helpers.SerializeJson(configValueForAlice),
                 Helpers.SerializeJson(newUsers[0].EmploymentInfo));
@@ -205,7 +196,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         public void Bind_WithArrayOfObjectsAndAddContacts_ShouldBindCorrectly()
         {
             // Arrange
-            var oldUsers = _configuration.GetSection(Users).Get<List<UserConfig>>();
+            var oldUsers = _configuration.GetSection(Users).Get<List<UserConfig>>()!;
 
             var configValue = new Contact
             {
@@ -224,7 +215,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
             var configRoot = config.Build();
 
             // Assert
-            var newUsers = configRoot.GetSection(Users).Get<List<UserConfig>>();
+            var newUsers = configRoot.GetSection(Users).Get<List<UserConfig>>()!;
 
             Assert.AreEqual(oldUsers[0].Name, newUsers[0].Name);
             Assert.AreEqual(oldUsers[0].Age, newUsers[0].Age);
@@ -242,16 +233,16 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
 
         private class UserConfig
         {
-            public string Name { get; set; }
+            public string Name { get; set; } = null!;
             public int Age { get; set; }
-            public List<Contact> Contacts { get; set; }
-            public EmploymentInfo EmploymentInfo { get; set; }
+            public List<Contact> Contacts { get; set; } = [];
+            public EmploymentInfo EmploymentInfo { get; set; } = null!;
         }
 
         private class Contact
         {
-            public string ContactNumber { get; set; }
-            public string ContactType { get; set; }
+            public string ContactNumber { get; set; } = null!;
+            public string ContactType { get; set; } = null!;
         }
 
         private class EmploymentInfo
@@ -260,8 +251,8 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
             public DateTime? LastDate { get; set; }
             public EmploymentType EmploymentType { get; set; }
             public decimal Salary { get; set; }
-            public string Position { get; set; }
-            public string Department { get; set; }
+            public string Position { get; set; } = null!;
+            public string Department { get; set; } = null!;
         }
 
         private enum EmploymentType

@@ -1,5 +1,4 @@
-﻿using System;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace KYS.Library.Validations
 {
@@ -33,8 +32,8 @@ namespace KYS.Library.Validations
         /// </summary>
         /// <param name="value">The value of the object to validate.</param>
         /// <returns><see langword="true"/> if the specified value is valid; otherwise, <see langword="false"/>.</returns>
-        public override bool IsValid(object value)
-            => value is bool
-                && (bool)value;
+        public override bool IsValid(object? value)
+            => value is bool v
+                && v;
     }
 }

@@ -1,5 +1,4 @@
-﻿using System;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace KYS.Library.Validations
 {
@@ -44,16 +43,16 @@ namespace KYS.Library.Validations
         /// <param name="value">The value of the object to validate.</param>
         /// <param name="validationContext">The <see cref="ValidationContext"/> instance.</param>
         /// <returns>The <see cref="ValidationResult"/> instance containing the result after validation.</returns>
-        protected override ValidationResult IsValid(object value, ValidationContext validationContext)
+        protected override ValidationResult IsValid(object? value, ValidationContext validationContext)
         {
-            ValidationResult validationResult = ValidationResult.Success;
+            ValidationResult validationResult = ValidationResult.Success!;
 
             // Using reflection to get a reference to the other property
-            var otherPropertyInfo = validationContext.ObjectType.GetProperty(this._otherPropertyName);
-            string referencePropertyValue = (string)otherPropertyInfo.GetValue(validationContext.ObjectInstance, null);
+            var otherPropertyInfo = validationContext.ObjectType.GetProperty(_otherPropertyName);
+            string? referencePropertyValue = (string?)otherPropertyInfo!.GetValue(validationContext.ObjectInstance, null);
 
-            if (String.Equals(_matchedValue, referencePropertyValue)
-                && String.IsNullOrEmpty((string)value))
+            if (string.Equals(_matchedValue, referencePropertyValue)
+                && string.IsNullOrEmpty((string?)value))
             {
                 validationResult = new ValidationResult(null);
             }

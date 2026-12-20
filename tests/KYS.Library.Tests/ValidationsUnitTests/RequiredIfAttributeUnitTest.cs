@@ -1,20 +1,11 @@
-﻿using KYS.Library.Validations;
+﻿using System.ComponentModel.DataAnnotations;
+using KYS.Library.Validations;
 using NUnit.Framework;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
 
 namespace KYS.Library.Tests.ValidationsUnitTests
 {
     internal class RequiredIfAttributeUnitTest
     {
-        [SetUp]
-        public void Setup()
-        {
-
-        }
-
         [Test]
         public void RequiredIfAttribute_WithNonMandatoryAndNullValue_ShouldPassValidation()
         {
@@ -124,20 +115,20 @@ namespace KYS.Library.Tests.ValidationsUnitTests
 
         private class RequiredIfModel
         {
-            public string IsRequired { get; set; }
+            public string IsRequired { get; set; } = null!;
 
             [RequiredIf(nameof(IsRequired), "true")]
-            public string Value { get; set; }
+            public string? Value { get; set; }
         }
 
         private class RequiredWithErrorMessageModel
         {
-            public string IsRequired { get; set; }
+            public string IsRequired { get; set; } = null!;
 
             [RequiredIf(otherPropertyName: nameof(IsRequired),
                 matchedValue: "true",
                 errorMessage: $"{nameof(Value)} is mandatory when {nameof(IsRequired)} is true.")]
-            public string Value { get; set; }
+            public string? Value { get; set; }
         }
     }
 }

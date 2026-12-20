@@ -1,8 +1,5 @@
-using System;
 using System.Collections;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
 using System.Reflection;
 using System.Resources;
 using CSharpFunctionalExtensions;
@@ -24,8 +21,8 @@ namespace KYS.Library.Services
         /// <param name="currentCulture">The <see cref="CultureInfo"/> instance represents the current culture.</param>
         /// <param name="cultures">The list of available <see cref="CultureInfo"/> instance(s).</param>
         private SingleResourceTranslator(Type resourceType,
-            CultureInfo currentCulture = null,
-            List<CultureInfo> cultures = null) : base(currentCulture, cultures)
+            CultureInfo? currentCulture = null,
+            List<CultureInfo>? cultures = null) : base(currentCulture, cultures)
         {
             _resourceManager = new ResourceManager(resourceType);
         }
@@ -39,8 +36,8 @@ namespace KYS.Library.Services
         /// <param name="cultures">The list of available <see cref="CultureInfo"/> instance(s).</param>
         private SingleResourceTranslator(string baseName,
             Assembly assembly,
-            CultureInfo currentCulture = null,
-            List<CultureInfo> cultures = null) : base(currentCulture, cultures)
+            CultureInfo? currentCulture = null,
+            List<CultureInfo>? cultures = null) : base(currentCulture, cultures)
         {
             _resourceManager = new ResourceManager(baseName, assembly);
         }
@@ -54,7 +51,7 @@ namespace KYS.Library.Services
         /// <param name="currentCulture">The <see cref="CultureInfo"/> instance represents the current culture.</param>
         /// <param name="cultures">The list of available <see cref="CultureInfo"/> instance(s).</param>
         /// <returns>A <see cref="Result{T}"/> containing the created translator instance.</returns>
-        public static Result<SingleResourceTranslator> Create(Type resourceType, CultureInfo currentCulture = null, List<CultureInfo> cultures = null)
+        public static Result<SingleResourceTranslator> Create(Type resourceType, CultureInfo? currentCulture = null, List<CultureInfo>? cultures = null)
         {
             var instance = new SingleResourceTranslator(resourceType, currentCulture, cultures);
 
@@ -71,8 +68,8 @@ namespace KYS.Library.Services
         /// <returns>A <see cref="Result{T}"/> containing the created translator instance.</returns>
         public static Result<SingleResourceTranslator> Create(string baseName,
             Assembly assembly,
-            CultureInfo currentCulture = null,
-            List<CultureInfo> cultures = null)
+            CultureInfo? currentCulture = null,
+            List<CultureInfo>? cultures = null)
         {
             var instance = new SingleResourceTranslator(baseName, assembly, currentCulture, cultures);
 
@@ -117,11 +114,11 @@ namespace KYS.Library.Services
 
         private Maybe<LanguageResources> LoadResources(ResourceManager resourceManager, CultureInfo culture)
         {
-            ResourceSet rs = resourceManager.GetResourceSet(culture, true, false);
+            ResourceSet? rs = resourceManager.GetResourceSet(culture, true, false);
             if (rs != null)
             {
                 var resource = rs.Cast<DictionaryEntry>()
-                    .ToDictionary(k => k.Key.ToString(), v => v.Value.ToString());
+                    .ToDictionary(k => k.Key.ToString()!, v => v.Value!.ToString()!);
 
                 return new LanguageResources
                 {

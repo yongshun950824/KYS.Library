@@ -1,7 +1,7 @@
-﻿using KYS.Library.Extensions;
+﻿using System.ComponentModel.DataAnnotations;
+using System.Reflection;
+using KYS.Library.Extensions;
 using KYS.Library.Helpers;
-using System;
-using System.ComponentModel.DataAnnotations;
 
 namespace KYS.Library.Validations
 {
@@ -31,16 +31,16 @@ namespace KYS.Library.Validations
     public class RequiredIfComparisonAttribute : ValidationAttribute
     {
         readonly string _otherPropertyName;
-        readonly object _matchedValue;
+        readonly object? _matchedValue;
         readonly CompareOperator.CompareOperatorConstants _operator = CompareOperator.CompareOperatorConstants.Equal;
-        readonly string _errorMessage;
+        readonly string? _errorMessage;
 
         /// <summary>
         /// Initialize new instance of <see cref="RequiredIfComparisonAttribute"/> class.
         /// </summary>
         /// <param name="otherPropertyName">The name of property which the property is used to obtain its value and compare with <see cref="matchedValue"/>.</param>
         /// <param name="matchedValue">The value which must be matched with the value of <see cref="otherPropertyName"/> to perform the validation.</param>
-        public RequiredIfComparisonAttribute(string otherPropertyName, object matchedValue) : base()
+        public RequiredIfComparisonAttribute(string otherPropertyName, object? matchedValue) : base()
         {
             _otherPropertyName = otherPropertyName;
             _matchedValue = matchedValue;
@@ -52,7 +52,7 @@ namespace KYS.Library.Validations
         /// <param name="otherPropertyName">The name of property which the property is used to obtain its value and compare with <see cref="matchedValue"/>.</param>
         /// <param name="matchedValue">The value which must be matched with the value of <see cref="otherPropertyName"/> to perform the validation.</param>
         /// <param name="errorMessage">The displayed error message when the validation fails.</param>
-        public RequiredIfComparisonAttribute(string otherPropertyName, object matchedValue, string errorMessage) : base(errorMessage)
+        public RequiredIfComparisonAttribute(string otherPropertyName, object? matchedValue, string errorMessage) : base(errorMessage)
         {
             _otherPropertyName = otherPropertyName;
             _matchedValue = matchedValue;
@@ -67,7 +67,7 @@ namespace KYS.Library.Validations
         /// <param name="operator">The <see cref="CompareOperator.CompareOperatorConstants"/> operator used to compare the values.</param>
         public RequiredIfComparisonAttribute(
             string otherPropertyName,
-            object matchedValue,
+            object? matchedValue,
             CompareOperator.CompareOperatorConstants @operator) : base()
         {
             _otherPropertyName = otherPropertyName;
@@ -84,7 +84,7 @@ namespace KYS.Library.Validations
         /// <param name="errorMessage">The displayed error message when the validation fails.</param>
         public RequiredIfComparisonAttribute(
             string otherPropertyName,
-            object matchedValue,
+            object? matchedValue,
             CompareOperator.CompareOperatorConstants @operator,
             string errorMessage) : base(errorMessage)
         {
@@ -101,36 +101,38 @@ namespace KYS.Library.Validations
         /// <param name="value">The value of the object to validate.</param>
         /// <param name="validationContext">The <see cref="ValidationContext"/> instance.</param>
         /// <returns>The <see cref="ValidationResult"/> instance containing the result after validation.</returns>
-        protected override ValidationResult IsValid(object value, ValidationContext validationContext)
+        protected override ValidationResult IsValid(object? value, ValidationContext validationContext)
         {
-            ValidationResult validationResult = ValidationResult.Success;
+            ValidationResult validationResult = ValidationResult.Success!;
 
             // Using reflection to get a reference to the other property
-            var otherPropertyInfo = validationContext.ObjectType.GetProperty(this._otherPropertyName);
-            Type otherPropertyType = otherPropertyInfo.PropertyType;
-
-            // Return Validation.Success for unmatched type
-            if (_matchedValue.GetType() != otherPropertyType)
+            var otherPropertyInfo = validationContext.ObjectType.GetProperty(_otherPropertyName);
+            if (otherPropertyInfo is null)
                 return validationResult;
 
-            var referencePropertyValue = Convert.ChangeType(otherPropertyInfo.GetValue(validationContext.ObjectInstance, null), otherPropertyType);
+            Type otherPropertyType = Nullable.GetUnderlyingType(otherPropertyInfo.PropertyType)
+                ?? otherPropertyInfo.PropertyType;
 
-            Func<IComparable, IComparable, bool> operatorFunc = CompareOperator.GetCompareOperatorFunc(_operator);
-            bool isValid = operatorFunc.Invoke((IComparable)referencePropertyValue, (IComparable)_matchedValue);
+            // Return Validation.Success for unmatched type.
+            if (_matchedValue is not null && _matchedValue.GetType() != otherPropertyType)
+                return validationResult;
 
+            bool isValid = Validate(validationContext, otherPropertyInfo);
             if (isValid)
             {
                 bool isNull = value == null;
-                bool isEmptyString = value is string str && String.IsNullOrEmpty(str);
+                bool isEmptyString = value is string str && string.IsNullOrEmpty(str);
                 bool isValueTypeWithDefault = value != null
                     && value.GetType().IsValueType
                     && value.Equals(Activator.CreateInstance(value.GetType()));
-                bool hasParameterlessConstructor = value?.GetType().GetConstructor(Type.EmptyTypes) != null;
+                bool hasParameterlessConstructor = value != null
+                    && value.GetType().GetConstructor(Type.EmptyTypes) != null;
                 bool matchesDefaultInstance = hasParameterlessConstructor
-                    && value.ToString() == Activator.CreateInstance(value.GetType()).ToString();
+                    && value != null
+                    && value.ToString() == Activator.CreateInstance(value.GetType())!.ToString();
 
                 if (isNull || isEmptyString || isValueTypeWithDefault || matchesDefaultInstance)
-                    validationResult = new ValidationResult(null, new string[] { validationContext.MemberName });
+                    validationResult = new ValidationResult(null, [validationContext.MemberName!]);
             }
 
             return validationResult;
@@ -138,11 +140,53 @@ namespace KYS.Library.Validations
 
         public override string FormatErrorMessage(string name)
         {
-            if (!String.IsNullOrEmpty(_errorMessage))
+            if (!string.IsNullOrEmpty(_errorMessage))
                 return _errorMessage;
 
             // Default Error Message: "{Current Property} must be provided when {Other Property} is {operator desc} {value}."
             return $"{name} must be provided when {_otherPropertyName} is {_operator.ToDescription().ToLower()} {_matchedValue}.";
+        }
+
+        private bool Validate(ValidationContext validationContext, PropertyInfo otherPropertyInfo)
+        {
+            object? referencePropertyValue = otherPropertyInfo.GetValue(validationContext.ObjectInstance, null);
+            bool isValid;
+
+            if (referencePropertyValue is null)
+            {
+                isValid = _operator switch
+                {
+                    CompareOperator.CompareOperatorConstants.Equal => _matchedValue is null,
+                    CompareOperator.CompareOperatorConstants.NotEqual => _matchedValue is not null,
+                    _ => false
+                };
+            }
+            else if (_matchedValue is null)
+            {
+                isValid = _operator switch
+                {
+                    CompareOperator.CompareOperatorConstants.Equal => false,
+                    CompareOperator.CompareOperatorConstants.NotEqual => true,
+                    CompareOperator.CompareOperatorConstants.LessThan => false,
+                    CompareOperator.CompareOperatorConstants.LessThanOrEqual => false,
+                    CompareOperator.CompareOperatorConstants.GreaterThan => true,
+                    CompareOperator.CompareOperatorConstants.GreaterThanOrEqual => true,
+                    _ => false
+                };
+            }
+            else if (referencePropertyValue is IComparable comparableReference
+                && _matchedValue is IComparable comparableMatched)
+            {
+                Func<IComparable, IComparable, bool> operatorFunc =
+                    CompareOperator.GetCompareOperatorFunc(_operator);
+                isValid = operatorFunc(comparableReference, comparableMatched);
+            }
+            else
+            {
+                isValid = false;
+            }
+
+            return isValid;
         }
     }
 }

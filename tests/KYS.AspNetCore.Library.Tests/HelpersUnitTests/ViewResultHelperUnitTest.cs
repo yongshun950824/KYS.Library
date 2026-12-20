@@ -39,7 +39,7 @@ public class ViewResultHelperUnitTest
         var model = result.ViewData.Model as ApiResponseModel<TestModel>;
         Assert.NotNull(model);
         Assert.AreEqual(HttpStatusCode.OK, model!.StatusCode);
-        Assert.AreEqual(expectedData.Name, model!.Data.Name);
+        Assert.AreEqual(expectedData.Name, model.Data?.Name);
     }
 
     [Test]
@@ -67,7 +67,7 @@ public class ViewResultHelperUnitTest
         Assert.AreEqual("CustomErrorView", result.ViewName);
         var model = result.ViewData.Model as ApiResponseModel<TestModel>;
         Assert.AreEqual(HttpStatusCode.InternalServerError, model!.StatusCode);
-        Assert.AreEqual(httpResponse.ReasonPhrase, model!.ResponseMessage);
+        Assert.AreEqual(httpResponse.ReasonPhrase, model.ResponseMessage);
     }
 
     private static DefaultHttpContext MockHttpContext()

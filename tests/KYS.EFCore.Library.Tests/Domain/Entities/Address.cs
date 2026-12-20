@@ -1,6 +1,6 @@
 namespace KYS.EFCore.Library.Tests.Domain.Entities;
 
-public class Address : ValueObject, IEquatable<Address>
+internal sealed class Address : ValueObject, IEquatable<Address>
 {
     public string AddressLine1 { get; }
     public string? AddressLine2 { get; }
@@ -42,12 +42,12 @@ public class Address : ValueObject, IEquatable<Address>
     }
 
     #region Relational operators
-    public static bool operator ==(Address? left, Address? right)
+    public static bool operator ==(Address left, Address right)
     {
         return EqualOperator(left, right);
     }
 
-    public static bool operator !=(Address? left, Address? right)
+    public static bool operator !=(Address left, Address right)
     {
         return NotEqualOperator(left, right);
     }

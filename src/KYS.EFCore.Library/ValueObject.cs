@@ -1,7 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-
 namespace KYS.EFCore.Library;
 
 /// <summary>
@@ -16,14 +12,14 @@ public abstract class ValueObject
     /// <param name="left">The first value object to compare.</param>
     /// <param name="right">The second value object to compare.</param>
     /// <returns><see langword="true"/> if both are <see langword="null"/> or equal; otherwise <see langword="false"/>.</returns>
-    protected static bool EqualOperator(ValueObject left, ValueObject right)
+    protected static bool EqualOperator(ValueObject? left, ValueObject? right)
     {
         if (ReferenceEquals(left, null) ^ ReferenceEquals(right, null))
         {
             return false;
         }
 
-        return ReferenceEquals(left, right) || left.Equals(right);
+        return ReferenceEquals(left, right) || left!.Equals(right);
     }
 
     /// <summary>
@@ -32,7 +28,7 @@ public abstract class ValueObject
     /// <param name="left">The first value object to compare.</param>
     /// <param name="right">The second value object to compare.</param>
     /// <returns><see langword="true"/> if the value objects are not equal; otherwise <see langword="false"/>.</returns>
-    protected static bool NotEqualOperator(ValueObject left, ValueObject right)
+    protected static bool NotEqualOperator(ValueObject? left, ValueObject? right)
     {
         return !EqualOperator(left, right);
     }
@@ -48,7 +44,7 @@ public abstract class ValueObject
     /// </summary>
     /// <param name="obj">The object to compare with this value object.</param>
     /// <returns><see langword="true"/> if the objects are equal; otherwise <see langword="false"/>.</returns>
-    public override bool Equals(object obj)
+    public override bool Equals(object? obj)
     {
         if (obj == null || obj.GetType() != GetType())
         {

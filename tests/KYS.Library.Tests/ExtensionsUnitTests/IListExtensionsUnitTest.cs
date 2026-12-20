@@ -1,19 +1,11 @@
 ﻿using KYS.Library.Extensions;
 using NUnit.Framework;
-using System;
-using System.Collections.Generic;
 using System.Data;
 
 namespace KYS.Library.Tests.ExtensionsUnitTests
 {
     internal class IListExtensionsUnitTest
     {
-        [SetUp]
-        public void Setup()
-        {
-
-        }
-
         [Test]
         public void ToDataTable_WithList_ShouldReturnDataTable()
         {
@@ -25,7 +17,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
                 (
                     "Lim",
                     2,
-                    new DateTime(1990, 1, 1),
+                    new DateTime(1990, 1, 1, 0, 0, 0, DateTimeKind.Unspecified),
                     'M',
                     35,
                     true
@@ -34,7 +26,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
                 (
                     "Mary",
                     null,
-                    new DateTime(2005, 2, 2),
+                    new DateTime(2005, 2, 2, 0, 0, 0, DateTimeKind.Unspecified),
                     'F',
                     20,
                     false
@@ -73,17 +65,17 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
 
             for (int i = 0; i < dt.Rows.Count; i++)
             {
-                Assert.AreEqual(dt.Rows[i][nameof(People.Name)], 
+                Assert.AreEqual(dt.Rows[i][nameof(People.Name)],
                     actualDataTable.Rows[i][nameof(People.Name)]);
-                Assert.AreEqual(dt.Rows[i][nameof(People.MortgageNumber)] ?? DBNull.Value, 
+                Assert.AreEqual(dt.Rows[i][nameof(People.MortgageNumber)] ?? DBNull.Value,
                     actualDataTable.Rows[i][nameof(People.MortgageNumber)] ?? DBNull.Value);
-                Assert.AreEqual(dt.Rows[i][nameof(People.BirthDate)], 
+                Assert.AreEqual(dt.Rows[i][nameof(People.BirthDate)],
                     actualDataTable.Rows[i][nameof(People.BirthDate)]);
-                Assert.AreEqual(dt.Rows[i][nameof(People.Gender)], 
+                Assert.AreEqual(dt.Rows[i][nameof(People.Gender)],
                     actualDataTable.Rows[i][nameof(People.Gender)]);
-                Assert.AreEqual(dt.Rows[i][nameof(People.Age)], 
+                Assert.AreEqual(dt.Rows[i][nameof(People.Age)],
                     actualDataTable.Rows[i][nameof(People.Age)]);
-                Assert.AreEqual(dt.Rows[i][nameof(People.IsResident)], 
+                Assert.AreEqual(dt.Rows[i][nameof(People.IsResident)],
                     actualDataTable.Rows[i][nameof(People.IsResident)]);
             }
         }

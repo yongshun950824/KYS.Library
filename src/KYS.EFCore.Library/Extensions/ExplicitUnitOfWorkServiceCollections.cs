@@ -20,7 +20,7 @@ namespace KYS.EFCore.Library.Extensions
         {
             services.AddScoped<IUnitOfWork>(provider =>
             {
-                var context = provider.GetService<TDbContext>();
+                var context = provider.GetRequiredService<TDbContext>();
                 return new DbContextUnitOfWork<TDbContext>(context);
             });
 

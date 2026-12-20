@@ -1,6 +1,4 @@
-using System;
 using System.Data;
-using System.Linq;
 using KYS.Library.Helpers;
 using NUnit.Framework;
 
@@ -62,6 +60,6 @@ public class SqlHelperUnitTest
         var param = SqlHelper.BuildStructuredSqlParameter("dbo.StringListType", "Name", "@Names", values);
 
         var dt = (DataTable)param.Value;
-        Assert.AreEqual(typeof(string), dt.Columns["Name"].DataType);
+        Assert.AreEqual(typeof(string), dt.Columns["Name"]!.DataType);
     }
 }

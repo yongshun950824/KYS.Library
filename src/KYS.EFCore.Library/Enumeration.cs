@@ -1,8 +1,5 @@
-using System;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
-using System.Linq;
 using System.Reflection;
 
 namespace KYS.EFCore.Library;
@@ -62,7 +59,7 @@ public class Enumeration : IComparable<Enumeration>, IEquatable<Enumeration>
     /// </summary>
     /// <param name="obj">The object to compare with this value.</param>
     /// <returns><see langword="true"/> if the objects are equal; otherwise <see langword="false"/>.</returns>
-    public override bool Equals(object obj)
+    public override bool Equals(object? obj)
     {
         if (obj is not Enumeration)
         {
@@ -77,7 +74,7 @@ public class Enumeration : IComparable<Enumeration>, IEquatable<Enumeration>
     /// </summary>
     /// <param name="other">The value to compare with this value.</param>
     /// <returns><see langword="true"/> if the values are equal; otherwise <see langword="false"/>.</returns>
-    public virtual bool Equals(Enumeration other)
+    public virtual bool Equals(Enumeration? other)
     {
         if (other is null)
         {
@@ -109,7 +106,7 @@ public class Enumeration : IComparable<Enumeration>, IEquatable<Enumeration>
     /// A negative number if this value precedes <paramref name="other"/>, zero if they are equal,
     /// or a positive number if this value follows <paramref name="other"/> or <paramref name="other"/> is <see langword="null"/>.
     /// </returns>
-    public int CompareTo(Enumeration other)
+    public int CompareTo(Enumeration? other)
     {
         if (other is null)
             return 1;
@@ -124,7 +121,7 @@ public class Enumeration : IComparable<Enumeration>, IEquatable<Enumeration>
     /// <param name="left">The first value to compare.</param>
     /// <param name="right">The second value to compare.</param>
     /// <returns><see langword="true"/> if both are <see langword="null"/> or have the same <see cref="Id"/>; otherwise <see langword="false"/>.</returns>
-    public static bool operator ==(Enumeration left, Enumeration right)
+    public static bool operator ==(Enumeration? left, Enumeration? right)
         => left?.Equals(right) ?? right is null;
 
     /// <summary>
@@ -133,7 +130,7 @@ public class Enumeration : IComparable<Enumeration>, IEquatable<Enumeration>
     /// <param name="left">The first value to compare.</param>
     /// <param name="right">The second value to compare.</param>
     /// <returns><see langword="true"/> if the values are not equal; otherwise <see langword="false"/>.</returns>
-    public static bool operator !=(Enumeration left, Enumeration right)
+    public static bool operator !=(Enumeration? left, Enumeration? right)
         => !(left == right);
 
     /// <summary>
@@ -142,7 +139,7 @@ public class Enumeration : IComparable<Enumeration>, IEquatable<Enumeration>
     /// <param name="left">The first value to compare.</param>
     /// <param name="right">The second value to compare.</param>
     /// <returns><see langword="true"/> if <paramref name="left"/> precedes <paramref name="right"/>; otherwise <see langword="false"/>.</returns>
-    public static bool operator <(Enumeration left, Enumeration right)
+    public static bool operator <(Enumeration? left, Enumeration? right)
         => left is null ? right is not null : left.CompareTo(right) < 0;
 
     /// <summary>
@@ -151,7 +148,7 @@ public class Enumeration : IComparable<Enumeration>, IEquatable<Enumeration>
     /// <param name="left">The first value to compare.</param>
     /// <param name="right">The second value to compare.</param>
     /// <returns><see langword="true"/> if <paramref name="left"/> precedes or equals <paramref name="right"/>; otherwise <see langword="false"/>.</returns>
-    public static bool operator <=(Enumeration left, Enumeration right)
+    public static bool operator <=(Enumeration? left, Enumeration? right)
         => left is null || left.CompareTo(right) <= 0;
 
     /// <summary>
@@ -160,7 +157,7 @@ public class Enumeration : IComparable<Enumeration>, IEquatable<Enumeration>
     /// <param name="left">The first value to compare.</param>
     /// <param name="right">The second value to compare.</param>
     /// <returns><see langword="true"/> if <paramref name="left"/> follows <paramref name="right"/>; otherwise <see langword="false"/>.</returns>
-    public static bool operator >(Enumeration left, Enumeration right)
+    public static bool operator >(Enumeration? left, Enumeration? right)
         => left is not null && left.CompareTo(right) > 0;
 
     /// <summary>
@@ -169,7 +166,7 @@ public class Enumeration : IComparable<Enumeration>, IEquatable<Enumeration>
     /// <param name="left">The first value to compare.</param>
     /// <param name="right">The second value to compare.</param>
     /// <returns><see langword="true"/> if <paramref name="left"/> follows or equals <paramref name="right"/>; otherwise <see langword="false"/>.</returns>
-    public static bool operator >=(Enumeration left, Enumeration right)
+    public static bool operator >=(Enumeration? left, Enumeration? right)
         => left is null ? right is null : left.CompareTo(right) >= 0;
     #endregion
 }
@@ -185,8 +182,13 @@ public sealed class EnumerationComparer : EqualityComparer<Enumeration>
     /// <param name="x">The first value to compare.</param>
     /// <param name="y">The second value to compare.</param>
     /// <returns><see langword="true"/> if the values are equal; otherwise <see langword="false"/>.</returns>
-    public override bool Equals(Enumeration x, Enumeration y)
+    public override bool Equals(Enumeration? x, Enumeration? y)
     {
+        if (x is null && y is null)
+        {
+            return true;
+        }
+
         if (y is null)
         {
             return false;
@@ -197,7 +199,7 @@ public sealed class EnumerationComparer : EqualityComparer<Enumeration>
             return true;
         }
 
-        return x.Id.Equals(y.Id);
+        return x?.Id.Equals(y.Id) ?? false;
     }
 
     /// <summary>

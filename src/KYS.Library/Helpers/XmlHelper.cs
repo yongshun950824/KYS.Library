@@ -1,5 +1,4 @@
-﻿using System.IO;
-using System.Xml;
+﻿using System.Xml;
 using System.Xml.Linq;
 using System.Xml.Serialization;
 
@@ -68,13 +67,13 @@ namespace KYS.Library.Helpers
         /// <returns>
         /// An instance of <typeparamref name="T"/> created from the contents of the XML document.
         /// </returns>
-        public static T Deserialize<T>(XmlDocument xmlDocument)
+        public static T? Deserialize<T>(XmlDocument xmlDocument)
             where T : class, new()
         {
             using TextReader textReader = new StringReader(xmlDocument.OuterXml);
 
             XmlSerializer serializer = new XmlSerializer(typeof(T));
-            T result = (T)serializer.Deserialize(textReader);
+            T? result = (T?)serializer.Deserialize(textReader);
 
             return result;
         }
@@ -91,13 +90,13 @@ namespace KYS.Library.Helpers
         /// <returns>
         /// An instance of <typeparamref name="T"/> created from the contents of the XML document.
         /// </returns>
-        public static T Deserialize<T>(XDocument xDocument)
+        public static T? Deserialize<T>(XDocument xDocument)
             where T : class, new()
         {
             using TextReader textReader = new StringReader(xDocument.ToString());
 
             XmlSerializer serializer = new XmlSerializer(typeof(T));
-            T result = (T)serializer.Deserialize(textReader);
+            T? result = (T?)serializer.Deserialize(textReader);
 
             return result;
         }
@@ -109,7 +108,7 @@ namespace KYS.Library.Helpers
         /// <param name="filePath">The path for the file to be written.</param>
         /// <param name="formatting">The <see cref="Formatting" /> option.</param>
         /// <returns>The <see cref="Stream" /> instance containing the XML file.</returns>
-        public static Stream WriteFile(XmlDocument xmlDocument,
+        public static Stream? WriteFile(XmlDocument xmlDocument,
             string filePath,
             Formatting formatting = Formatting.Indented)
         {
@@ -128,7 +127,7 @@ namespace KYS.Library.Helpers
         /// <param name="filePath">The path for the file to be written.</param>
         /// <param name="formatting">The <see cref="Formatting" /> option.</param>
         /// <returns>The <see cref="Stream" /> instance containing the XML file.</returns>
-        public static Stream WriteFile(XDocument xDocument,
+        public static Stream? WriteFile(XDocument xDocument,
             string filePath,
             Formatting formatting = Formatting.Indented)
         {
@@ -150,7 +149,7 @@ namespace KYS.Library.Helpers
         /// <param name="filePath">The path for the file to be written.</param>
         /// <param name="formatting">The <see cref="Formatting" /> option.</param>
         /// <returns>The <see cref="Stream" /> instance containing the XML file.</returns>
-        public static Stream WriteFile<T>(T obj,
+        public static Stream? WriteFile<T>(T obj,
             string filePath,
             Formatting formatting = Formatting.Indented)
             where T : class, new()

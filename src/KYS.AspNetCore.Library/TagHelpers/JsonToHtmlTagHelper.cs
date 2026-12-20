@@ -19,7 +19,7 @@ namespace KYS.AspNetCore.Library.TagHelpers
         /// Gets or sets the serialized JSON object/array.
         /// </summary>
         [HtmlAttributeName("json")]
-        public string Json { get; set; }
+        public required string Json { get; set; }
 
         /// <summary>
         /// Gets or sets the indicator to flatten the JSON.
@@ -44,7 +44,7 @@ namespace KYS.AspNetCore.Library.TagHelpers
                 if (flattenResult.IsFailure)
                     return Task.FromException(new Exception(flattenResult.Error));
 
-                Dictionary<string, object> flattenDict = flattenResult.Value;
+                Dictionary<string, object?> flattenDict = flattenResult.Value;
                 jToken = JToken.FromObject(flattenDict);
             }
 

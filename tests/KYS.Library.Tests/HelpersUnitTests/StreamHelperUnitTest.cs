@@ -43,7 +43,7 @@ namespace KYS.Library.Tests.HelpersUnitTests
         public void WriteStringIntoStream_WithNullString_ShouldReturnNull()
         {
             // Arrange
-            string input = null;
+            string input = null!;
 
             // Act
             using Stream stream = StreamHelper.WriteStringIntoStream(input);
@@ -99,7 +99,7 @@ namespace KYS.Library.Tests.HelpersUnitTests
         public void ToMemoryStream_WithNullInput_ShouldThrowNullReferenceException()
         {
             // Arrange
-            byte[] input = null;
+            byte[] input = null!;
 
             // Act
             var result = StreamHelper.ToMemoryStream(input);
@@ -142,7 +142,7 @@ namespace KYS.Library.Tests.HelpersUnitTests
         public void ToByteArray_WithNullInput_ShouldThrowNullReferenceException()
         {
             // Arrange
-            MemoryStream ms = null;
+            MemoryStream ms = null!;
 
             // Act & Assert
             Assert.Throws<NullReferenceException>(() => StreamHelper.ToByteArray(ms));
@@ -194,7 +194,7 @@ namespace KYS.Library.Tests.HelpersUnitTests
         public void ToBase64_WithNullValue_ShouldReturnResultFailure()
         {
             // Arrange
-            Stream stream = null;
+            Stream stream = null!;
 
             // Act
             var result = StreamHelper.ToBase64(stream);
@@ -225,7 +225,7 @@ namespace KYS.Library.Tests.HelpersUnitTests
         public async Task ToBase64Async_WithNullValue_ShouldReturnResultFailure()
         {
             // Arrange
-            Stream stream = null;
+            Stream stream = null!;
 
             // Act
             var result = await StreamHelper.ToBase64Async(stream);

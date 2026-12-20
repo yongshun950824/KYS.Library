@@ -1,13 +1,11 @@
 ﻿using KYS.Library.Extensions;
 using NUnit.Framework;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace KYS.Library.Tests.ExtensionsUnitTests
 {
     internal class IQueryableExtensionsUnitTest
     {
-        private List<Vehicle> _vehicles;
+        private List<Vehicle> _vehicles = null!;
 
         [SetUp]
         public void Setup()

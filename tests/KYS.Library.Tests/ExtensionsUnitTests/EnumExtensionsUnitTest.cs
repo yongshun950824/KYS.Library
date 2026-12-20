@@ -1,22 +1,16 @@
 ﻿using KYS.Library.Extensions;
 using NUnit.Framework;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Runtime.Serialization;
 
 namespace KYS.Library.Tests.ExtensionsUnitTests
 {
     internal class EnumExtensionsUnitTest
     {
-        [SetUp]
-        public void SetUp() { }
-
         [Test]
         public void GetEnumValues_ShouldReturnDistinctValues()
         {
             // Arrange
-            var values = EnumExtensions.GetEnumValues<SampleEnum>();
+            var values = EnumExtensions.GetEnumValues<Foo>();
 
             // Act & Assert
             Assert.AreEqual(values.Count(), values.Distinct().Count());
@@ -26,7 +20,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         public void ToDescription_WithDescriptionAttribute_ShouldReturnDescription()
         {
             // Arrange
-            var value = SampleEnum.First;
+            var value = Foo.First;
             var expectedDescription = "1st";
 
             // Act
@@ -40,7 +34,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         public void ToDescription_WithoutDescriptionAttribute_ShouldReturnDescription()
         {
             // Arrange
-            var value = SampleEnum.Third;
+            var value = Foo.Third;
             var expectedDescription = "Third";
 
             // Act
@@ -57,7 +51,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
             string[] expectedValues = ["1st", "2nd", "Third"];
 
             // Act
-            string[] actualValues = EnumExtensions.GetEnumNames<SampleEnum>()
+            string[] actualValues = EnumExtensions.GetEnumNames<Foo>()
                 .ToArray();
 
             // Assert
@@ -69,15 +63,15 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         public void ToDictionary_ShouldReturnDictionary()
         {
             // Arrange
-            var expectedValue = new Dictionary<SampleEnum, string>
+            var expectedValue = new Dictionary<Foo, string>
             {
-                { SampleEnum.First, "1st" },
-                { SampleEnum.Second, "2nd" },
-                { SampleEnum.Third, "Third" },
+                { Foo.First, "1st" },
+                { Foo.Second, "2nd" },
+                { Foo.Third, "Third" },
             };
 
             // Act
-            var actualValue = EnumExtensions.ToDictionary<SampleEnum>();
+            var actualValue = EnumExtensions.ToDictionary<Foo>();
 
             // Assert
             Assert.AreEqual(expectedValue.Count, actualValue.Count);
@@ -88,10 +82,10 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         public void GetValueByDescription_WithDescriptionAttribute_ShouldReturnEnumValue()
         {
             // Arrange
-            SampleEnum expectedValue = SampleEnum.First;
+            Foo expectedValue = Foo.First;
 
             // Arrange
-            SampleEnum actualValue = EnumExtensions.GetValueByDescription<SampleEnum>("1st");
+            Foo actualValue = EnumExtensions.GetValueByDescription<Foo>("1st");
 
             // Assert
             Assert.AreEqual(expectedValue, actualValue);
@@ -102,11 +96,11 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         {
             // Act
             var actualEx = Assert.Throws<InvalidOperationException>(
-                () => EnumExtensions.GetValueByDescription<SampleEnum>("3rd")
+                () => EnumExtensions.GetValueByDescription<Foo>("3rd")
             );
 
             // Assert
-            Assert.AreEqual("Sequence contains no matching element", actualEx.Message);
+            Assert.AreEqual("Sequence contains no matching element", actualEx?.Message);
         }
 
         [Test]
@@ -114,18 +108,18 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         {
             // Act
             var actualEx = Assert.Throws<InvalidOperationException>(
-                () => EnumExtensions.GetValueByDescription<SampleEnum>("invalid")
+                () => EnumExtensions.GetValueByDescription<Foo>("invalid")
             );
 
             // Assert
-            Assert.AreEqual("Sequence contains no matching element", actualEx.Message);
+            Assert.AreEqual("Sequence contains no matching element", actualEx?.Message);
         }
 
         [Test]
         public void GetEnumMemberValue_WithoutEnumMemberAttribute_ShouldReturnEnumMemberValue()
         {
             // Arrange
-            var status = StatusEnum.Canceled;
+            var status = Status.Canceled;
             var expectedValue = "Canceled";
 
             // Act
@@ -139,7 +133,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         public void GetEnumMemberValue_WithEnumMemberAttribute_ShouldReturnEnumMemberValue()
         {
             // Arrange
-            var status = StatusEnum.New;
+            var status = Status.New;
             var expectedValue = "N";
 
             // Act
@@ -158,12 +152,12 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
 
             // Act
             var actualException = Assert.Throws<KeyNotFoundException>(
-                () => EnumExtensions.EnumMemberValueToEnum<StatusEnum>(input)
+                () => EnumExtensions.EnumMemberValueToEnum<Status>(input)
             );
 
             // Assert
-            Assert.AreEqual(expectedException.GetType(), actualException.GetType());
-            Assert.AreEqual(expectedException.Message, actualException.Message);
+            Assert.AreEqual(expectedException.GetType(), actualException?.GetType());
+            Assert.AreEqual(expectedException.Message, actualException?.Message);
         }
 
         [Test]
@@ -171,10 +165,10 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         {
             // Arrange
             var input = "Canceled";
-            var expectedValue = StatusEnum.Canceled;
+            var expectedValue = Status.Canceled;
 
             // Act
-            var actualValue = EnumExtensions.EnumMemberValueToEnum<StatusEnum>(input);
+            var actualValue = EnumExtensions.EnumMemberValueToEnum<Status>(input);
 
             // Assert
             Assert.AreEqual(expectedValue, actualValue);
@@ -185,16 +179,16 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         {
             // Arrange
             var input = "I";
-            var expectedValue = StatusEnum.InProgress;
+            var expectedValue = Status.InProgress;
 
             // Act
-            var actualValue = EnumExtensions.EnumMemberValueToEnum<StatusEnum>(input);
+            var actualValue = EnumExtensions.EnumMemberValueToEnum<Status>(input);
 
             // Assert
             Assert.AreEqual(expectedValue, actualValue);
         }
 
-        enum SampleEnum
+        enum Foo
         {
             [System.ComponentModel.Description("1st")]
             First = 1,
@@ -203,7 +197,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
             Third
         }
 
-        enum StatusEnum
+        enum Status
         {
             [EnumMember(Value = "N")]
             New = 0,

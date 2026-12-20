@@ -1,17 +1,10 @@
 ﻿using KYS.Library.Extensions;
 using NUnit.Framework;
-using System;
 
 namespace KYS.Library.Tests.ExtensionsUnitTests
 {
     internal class DateTimeExtensionsUnitTest
     {
-        [SetUp]
-        public void Setup()
-        {
-
-        }
-
         [Test]
         public void ToIso8601String_WithAnyDate_ShouldReturnIso8601Format()
         {
@@ -31,7 +24,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         {
             // Arrange
             DateTime date = new DateTime(2025, 09, 10, 10, 50, 00, DateTimeKind.Unspecified);
-            DateTime expectedFirstDateOfMonth = new DateTime(date.Year, date.Month, 1);
+            DateTime expectedFirstDateOfMonth = new DateTime(date.Year, date.Month, 1, 0, 0, 0, DateTimeKind.Unspecified);
 
             // Act
             DateTime actualFirstDateOfMonth = date.GetFirstDateOfMonth();
@@ -48,9 +41,9 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
             DateTime dateForFeb = new DateTime(2025, 02, 05, 00, 00, 00, DateTimeKind.Unspecified);
             DateTime dateForSep = new DateTime(2025, 09, 21, 00, 00, 00, DateTimeKind.Unspecified);
 
-            DateTime expectedLastDateOfMonthForJan = new DateTime(dateForJan.Year, dateForJan.Month, 31);
-            DateTime expectedLastDateOfMonthForFeb = new DateTime(dateForFeb.Year, dateForFeb.Month, 28);
-            DateTime expectedLastDateOfMonthForSep = new DateTime(dateForSep.Year, dateForSep.Month, 30);
+            DateTime expectedLastDateOfMonthForJan = new DateTime(dateForJan.Year, dateForJan.Month, 31, 0, 0, 0, DateTimeKind.Unspecified);
+            DateTime expectedLastDateOfMonthForFeb = new DateTime(dateForFeb.Year, dateForFeb.Month, 28, 0, 0, 0, DateTimeKind.Unspecified);
+            DateTime expectedLastDateOfMonthForSep = new DateTime(dateForSep.Year, dateForSep.Month, 30, 0, 0, 0, DateTimeKind.Unspecified);
 
             // Act
             DateTime actualLastDateOfMonthForJan = dateForJan.GetLastDateOfMonth();
@@ -68,7 +61,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         {
             // Arrange
             DateTime date = new DateTime(2025, 09, 10, 10, 50, 00, DateTimeKind.Unspecified);
-            DateTime expectedFirstDateOfYear = new DateTime(date.Year, 1, 1);
+            DateTime expectedFirstDateOfYear = new DateTime(date.Year, 1, 1, 0, 0, 0, DateTimeKind.Unspecified);
 
             // Act
             DateTime actualFirstDateOfYear = date.GetFirstDateOfYear();
@@ -82,7 +75,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         {
             // Arrange
             DateTime date = new DateTime(2025, 09, 10, 10, 50, 00, DateTimeKind.Unspecified);
-            DateTime expectedLastDateOfYear = new DateTime(date.Year, 12, 31);
+            DateTime expectedLastDateOfYear = new DateTime(date.Year, 12, 31, 0, 0, 0, DateTimeKind.Unspecified);
 
             // Act
             DateTime actualLastDateOfYear = date.GetLastDateOfYear();
@@ -96,7 +89,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         {
             // Arrange
             DateTime date = new DateTime(2025, 09, 21, 00, 00, 00, DateTimeKind.Unspecified);
-            DateTime expectedThaiBuddhistDate = new DateTime(2568, 9, 21);
+            DateTime expectedThaiBuddhistDate = new DateTime(2568, 9, 21, 0, 0, 0, DateTimeKind.Unspecified);
 
             // Act
             DateTime actualThaiBuddhistDate = date.ConvertToThaiBuddhistDateTime();
@@ -110,7 +103,8 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         {
             // Arrange
             DateTime dob = new DateTime(1990, 09, 21, 00, 00, 00, DateTimeKind.Unspecified);
-            int expectedAge = (int)Math.Truncate((DateTime.Now - dob).TotalDays / 365);
+            DateTime today = DateTime.Now;
+            int expectedAge = (int)Math.Truncate((today - dob).TotalDays / 365);
 
             // Act
             int actualAge = dob.GetAge();

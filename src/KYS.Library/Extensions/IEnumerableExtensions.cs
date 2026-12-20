@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
+﻿using System.Collections;
 
 namespace KYS.Library.Extensions
 {
@@ -16,35 +13,35 @@ namespace KYS.Library.Extensions
         /// <typeparam name="T">The type of element in the <c>enumerable</c>.</typeparam>
         /// <param name="enumerable">The <see cref="IEnumerable{T}"/> instance this method extends.</param>
         /// <returns>The <see cref="bool" /> value indicates the <c>enumerable</c> is null or empty.</returns>
-        public static bool IsNullOrEmpty<T>(this IEnumerable<T> enumerable)
+        public static bool IsNullOrEmpty<T>(this IEnumerable<T>? enumerable)
             => enumerable.IsNull()
-                || enumerable.IsEmpty();
+                || enumerable!.IsEmpty();
 
         /// <summary>
         /// Check <see cref="IEnumerable"/> instance is null or empty.
         /// </summary>
         /// <param name="enumerable">The <see cref="IEnumerable{T}"/> instance this method extends.</param>
         /// <returns>The <see cref="bool" /> value indicates the <c>enumerable</c> is null or empty.</returns>
-        public static bool IsNullOrEmpty(this IEnumerable enumerable)
+        public static bool IsNullOrEmpty(this IEnumerable? enumerable)
             => enumerable.IsNull()
-                || !enumerable.GetEnumerator().MoveNext();
+                || !enumerable!.GetEnumerator().MoveNext();
 
         /// <summary>
         /// Combine elements into a <see cref="string" />.
         /// </summary>
         /// <param name="enumerable">The <see cref="IEnumerable{T}"/> instance this method extends.</param>
         /// <param name="separator">The <see cref="string" /> in between the elements.</param>
-        /// <returns>The <see cref="String" /> value that joins all the elements with the <c>separator</c>.</returns>
+        /// <returns>The <see cref="string" /> value that joins all the elements with the <c>separator</c>.</returns>
         public static string AsString(this IEnumerable<string> enumerable, string separator = ",")
-            => String.Join(separator, enumerable);
+            => string.Join(separator, enumerable);
 
         /// <summary>
         /// Remove <see langword="null" /> or empty string from the <c>enumerable</c>.
         /// </summary>
         /// <param name="enumerable">The <see cref="IEnumerable{T}"/> instance this method extends.</param>
         /// <returns>The <see cref="IEnumerable{T}"/> instance after removing <see langword="null" /> or empty string.</returns>
-        public static IEnumerable<string> Trim(this IEnumerable<string> enumerable)
-            => enumerable.Where(x => !String.IsNullOrEmpty(x)).AsEnumerable();
+        public static IEnumerable<string> Trim(this IEnumerable<string?> enumerable)
+            => enumerable.Where(x => !string.IsNullOrEmpty(x)).OfType<string>();
 
         /// <summary>
         /// Check the <see cref="IEnumerable{T}"/> contains duplicate element(s).
@@ -64,14 +61,14 @@ namespace KYS.Library.Extensions
         /// <param name="hasWhiteSpaceAfterSeparator">Add whitespace after separator.</param>
         /// <param name="removeEmptyItem">Remove element which is <see langword="null" />. For <c>T</c> as <see cref="string" /> type, remove <see langword="null" /> or empty string.</param>
         /// <returns>The <see cref="string" /> value that joins all the elements with the <c>separator</c>.</returns>
-        public static string ToString<T>(this IEnumerable<T> enumerable,
+        public static string ToString<T>(this IEnumerable<T?> enumerable,
             char separator = ',',
             bool hasWhiteSpaceAfterSeparator = true,
             bool removeEmptyItem = false)
             where T : class
         {
             if (enumerable.IsNullOrEmpty())
-                return String.Empty;
+                return string.Empty;
 
             string separatorString = separator.ToString();
             if (hasWhiteSpaceAfterSeparator)
@@ -80,12 +77,12 @@ namespace KYS.Library.Extensions
             if (removeEmptyItem)
             {
                 if (enumerable is IEnumerable<string> stringEnumerable)
-                    enumerable = (IEnumerable<T>)stringEnumerable.Where(x => !String.IsNullOrEmpty(x));
+                    enumerable = (IEnumerable<T>)stringEnumerable.Where(x => !string.IsNullOrEmpty(x));
                 else
                     enumerable = enumerable.Where(x => x != null);
             }
 
-            return String.Join(separatorString, enumerable);
+            return string.Join(separatorString, enumerable);
         }
 
         /// <summary>
@@ -104,7 +101,7 @@ namespace KYS.Library.Extensions
             where T : struct
         {
             if (enumerable.IsNullOrEmpty())
-                return String.Empty;
+                return string.Empty;
 
             string separatorString = separator.ToString();
             if (hasWhiteSpaceAfterSeparator)
@@ -115,7 +112,7 @@ namespace KYS.Library.Extensions
                 enumerable = enumerable.Where(x => x.HasValue);
             }
 
-            return String.Join(separatorString, enumerable);
+            return string.Join(separatorString, enumerable);
         }
 
         #region Paging Methods
@@ -128,7 +125,7 @@ namespace KYS.Library.Extensions
         /// <param name="pageSize">Page size.</param>
         /// <param name="isZeroBasedPageNumber">The <see cref="bool" /> value indicates the page number starts from zero.</param>
         /// <returns>The <see cref="IEnumerable{T}"/> instance result after pagination.</returns>
-        public static IEnumerable<T> Paging<T>(this IEnumerable<T> enumerable,
+        public static IEnumerable<T>? Paging<T>(this IEnumerable<T>? enumerable,
             int pageNumber, int pageSize, bool isZeroBasedPageNumber = false)
             => enumerable.Paging(pageNumber, pageSize, isZeroBasedPageNumber, out _);
 
@@ -141,7 +138,7 @@ namespace KYS.Library.Extensions
         /// <param name="pageSize">Page size.</param>
         /// <param name="totalCount">Total count of the element(s) in the <c>enumerable</c>.</param>
         /// <returns>The <see cref="IEnumerable{T}"/> instance result after pagination.</returns>
-        public static IEnumerable<T> Paging<T>(this IEnumerable<T> enumerable,
+        public static IEnumerable<T>? Paging<T>(this IEnumerable<T>? enumerable,
             int pageNumber, int pageSize, out int totalCount)
             => enumerable.Paging(pageNumber, pageSize, false, out totalCount);
 
@@ -155,7 +152,7 @@ namespace KYS.Library.Extensions
         /// <param name="isZeroBasedPageNumber"><c>Boolean</c> indicates the page number starts from zero.</param>
         /// <param name="totalCount">Total count of the element(s) in the <c>enumerable</c>.</param>
         /// <returns><see cref="IEnumerable{T}"/> instance after pagination.</returns>
-        public static IEnumerable<T> Paging<T>(this IEnumerable<T> enumerable,
+        public static IEnumerable<T>? Paging<T>(this IEnumerable<T>? enumerable,
             int pageNumber, int pageSize, bool isZeroBasedPageNumber, out int totalCount)
         {
             totalCount = 0;
@@ -163,12 +160,12 @@ namespace KYS.Library.Extensions
             if (enumerable.IsNullOrEmpty())
                 return enumerable;
 
-            totalCount = enumerable.Count();
+            totalCount = enumerable!.Count();
 
             if (!isZeroBasedPageNumber)
                 pageNumber -= 1;
 
-            enumerable = enumerable
+            enumerable = enumerable!
                 .Skip(pageNumber * pageSize)
                 .Take(pageSize)
                 .ToList();
@@ -254,10 +251,10 @@ namespace KYS.Library.Extensions
         }
 
         #region Private Methods
-        private static bool IsNull<T>(this IEnumerable<T> enumerable)
+        private static bool IsNull<T>(this IEnumerable<T>? enumerable)
             => enumerable == null;
 
-        private static bool IsNull(this IEnumerable enumerable)
+        private static bool IsNull(this IEnumerable? enumerable)
             => enumerable == null;
 
         private static bool IsEmpty<T>(this IEnumerable<T> enumerable)

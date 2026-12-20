@@ -114,7 +114,7 @@ public class EnumerationUnitTests
     public void RelationalOperators_WithLeftNull_ShouldCompareCorrectly()
     {
         // Arrange
-        Color? nullableColor = null;
+        Color? nullableColor = null!;
         Color red = Color.Red;
         Color green = Color.Green;
 
@@ -130,7 +130,7 @@ public class EnumerationUnitTests
     public void RelationalOperators_WithRightNull_ShouldCompareCorrectly()
     {
         // Arrange
-        Color? nullableColor = null;
+        Color? nullableColor = null!;
         Color red = Color.Red;
         Color green = Color.Green;
 
@@ -146,8 +146,8 @@ public class EnumerationUnitTests
     public void RelationalOperators_WithBothNull_ShouldCompareCorrectly()
     {
         // Arrange
-        Color? nullableColor = null;
-        Color? nullableColorTwo = null;
+        Color? nullableColor = null!;
+        Color? nullableColorTwo = null!;
 
         // Act & Assert
         Assert.IsFalse(nullableColor < nullableColorTwo);
@@ -165,7 +165,7 @@ public class EnumerationUnitTests
         var comparer = new EnumerationComparer();
 
         // Act & Assert
-        Assert.IsFalse(comparer.Equals(Color.Red, null));
+        Assert.IsFalse(comparer.Equals(Color.Red, null!));
     }
 
     [Test]
@@ -186,6 +186,18 @@ public class EnumerationUnitTests
 
         // Act & Assert
         Assert.IsTrue(comparer.Equals(Color.Red, Color.Red));
+    }
+
+    [Test]
+    public void EnumerationComparer_Equals_WithBothNull_ShouldReturnTrue()
+    {
+        // Arrange
+        var comparer = new EnumerationComparer();
+        Color? nullableColor = null!;
+        Color? nullableColorTwo = null!;
+
+        // Act & Assert
+        Assert.IsTrue(comparer.Equals(nullableColor, nullableColorTwo));
     }
 
     [Test]

@@ -73,7 +73,7 @@ namespace KYS.Library.Extensions
         /// <param name="isRemoveNullOrEmptyString">Remove element which is <see langword="null"/>. For <c>T</c> as <see cref="string"/> type, remove <see langword="null"/> or empty string.</param>
         /// <returns>The <see cref="string"/> value that joins all the elements with the <c>separator</c>.</returns>
         /// <exception cref="ArgumentNullException"></exception>
-        public static string Join(this IEnumerable<string> values, string separator, bool isRemoveNullOrEmptyString = true)
+        public static string Join(this IEnumerable<string?> values, string separator, bool isRemoveNullOrEmptyString = true)
         {
             ArgumentNullException.ThrowIfNull(values);
 
@@ -92,7 +92,7 @@ namespace KYS.Library.Extensions
         /// <param name="isRemoveNullOrEmptyString">Remove element which is <see langword="null"/>.</param>
         /// <param name="values">One or more <see cref="string"/>(s) element provided for the string concatenation.</param>
         /// <returns>The <see cref="string"/> value that joins all the elements with the <c>separator</c>.</returns>
-        public static string Join(string separator, bool isRemoveNullOrEmptyString = true, params string[] values)
+        public static string Join(string separator, bool isRemoveNullOrEmptyString = true, params string?[] values)
         {
             return values.Join(separator, isRemoveNullOrEmptyString);
         }
@@ -103,7 +103,7 @@ namespace KYS.Library.Extensions
         /// </summary>
         /// <param name="value">The <see cref="object"/> instance this method extends.</param>
         /// <returns>Converted invariant string.</returns>
-        public static string ToInvariantString(this object value)
+        public static string? ToInvariantString(this object? value)
         {
             if (value is null)
                 return null;
@@ -119,7 +119,7 @@ namespace KYS.Library.Extensions
         /// <param name="str">The <see cref="string" /> instance this method extends.</param>
         /// <param name="length">The number of characters to be extracted. Must be positive value and more than zero.</param>
         /// <returns>Truncated string.</returns>
-        public static string Truncate(this string str, int length)
+        public static string? Truncate(this string? str, int length)
         {
             if (length <= 0)
                 throw new ArgumentException("The length must be positive value and more than zero.", nameof(length));

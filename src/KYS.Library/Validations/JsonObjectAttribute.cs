@@ -1,7 +1,6 @@
-﻿using Newtonsoft.Json;
+﻿using System.ComponentModel.DataAnnotations;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using System;
-using System.ComponentModel.DataAnnotations;
 
 namespace KYS.Library.Validations
 {
@@ -50,20 +49,22 @@ namespace KYS.Library.Validations
         /// <param name="validationContext">The <see cref="ValidationContext"/> instance.</param>
         /// <returns>The <see cref="ValidationResult"/> instance containing the result after validation.</returns>
         /// <exception cref="InvalidOperationException"></exception>
-        protected override ValidationResult IsValid(object value, ValidationContext validationContext)
+        protected override ValidationResult IsValid(object? value, ValidationContext validationContext)
         {
             try
             {
                 if (value is not null and not string)
                     throw new InvalidOperationException($"{nameof(JsonObjectAttribute)} can be only applied to string properties.");
 
-                if (IsAllowNullOrEmpty
-                    && (value == null || String.IsNullOrEmpty((string)value)))
-                    return ValidationResult.Success;
+                if (IsAllowNullOrEmpty && string.IsNullOrEmpty((string?)value))
+                    return ValidationResult.Success!;
+
+                if (string.IsNullOrEmpty((string?)value))
+                    return new ValidationResult("The value cannot be null or empty.");
 
                 JObject.Parse((string)value);
 
-                return ValidationResult.Success;
+                return ValidationResult.Success!;
             }
             catch (JsonReaderException)
             {

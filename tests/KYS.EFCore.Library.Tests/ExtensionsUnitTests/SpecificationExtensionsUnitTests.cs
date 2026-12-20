@@ -41,7 +41,7 @@ public class SpecificationExtensionsUnitTests
     }
     #endregion
 
-    private TestDbContext? _context;
+    private TestDbContext _context = null!;
 
     [SetUp]
     public void Setup()
@@ -60,12 +60,12 @@ public class SpecificationExtensionsUnitTests
         var electronics = new Category { Id = 1, Name = "Electronics" };
         var books = new Category { Id = 2, Name = "Books" };
 
-        _context!.Categories.AddRange(electronics, books);
-        _context!.Products.AddRange(
+        _context.Categories.AddRange(electronics, books);
+        _context.Products.AddRange(
             new Product { Id = 1, Name = "Phone", Category = electronics },
             new Product { Id = 2, Name = "Book", Category = books }
         );
-        _context!.SaveChanges();
+        _context.SaveChanges();
     }
 
     [Test]
@@ -135,12 +135,12 @@ public class SpecificationExtensionsUnitTests
         var spec = new ProductByNameSpecification("Phone");
 
         // Act
-        var result = _context!.ApplySpecification(spec)
+        var result = _context.ApplySpecification(spec)
             .ToList();
 
         // Assert
         Assert.AreEqual(1, result.Count);
-        Assert.AreEqual(EntityState.Detached, _context!.Entry(result[0]).State);
+        Assert.AreEqual(EntityState.Detached, _context.Entry(result[0]).State);
     }
 
     [Test]
@@ -150,7 +150,7 @@ public class SpecificationExtensionsUnitTests
         var spec = new ProductByNameSpecification("Phone");
 
         // Act
-        var result = _context!.ApplySpecification(spec)
+        var result = _context.ApplySpecification(spec)
             .ToList();
 
         // Assert

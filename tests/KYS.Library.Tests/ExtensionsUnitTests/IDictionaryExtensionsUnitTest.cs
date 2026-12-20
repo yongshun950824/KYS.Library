@@ -1,12 +1,11 @@
 ﻿using KYS.Library.Extensions;
 using NUnit.Framework;
-using System.Collections.Generic;
 
 namespace KYS.Library.Tests.ExtensionsUnitTests
 {
     internal class IDictionaryExtensionsUnitTest
     {
-        private Dictionary<string, string> _dictionary;
+        private Dictionary<string, string> _dictionary = null!;
 
         [SetUp]
         public void SetUp()
@@ -29,7 +28,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
 
             // Assert
             Assert.AreEqual(2, _dictionary.Count);
-            Assert.IsTrue(_dictionary.TryGetValue(newKey, out string actualNewValue));
+            Assert.IsTrue(_dictionary.TryGetValue(newKey, out string? actualNewValue));
             Assert.AreEqual(newValue, actualNewValue);
         }
 
@@ -45,7 +44,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
 
             // Assert
             Assert.AreEqual(1, _dictionary.Count);
-            Assert.IsTrue(_dictionary.TryGetValue(key, out string actualUpdatedValue));
+            Assert.IsTrue(_dictionary.TryGetValue(key, out string? actualUpdatedValue));
             Assert.AreEqual(updatedValue, actualUpdatedValue);
         }
 
@@ -61,7 +60,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
 
             // Assert
             Assert.AreEqual(2, _dictionary.Count);
-            Assert.IsTrue(_dictionary.TryGetValue(newKey, out string actualNewValue));
+            Assert.IsTrue(_dictionary.TryGetValue(newKey, out string? actualNewValue));
             Assert.AreEqual(newValue, actualNewValue);
         }
 
@@ -77,7 +76,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
 
             // Assert
             Assert.AreEqual(1, _dictionary.Count);
-            Assert.IsTrue(_dictionary.TryGetValue(key, out string actualUpdatedValue));
+            Assert.IsTrue(_dictionary.TryGetValue(key, out string? actualUpdatedValue));
             Assert.AreEqual(updatedValue, actualUpdatedValue);
         }
     }

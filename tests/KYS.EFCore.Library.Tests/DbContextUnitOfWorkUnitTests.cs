@@ -8,7 +8,7 @@ namespace KYS.EFCore.Library.Tests;
 
 public class DbContextUnitOfWorkUnitTests
 {
-    private TestDbContext? _context;
+    private TestDbContext _context = null!;
 
     [SetUp]
     public void Setup()
@@ -28,20 +28,20 @@ public class DbContextUnitOfWorkUnitTests
     public async Task BeginAsync_ShouldStartTransaction()
     {
         // Arrange
-        using var unitOfWork = new DbContextUnitOfWork<TestDbContext>(_context!);
+        using var unitOfWork = new DbContextUnitOfWork<TestDbContext>(_context);
 
         // Act
         await unitOfWork.BeginAsync();
 
         // Assert
-        Assert.IsNotNull(_context!.Database.CurrentTransaction);
+        Assert.IsNotNull(_context.Database.CurrentTransaction);
     }
 
     [Test]
     public async Task CommitAsync_WithoutBeginAsyncCalled_ShouldThrowInvalidOperationException()
     {
         // Arrange
-        using var unitOfWork = new DbContextUnitOfWork<TestDbContext>(_context!);
+        using var unitOfWork = new DbContextUnitOfWork<TestDbContext>(_context);
 
         // Act
         var exception = await Assert.ThrowsAsync<InvalidOperationException>(async () => await unitOfWork.CommitAsync());
@@ -54,31 +54,31 @@ public class DbContextUnitOfWorkUnitTests
     public async Task CommitAsync_WithBeginAsyncCalled_ShouldCommitTransaction()
     {
         // Arrange
-        await using var unitOfWork = new DbContextUnitOfWork<TestDbContext>(_context!);
+        await using var unitOfWork = new DbContextUnitOfWork<TestDbContext>(_context);
 
         // Act
         await unitOfWork.BeginAsync();
 
         var category = new Category { Name = "Test Category" };
-        _context!.Categories.Add(category);
+        _context.Categories.Add(category);
 
         var product = new Product { Name = "Test Product", Category = category };
-        _context!.Products.Add(product);
+        _context.Products.Add(product);
 
         await unitOfWork.CommitAsync();
 
         // Assert
-        Assert.AreEqual(1, _context!.Products.Count());
-        Assert.AreEqual(1, _context!.Categories.Count());
-        Assert.IsTrue(_context!.Products.Any(p => p.Name == product.Name));
-        Assert.IsTrue(_context!.Categories.Any(c => c.Name == category.Name));
+        Assert.AreEqual(1, await _context.Products.CountAsync());
+        Assert.AreEqual(1, await _context.Categories.CountAsync());
+        Assert.IsTrue(await _context.Products.AnyAsync(p => p.Name == product.Name));
+        Assert.IsTrue(await _context.Categories.AnyAsync(c => c.Name == category.Name));
     }
 
     [Test]
     public async Task RollbackAsync_WithoutBeginAsyncCalled_ShouldThrowInvalidOperationException()
     {
         // Arrange
-        using var unitOfWork = new DbContextUnitOfWork<TestDbContext>(_context!);
+        using var unitOfWork = new DbContextUnitOfWork<TestDbContext>(_context);
 
         // Act
         var exception = await Assert.ThrowsAsync<InvalidOperationException>(async () => await unitOfWork.RollbackAsync());
@@ -91,17 +91,17 @@ public class DbContextUnitOfWorkUnitTests
     public async Task RollbackAsync_WithBeginAsyncCalled_ShouldRollbackTransaction()
     {
         // Arrange
-        await using var unitOfWork = new DbContextUnitOfWork<TestDbContext>(_context!);
+        await using var unitOfWork = new DbContextUnitOfWork<TestDbContext>(_context);
 
         // Act
         await unitOfWork.BeginAsync();
 
         var category = new Category { Name = "Test Category" };
-        _context!.Categories.Add(category);
-        await _context!.SaveChangesAsync();
+        _context.Categories.Add(category);
+        await _context.SaveChangesAsync();
 
         var product = new Product { Name = "Test Product", Category = category };
-        _context!.Products.Add(product);
+        _context.Products.Add(product);
 
         await unitOfWork.RollbackAsync();
 

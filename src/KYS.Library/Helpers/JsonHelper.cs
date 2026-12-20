@@ -39,8 +39,8 @@ namespace KYS.Library.Helpers
         /// <typeparam name="T">The type of <c>source</c>. Must be a reference type with a public parameterless constructor.</typeparam>
         /// <param name="source">The provided value to be flatten.</param>
         /// <param name="flattenFormat">The <see cref="FlattenFormat" /> format to construct the key.</param>
-        /// <returns>A <see cref="Result{Dictionary{string, object}}" /> containing the key value pair for the flatten JSON.</returns>
-        public static Result<Dictionary<string, object>> FlattenObject<T>(T source,
+        /// <returns>A <see cref="Result{Dictionary{string, object?}}" /> containing the key value pair for the flatten JSON.</returns>
+        public static Result<Dictionary<string, object?>> FlattenObject<T>(T source,
             FlattenFormat flattenFormat = FlattenFormat.JsonPath)
             where T : class, new()
         {
@@ -60,8 +60,8 @@ namespace KYS.Library.Helpers
         /// <typeparam name="T">The type of <c>source</c> which is a <see cref="JToken" /> type.</typeparam>
         /// <param name="source">The provided value to be flatten.</param>
         /// <param name="flattenFormat">The <see cref="FlattenFormat" /> format to construct the key.</param>
-        /// <returns>A <see cref="Result{Dictionary{string, object}}" /> containing the key value pair for the flatten JSON.</returns>
-        public static Result<Dictionary<string, object>> FlattenArray<T>(T source,
+        /// <returns>A <see cref="Result{Dictionary{string, object?}}" /> containing the key value pair for the flatten JSON.</returns>
+        public static Result<Dictionary<string, object?>> FlattenArray<T>(T source,
             FlattenFormat flattenFormat = FlattenFormat.JsonPath)
             where T : JToken
         {
@@ -81,7 +81,7 @@ namespace KYS.Library.Helpers
         /// <param name="token">The <see cref="JToken" /> instance to be flatten.</param>
         /// <param name="flattenFormat">The <see cref="FlattenFormat" /> format to construct the key.</param>
         /// <returns>A <see cref="Result{T}" /> containing the flattened key-value pairs.</returns>
-        public static Result<Dictionary<string, object>> Flatten(JToken token,
+        public static Result<Dictionary<string, object?>> Flatten(JToken token,
             FlattenFormat flattenFormat = FlattenFormat.JsonPath)
         {
             return ValidateFlattenFormat(flattenFormat)
@@ -92,7 +92,7 @@ namespace KYS.Library.Helpers
                 .Bind(result => result);
         }
 
-        private static void AddFlattenEntry(Dictionary<string, object> dict, string key, object value, FlattenFormat flattenFormat)
+        private static void AddFlattenEntry(Dictionary<string, object?> dict, string key, object? value, FlattenFormat flattenFormat)
         {
             key = ConstructFlattenKey(key, flattenFormat);
 
@@ -124,12 +124,12 @@ namespace KYS.Library.Helpers
             };
         }
 
-        private static Dictionary<string, object> FlattenCore(JToken token,
+        private static Dictionary<string, object?> FlattenCore(JToken token,
             FlattenFormat flattenFormat = FlattenFormat.JsonPath)
         {
             if (token.Type == JTokenType.Object)
             {
-                return FlattenObjectCore(token.ToObject<JObject>(), flattenFormat);
+                return FlattenObjectCore(token.ToObject<JObject>()!, flattenFormat);
             }
             else if (token.Type == JTokenType.Array)
             {
@@ -139,7 +139,7 @@ namespace KYS.Library.Helpers
             throw new ArgumentException($"Provided {nameof(token)} is neither a valid JSON object nor array.");
         }
 
-        private static Dictionary<string, object> FlattenObjectCore<T>(T src, FlattenFormat format)
+        private static Dictionary<string, object?> FlattenObjectCore<T>(T src, FlattenFormat format)
             where T : class, new()
         {
             var flattenObject = JObject.FromObject(src, DefaultSerializer)
@@ -151,10 +151,10 @@ namespace KYS.Library.Helpers
             return flattenObject;
         }
 
-        private static Dictionary<string, object> FlattenArrayCore<T>(T src, FlattenFormat format)
+        private static Dictionary<string, object?> FlattenArrayCore<T>(T src, FlattenFormat format)
             where T : JToken
         {
-            var dict = new Dictionary<string, object>();
+            var dict = new Dictionary<string, object?>();
 
             foreach (var jToken in JToken.FromObject(src, DefaultSerializer).Children())
             {

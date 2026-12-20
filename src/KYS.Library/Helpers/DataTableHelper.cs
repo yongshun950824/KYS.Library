@@ -24,9 +24,9 @@ namespace KYS.Library.Helpers
         public static Result<byte[]> WriteToTextFile(DataTable dt,
             bool printHeaders = true,
             string delimiter = ";",
-            CultureInfo cultureInfo = null)
+            CultureInfo? cultureInfo = null)
         {
-            string csvString = null;
+            string csvString = null!;
 
             if (!dt.IsNullOrEmpty())
                 csvString = DataTableToCSV(dt, printHeaders, delimiter, cultureInfo);
@@ -101,7 +101,7 @@ namespace KYS.Library.Helpers
         {
             DataTable dt = new();
 
-            string[] headers = sr.ReadLine().Split(',');
+            string[] headers = sr.ReadLine()!.Split(',');
             foreach (string header in headers)
             {
                 dt.Columns.Add(header);
@@ -109,7 +109,7 @@ namespace KYS.Library.Helpers
 
             while (!sr.EndOfStream)
             {
-                string[] cols = sr.ReadLine().Split(",");
+                string[] cols = sr.ReadLine()!.Split(",");
                 DataRow dtRow = dt.NewRow();
 
                 for (int i = 0; i < headers.Length; i++)
@@ -126,7 +126,7 @@ namespace KYS.Library.Helpers
         private static string DataTableToCSV(DataTable dt,
             bool printHeaders = true,
             string delimiter = ";",
-            CultureInfo cultureInfo = null)
+            CultureInfo? cultureInfo = null)
         {
             StringWriter sw = new();
 

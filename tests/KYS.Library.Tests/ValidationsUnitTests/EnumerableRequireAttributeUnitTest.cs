@@ -1,18 +1,11 @@
 ﻿using KYS.Library.Validations;
 using NUnit.Framework;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace KYS.Library.Tests.ValidationsUnitTests
 {
     internal class EnumerableRequireAttributeUnitTest
     {
-        [SetUp]
-        public void Setup()
-        {
-
-        }
-
         [Test]
         public void EnumerableRequireAttribute_WithNonEmptyList_ShouldPassValidation()
         {
@@ -97,13 +90,13 @@ namespace KYS.Library.Tests.ValidationsUnitTests
         private class EnumerableModel
         {
             [EnumerableRequire]
-            public IEnumerable<string> List { get; set; }
+            public IEnumerable<string>? List { get; set; }
         }
 
         private class EnumerableWithErrorMessageModel
         {
             [EnumerableRequire($"{nameof(List)} is mandatory.")]
-            public IEnumerable<string> List { get; set; }
+            public IEnumerable<string>? List { get; set; }
         }
     }
 }

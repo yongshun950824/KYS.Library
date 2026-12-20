@@ -19,7 +19,7 @@ namespace KYS.AspNetCore.Library.Extensions
         /// <returns>A <see cref="ViewDataDictionary"/> containing a <see cref="{T}"/> as its model.</returns>
         public static ViewDataDictionary<T> CreateViewDataDictionary<T>(this HttpContext httpContext, T model)
         {
-            var modelMetadataProvider = httpContext.RequestServices.GetService<IModelMetadataProvider>();
+            var modelMetadataProvider = httpContext.RequestServices.GetRequiredService<IModelMetadataProvider>();
 
             return new ViewDataDictionary<T>(modelMetadataProvider, new ModelStateDictionary())
             {
