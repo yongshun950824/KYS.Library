@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -89,7 +95,8 @@
 
 
   <h1 id="KYS_Library_Validations_RequiredIfComparisonAttribute" data-uid="KYS.Library.Validations.RequiredIfComparisonAttribute" class="text-break">
-Class RequiredIfComparisonAttribute  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Validations/RequiredIfComparisonAttribute.cs/#L30"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">Class RequiredIfComparisonAttribute</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Validations/RequiredIfComparisonAttribute.cs/#L30"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -307,11 +314,11 @@ public class RequiredIfComparisonAttribute : ValidationAttribute</code></pre>
 </h2>
 
 
-  <a id="KYS_Library_Validations_RequiredIfComparisonAttribute__ctor_" data-uid="KYS.Library.Validations.RequiredIfComparisonAttribute.#ctor*"></a>
+  <a id="KYS_Library_Validations_RequiredIfComparisonAttribute__ctor_" data-uid="KYS.Library.Validations.RequiredIfComparisonAttribute.#ctor*" data-overload></a>
 
   <h3 id="KYS_Library_Validations_RequiredIfComparisonAttribute__ctor_System_String_System_Object_" data-uid="KYS.Library.Validations.RequiredIfComparisonAttribute.#ctor(System.String,System.Object)">
-  RequiredIfComparisonAttribute(string, object)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Validations/RequiredIfComparisonAttribute.cs/#L43"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">RequiredIfComparisonAttribute(string, object?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Validations/RequiredIfComparisonAttribute.cs/#L43"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Initialize new instance of <a class="xref" href="KYS.Library.Validations.RequiredIfComparisonAttribute.html">RequiredIfComparisonAttribute</a> class.</p>
@@ -319,7 +326,7 @@ public class RequiredIfComparisonAttribute : ValidationAttribute</code></pre>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public RequiredIfComparisonAttribute(string otherPropertyName, object matchedValue)</code></pre>
+    <pre><code class="lang-csharp hljs">public RequiredIfComparisonAttribute(string otherPropertyName, object? matchedValue)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -343,11 +350,11 @@ public class RequiredIfComparisonAttribute : ValidationAttribute</code></pre>
 
 
 
-  <a id="KYS_Library_Validations_RequiredIfComparisonAttribute__ctor_" data-uid="KYS.Library.Validations.RequiredIfComparisonAttribute.#ctor*"></a>
+  <a id="KYS_Library_Validations_RequiredIfComparisonAttribute__ctor_" data-uid="KYS.Library.Validations.RequiredIfComparisonAttribute.#ctor*" data-overload></a>
 
   <h3 id="KYS_Library_Validations_RequiredIfComparisonAttribute__ctor_System_String_System_Object_KYS_Library_Helpers_CompareOperator_CompareOperatorConstants_" data-uid="KYS.Library.Validations.RequiredIfComparisonAttribute.#ctor(System.String,System.Object,KYS.Library.Helpers.CompareOperator.CompareOperatorConstants)">
-  RequiredIfComparisonAttribute(string, object, CompareOperatorConstants)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Validations/RequiredIfComparisonAttribute.cs/#L68"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">RequiredIfComparisonAttribute(string, object?, CompareOperatorConstants)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Validations/RequiredIfComparisonAttribute.cs/#L68"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Initialize new instance of <a class="xref" href="KYS.Library.Validations.RequiredIfComparisonAttribute.html">RequiredIfComparisonAttribute</a> class.</p>
@@ -355,7 +362,7 @@ public class RequiredIfComparisonAttribute : ValidationAttribute</code></pre>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public RequiredIfComparisonAttribute(string otherPropertyName, object matchedValue, CompareOperator.CompareOperatorConstants @operator)</code></pre>
+    <pre><code class="lang-csharp hljs">public RequiredIfComparisonAttribute(string otherPropertyName, object? matchedValue, CompareOperator.CompareOperatorConstants @operator)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -382,11 +389,11 @@ public class RequiredIfComparisonAttribute : ValidationAttribute</code></pre>
 
 
 
-  <a id="KYS_Library_Validations_RequiredIfComparisonAttribute__ctor_" data-uid="KYS.Library.Validations.RequiredIfComparisonAttribute.#ctor*"></a>
+  <a id="KYS_Library_Validations_RequiredIfComparisonAttribute__ctor_" data-uid="KYS.Library.Validations.RequiredIfComparisonAttribute.#ctor*" data-overload></a>
 
   <h3 id="KYS_Library_Validations_RequiredIfComparisonAttribute__ctor_System_String_System_Object_KYS_Library_Helpers_CompareOperator_CompareOperatorConstants_System_String_" data-uid="KYS.Library.Validations.RequiredIfComparisonAttribute.#ctor(System.String,System.Object,KYS.Library.Helpers.CompareOperator.CompareOperatorConstants,System.String)">
-  RequiredIfComparisonAttribute(string, object, CompareOperatorConstants, string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Validations/RequiredIfComparisonAttribute.cs/#L85"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">RequiredIfComparisonAttribute(string, object?, CompareOperatorConstants, string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Validations/RequiredIfComparisonAttribute.cs/#L85"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Initialize new instance of <a class="xref" href="KYS.Library.Validations.RequiredIfComparisonAttribute.html">RequiredIfComparisonAttribute</a> class.</p>
@@ -394,7 +401,7 @@ public class RequiredIfComparisonAttribute : ValidationAttribute</code></pre>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public RequiredIfComparisonAttribute(string otherPropertyName, object matchedValue, CompareOperator.CompareOperatorConstants @operator, string errorMessage)</code></pre>
+    <pre><code class="lang-csharp hljs">public RequiredIfComparisonAttribute(string otherPropertyName, object? matchedValue, CompareOperator.CompareOperatorConstants @operator, string errorMessage)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -424,11 +431,11 @@ public class RequiredIfComparisonAttribute : ValidationAttribute</code></pre>
 
 
 
-  <a id="KYS_Library_Validations_RequiredIfComparisonAttribute__ctor_" data-uid="KYS.Library.Validations.RequiredIfComparisonAttribute.#ctor*"></a>
+  <a id="KYS_Library_Validations_RequiredIfComparisonAttribute__ctor_" data-uid="KYS.Library.Validations.RequiredIfComparisonAttribute.#ctor*" data-overload></a>
 
   <h3 id="KYS_Library_Validations_RequiredIfComparisonAttribute__ctor_System_String_System_Object_System_String_" data-uid="KYS.Library.Validations.RequiredIfComparisonAttribute.#ctor(System.String,System.Object,System.String)">
-  RequiredIfComparisonAttribute(string, object, string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Validations/RequiredIfComparisonAttribute.cs/#L55"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">RequiredIfComparisonAttribute(string, object?, string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Validations/RequiredIfComparisonAttribute.cs/#L55"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Initialize new instance of <a class="xref" href="KYS.Library.Validations.RequiredIfComparisonAttribute.html">RequiredIfComparisonAttribute</a> class.</p>
@@ -436,7 +443,7 @@ public class RequiredIfComparisonAttribute : ValidationAttribute</code></pre>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public RequiredIfComparisonAttribute(string otherPropertyName, object matchedValue, string errorMessage)</code></pre>
+    <pre><code class="lang-csharp hljs">public RequiredIfComparisonAttribute(string otherPropertyName, object? matchedValue, string errorMessage)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -467,11 +474,11 @@ public class RequiredIfComparisonAttribute : ValidationAttribute</code></pre>
 </h2>
 
 
-  <a id="KYS_Library_Validations_RequiredIfComparisonAttribute_FormatErrorMessage_" data-uid="KYS.Library.Validations.RequiredIfComparisonAttribute.FormatErrorMessage*"></a>
+  <a id="KYS_Library_Validations_RequiredIfComparisonAttribute_FormatErrorMessage_" data-uid="KYS.Library.Validations.RequiredIfComparisonAttribute.FormatErrorMessage*" data-overload></a>
 
   <h3 id="KYS_Library_Validations_RequiredIfComparisonAttribute_FormatErrorMessage_System_String_" data-uid="KYS.Library.Validations.RequiredIfComparisonAttribute.FormatErrorMessage(System.String)">
-  FormatErrorMessage(string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Validations/RequiredIfComparisonAttribute.cs/#L139"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">FormatErrorMessage(string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Validations/RequiredIfComparisonAttribute.cs/#L141"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Applies formatting to an error message, based on the data field where the error occurred.</p>
@@ -512,11 +519,11 @@ public class RequiredIfComparisonAttribute : ValidationAttribute</code></pre>
 
 
 
-  <a id="KYS_Library_Validations_RequiredIfComparisonAttribute_IsValid_" data-uid="KYS.Library.Validations.RequiredIfComparisonAttribute.IsValid*"></a>
+  <a id="KYS_Library_Validations_RequiredIfComparisonAttribute_IsValid_" data-uid="KYS.Library.Validations.RequiredIfComparisonAttribute.IsValid*" data-overload></a>
 
   <h3 id="KYS_Library_Validations_RequiredIfComparisonAttribute_IsValid_System_Object_System_ComponentModel_DataAnnotations_ValidationContext_" data-uid="KYS.Library.Validations.RequiredIfComparisonAttribute.IsValid(System.Object,System.ComponentModel.DataAnnotations.ValidationContext)">
-  IsValid(object, ValidationContext)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Validations/RequiredIfComparisonAttribute.cs/#L104"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">IsValid(object?, ValidationContext)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Validations/RequiredIfComparisonAttribute.cs/#L104"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Determines whether the value from the current property is valid (neither null, empty nor default value)
@@ -525,7 +532,7 @@ if the value from the <code>otherPropertyInfo</code> is fulfilled (the formula),
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">protected override ValidationResult IsValid(object value, ValidationContext validationContext)</code></pre>
+    <pre><code class="lang-csharp hljs">protected override ValidationResult IsValid(object? value, ValidationContext validationContext)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>

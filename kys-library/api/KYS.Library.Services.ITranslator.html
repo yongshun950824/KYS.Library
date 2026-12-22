@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -89,7 +95,8 @@
 
 
   <h1 id="KYS_Library_Services_ITranslator" data-uid="KYS.Library.Services.ITranslator" class="text-break">
-Interface ITranslator  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Services/BaseTranslator.cs/#L13"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">Interface ITranslator</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Services/BaseTranslator.cs/#L10"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -121,11 +128,11 @@ Interface ITranslator  <a class="header-action link-secondary" title="View sourc
 </h2>
 
 
-  <a id="KYS_Library_Services_ITranslator_GetLanguages_" data-uid="KYS.Library.Services.ITranslator.GetLanguages*"></a>
+  <a id="KYS_Library_Services_ITranslator_GetLanguages_" data-uid="KYS.Library.Services.ITranslator.GetLanguages*" data-overload></a>
 
   <h3 id="KYS_Library_Services_ITranslator_GetLanguages" data-uid="KYS.Library.Services.ITranslator.GetLanguages">
-  GetLanguages()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Services/BaseTranslator.cs/#L19"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">GetLanguages()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Services/BaseTranslator.cs/#L16"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets the list of <a class="xref" href="KYS.Library.Services.LanguageResources.html">LanguageResources</a> containing the culture name and its resources.</p>
@@ -154,11 +161,11 @@ Interface ITranslator  <a class="header-action link-secondary" title="View sourc
 
 
 
-  <a id="KYS_Library_Services_ITranslator_Translate_" data-uid="KYS.Library.Services.ITranslator.Translate*"></a>
+  <a id="KYS_Library_Services_ITranslator_Translate_" data-uid="KYS.Library.Services.ITranslator.Translate*" data-overload></a>
 
   <h3 id="KYS_Library_Services_ITranslator_Translate_System_String_System_Globalization_CultureInfo_" data-uid="KYS.Library.Services.ITranslator.Translate(System.String,System.Globalization.CultureInfo)">
-  Translate(string, CultureInfo)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Services/BaseTranslator.cs/#L42"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">Translate(string, CultureInfo?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Services/BaseTranslator.cs/#L39"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Translate to selected language for provided <code>cultureName</code>. By default, translate to current/initialized language.</p>
@@ -166,7 +173,7 @@ Interface ITranslator  <a class="header-action link-secondary" title="View sourc
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">Result&lt;string&gt; Translate(string input, CultureInfo culture = null)</code></pre>
+    <pre><code class="lang-csharp hljs">Result&lt;string&gt; Translate(string input, CultureInfo? culture = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -196,11 +203,11 @@ Interface ITranslator  <a class="header-action link-secondary" title="View sourc
 
 
 
-  <a id="KYS_Library_Services_ITranslator_Translate_" data-uid="KYS.Library.Services.ITranslator.Translate*"></a>
+  <a id="KYS_Library_Services_ITranslator_Translate_" data-uid="KYS.Library.Services.ITranslator.Translate*" data-overload></a>
 
   <h3 id="KYS_Library_Services_ITranslator_Translate_System_String_System_String_" data-uid="KYS.Library.Services.ITranslator.Translate(System.String,System.String)">
-  Translate(string, string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Services/BaseTranslator.cs/#L34"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">Translate(string, string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Services/BaseTranslator.cs/#L31"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Translate to selected language for provided <code>cultureName</code>. By default, translate to current/initialized language.</p>
@@ -238,11 +245,11 @@ Interface ITranslator  <a class="header-action link-secondary" title="View sourc
 
 
 
-  <a id="KYS_Library_Services_ITranslator_TranslateToEnglish_" data-uid="KYS.Library.Services.ITranslator.TranslateToEnglish*"></a>
+  <a id="KYS_Library_Services_ITranslator_TranslateToEnglish_" data-uid="KYS.Library.Services.ITranslator.TranslateToEnglish*" data-overload></a>
 
   <h3 id="KYS_Library_Services_ITranslator_TranslateToEnglish_System_String_" data-uid="KYS.Library.Services.ITranslator.TranslateToEnglish(System.String)">
-  TranslateToEnglish(string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Services/BaseTranslator.cs/#L26"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">TranslateToEnglish(string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Services/BaseTranslator.cs/#L23"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Translate <code>input</code> to English word (by resource key).</p>
@@ -281,7 +288,7 @@ Interface ITranslator  <a class="header-action link-secondary" title="View sourc
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Services/BaseTranslator.cs/#L13" class="edit-link">Edit this page</a>
+          <a href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Services/BaseTranslator.cs/#L10" class="edit-link">Edit this page</a>
         </div>
 
 
