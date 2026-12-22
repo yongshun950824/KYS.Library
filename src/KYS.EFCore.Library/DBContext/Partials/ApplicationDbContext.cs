@@ -2,10 +2,6 @@
 using KYS.Library.Extensions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using static KYS.Library.Helpers.FormattingHelper;
 
 namespace KYS.EFCore.Library.DBContext
@@ -109,7 +105,7 @@ namespace KYS.EFCore.Library.DBContext
                 {
                     if (prop.Metadata.IsPrimaryKey())
                     {
-                        auditEntry.KeyValues[prop.Metadata.Name] = prop.CurrentValue;
+                        auditEntry.KeyValues[prop.Metadata.Name] = prop.CurrentValue!;
                     }
                     else
                     {
@@ -166,7 +162,7 @@ namespace KYS.EFCore.Library.DBContext
             var propertyName = property.Metadata.Name;
             if (property.Metadata.IsPrimaryKey())
             {
-                auditEntry.KeyValues[propertyName] = property.CurrentValue;
+                auditEntry.KeyValues[propertyName] = property.CurrentValue!;
                 return;
             }
 

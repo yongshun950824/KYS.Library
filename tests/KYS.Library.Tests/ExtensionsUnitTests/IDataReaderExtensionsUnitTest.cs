@@ -1,6 +1,4 @@
-using System;
 using System.Data;
-using System.Globalization;
 using KYS.Library.Extensions;
 using Moq;
 using NUnit.Framework;
@@ -9,17 +7,11 @@ namespace KYS.Library.Tests.ExtensionsUnitTests;
 
 public class IDataReaderExtensionsUnitTest
 {
-    [SetUp]
-    public void Setup()
-    {
-
-    }
-
-    private static Mock<IDataReader> SetupMock(string columnName, object value)
+    private static Mock<IDataReader> SetupMock(string columnName, object? value)
     {
         var mockReader = new Mock<IDataReader>();
         mockReader.Setup(r => r.GetOrdinal(columnName)).Returns(0);
-        mockReader.Setup(r => r.GetValue(0)).Returns(value);
+        mockReader.Setup(r => r.GetValue(0)).Returns(value ?? DBNull.Value);
         mockReader.Setup(r => r.IsDBNull(0)).Returns(value == null || value == DBNull.Value);
 
         return mockReader;

@@ -1,25 +1,16 @@
 ﻿using KYS.Library.Extensions;
 using NUnit.Framework;
-using System;
-using System.Collections.Generic;
 using System.Data;
-using System.Linq;
 
 namespace KYS.Library.Tests.ExtensionsUnitTests
 {
     internal class DataTableExtensionsUnitTest
     {
-        [SetUp]
-        public void Setup()
-        {
-
-        }
-
         [Test]
         public void IsNullOrEmpty_WithNull_ShouldReturnTrue()
         {
             // Arrange
-            DataTable dt = null;
+            DataTable? dt = null;
 
             // Act
             bool isNullOrEmpty = dt.IsNullOrEmpty();
@@ -66,7 +57,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         public void ToList_WithNull_ShouldReturnEmptyList()
         {
             // Arrange
-            DataTable dt = null;
+            DataTable? dt = null;
 
             // Act
             IList<Model> list = dt.ToList<Model>();
@@ -161,9 +152,9 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
             Assert.AreEqual(null, list[0].Description);
         }
 
-        private record Model(string Name, string Description)
+        private record Model(string? Name, string? Description)
         {
-            public Model(): this(null, null) { }
+            public Model() : this(null, null) { }
         };
     }
 }

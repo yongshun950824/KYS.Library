@@ -1,21 +1,12 @@
 ﻿using KYS.Library.Helpers;
 using NUnit.Framework;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
 using static KYS.Library.Helpers.CompareOperator;
 
 namespace KYS.Library.Tests.HelpersUnitTests
 {
     internal class ExpressionBuilderUnitTest
     {
-        [SetUp]
-        public void SetUp()
-        {
-
-        }
-
         [Test]
         public void CompileAndExpression_WithoutCriteria_ShouldReturnAll()
         {
@@ -40,7 +31,6 @@ namespace KYS.Library.Tests.HelpersUnitTests
         public void CompileAndExpression_WithCompareOperatorConstants_ShouldThrowException()
         {
             // Arrange
-            var input = new int[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
             var filters = new List<FilterCriteria<int>>
             {
                 new FilterCriteria<int>
@@ -56,7 +46,7 @@ namespace KYS.Library.Tests.HelpersUnitTests
 
             // Assert
             Assert.IsInstanceOf<InvalidEnumArgumentException>(ex);
-            Assert.AreEqual(expectedEx.Message, ex.Message);
+            Assert.AreEqual(expectedEx.Message, ex!.Message);
         }
 
         [Test]

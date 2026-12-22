@@ -1,26 +1,19 @@
 ﻿using KYS.Library.Extensions;
 using NUnit.Framework;
-using System;
 
 namespace KYS.Library.Tests.ExtensionsUnitTests
 {
     internal class StringExtensionsUnitTest
     {
-        [SetUp]
-        public void Setup()
-        {
-
-        }
-
         [Test]
         public void RemovePostFix_WithNull_ShouldReturnNull()
         {
             // Arrange
-            string input = null;
+            string input = null!;
             string expectedValue = input;
 
             // Act
-            string actualValue = StringExtensions.RemovePostFix(input, [","]);
+            string actualValue = StringExtensions.RemovePostFix(input, ",");
 
             // Assert
             Assert.AreEqual(expectedValue, actualValue);
@@ -34,7 +27,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
             string expectedValue = input;
 
             // Act
-            string actualValue = StringExtensions.RemovePostFix(input, [","]);
+            string actualValue = StringExtensions.RemovePostFix(input, ",");
 
             // Assert
             Assert.AreEqual(expectedValue, actualValue);
@@ -48,7 +41,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
             string expectedValue = input;
 
             // Act
-            string actualValue = StringExtensions.RemovePostFix(input, null);
+            string actualValue = StringExtensions.RemovePostFix(input, null!);
 
             // Assert
             Assert.AreEqual(expectedValue, actualValue);
@@ -104,7 +97,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
             string expectedValue = "!@test";
 
             // Act
-            string actualValue = StringExtensions.RemovePostFix(input, ["!", "@"]);
+            string actualValue = StringExtensions.RemovePostFix(input, "!", "@");
 
             // Assert
             Assert.AreEqual(expectedValue, actualValue);
@@ -113,11 +106,11 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         public void RemovePreFix_WithNull_ShouldReturnNull()
         {
             // Arrange
-            string input = null;
+            string input = null!;
             string expectedValue = input;
 
             // Act
-            string actualValue = StringExtensions.RemovePreFix(input, [","]);
+            string actualValue = StringExtensions.RemovePreFix(input, ",");
 
             // Assert
             Assert.AreEqual(expectedValue, actualValue);
@@ -131,7 +124,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
             string expectedValue = input;
 
             // Act
-            string actualValue = StringExtensions.RemovePreFix(input, [","]);
+            string actualValue = StringExtensions.RemovePreFix(input, ",");
 
             // Assert
             Assert.AreEqual(expectedValue, actualValue);
@@ -145,7 +138,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
             string expectedValue = input;
 
             // Act
-            string actualValue = StringExtensions.RemovePreFix(input, null);
+            string actualValue = StringExtensions.RemovePreFix(input, null!);
 
             // Assert
             Assert.AreEqual(expectedValue, actualValue);
@@ -201,10 +194,36 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
             string expectedValue = "test@!";
 
             // Act
-            string actualValue = StringExtensions.RemovePreFix(input, ["!", "@"]);
+            string actualValue = StringExtensions.RemovePreFix(input, "!", "@");
 
             // Assert
             Assert.AreEqual(expectedValue, actualValue);
+        }
+
+        [Test]
+        public void IsValidBase64_WithValidBase64_ShouldReturnTrue()
+        {
+            // Arrange
+            string input = "SGVsbG8gV29ybGQh"; // "Hello World!" in Base64
+
+            // Act
+            bool actualValue = StringExtensions.IsValidBase64(input);
+
+            // Assert
+            Assert.IsTrue(actualValue);
+        }
+
+        [Test]
+        public void IsValidBase64_WithInvalidBase64_ShouldReturnFalse()
+        {
+            // Arrange
+            string input = "InvalidBase64String";
+
+            // Act
+            bool actualValue = StringExtensions.IsValidBase64(input);
+
+            // Assert
+            Assert.IsFalse(actualValue);
         }
 
         [Test]
@@ -225,35 +244,33 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         public void StringJoin_WithNull_ShouldThrowArgumentNullException()
         {
             // Arrange
-            string[] inputs = null;
-            ArgumentNullException expectedException = new ArgumentNullException("values");
+            string[] inputs = null!;
 
             // Act
             var ex = Assert.Throws<ArgumentNullException>(() => StringExtensions.Join(",", false, inputs));
 
             // Assert
-            Assert.AreEqual(expectedException.Message, ex.Message);
+            Assert.AreEqual("values", ex?.ParamName);
         }
 
         [Test]
         public void StringJoin_WithNullAsSeparator_ShouldThrowArgumentNullException()
         {
             // Arrange
-            string[] inputs = new string[] { "a", "b", null, "c", null };
-            ArgumentNullException expectedException = new ArgumentNullException("separator");
+            string?[] inputs = ["a", "b", null, "c", null];
 
             // Act
-            var ex = Assert.Throws<ArgumentNullException>(() => StringExtensions.Join(inputs, null, false));
+            var ex = Assert.Throws<ArgumentNullException>(() => StringExtensions.Join(inputs, null!, false));
 
             // Assert
-            Assert.AreEqual(expectedException.Message, ex.Message);
+            Assert.AreEqual("separator", ex?.ParamName);
         }
 
         [Test]
         public void StringJoin_WithNullEntry_ShouldRemoveEmptyEntriesAndReturnJoinedString()
         {
             // Arrange
-            string[] inputs = new string[] { "a", "b", null, "c", null };
+            string?[] inputs = ["a", "b", null, "c", null];
             string expectedValue = "a,b,c";
 
             // Act
@@ -267,7 +284,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         public void ToInvariantString_WithNull_ShouldReturnNull()
         {
             // Arrange
-            object value = null;
+            object? value = null;
 
             // Act & Assert
             Assert.IsNull(value.ToInvariantString());
@@ -304,7 +321,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         public void Truncate_WithNullValue_ShouldReturnNull()
         {
             // Arrage
-            string input = null;
+            string? input = null;
 
             // Act
             var result = input.Truncate(1);
@@ -331,14 +348,14 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         {
             // Arrage
             string input = String.Empty;
-            var expectedEx = new ArgumentException("The length must be positive value and more than zero.", "length");
 
             // Act
             var ex = Assert.Catch<ArgumentException>(() => input.Truncate(0));
 
             // Assert
             Assert.IsInstanceOf<ArgumentException>(ex);
-            Assert.AreEqual(expectedEx.Message, ex.Message);
+            Assert.AreEqual("length", ex!.ParamName);
+            Assert.StringStartsWith("The length must be positive value and more than zero.", ex.Message);
         }
 
         [Test]

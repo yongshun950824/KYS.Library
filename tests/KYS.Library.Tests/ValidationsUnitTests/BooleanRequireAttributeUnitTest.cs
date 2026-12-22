@@ -1,18 +1,11 @@
-﻿using KYS.Library.Validations;
+﻿using System.ComponentModel.DataAnnotations;
+using KYS.Library.Validations;
 using NUnit.Framework;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
 
 namespace KYS.Library.Tests.ValidationsUnitTests
 {
     internal class BooleanRequireAttributeUnitTest
     {
-        [SetUp]
-        public void Setup()
-        {
-
-        }
-
         [Test]
         public void BooleanRequire_WithTrueValue_ShouldPassValidation()
         {

@@ -1,6 +1,4 @@
-﻿using System;
-using System.IO;
-using KYS.Library.Helpers;
+﻿using KYS.Library.Helpers;
 using NUnit.Framework;
 
 namespace KYS.Library.Tests.HelpersUnitTests
@@ -40,7 +38,7 @@ namespace KYS.Library.Tests.HelpersUnitTests
             string tempFilePath = Path.GetTempFileName();
 
             // Act
-            var result = FileHelper.WriteFile((MemoryStream)null, tempFilePath);
+            var result = FileHelper.WriteFile((MemoryStream)null!, tempFilePath);
 
             // Assert
             Assert.IsFalse(result.IsSuccess);
@@ -115,7 +113,7 @@ namespace KYS.Library.Tests.HelpersUnitTests
             string tempFilePath = Path.GetTempFileName();
 
             // Act 
-            var result = FileHelper.WriteFile((byte[])null, tempFilePath);
+            var result = FileHelper.WriteFile((byte[])null!, tempFilePath);
 
             // Assert
             Assert.IsFalse(result.IsSuccess);
@@ -180,7 +178,7 @@ namespace KYS.Library.Tests.HelpersUnitTests
         public void LoadFileToMemoryStream_WithEmptyFilePath_ShouldReturnResultFailure()
         {
             // Act 
-            var result = FileHelper.LoadFileToMemoryStream(null);
+            var result = FileHelper.LoadFileToMemoryStream(null!);
 
             // Assert
             Assert.IsFalse(result.IsSuccess);

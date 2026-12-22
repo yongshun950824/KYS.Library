@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using static KYS.Library.Helpers.JsonHelper;
@@ -26,7 +24,7 @@ namespace KYS.Library.Tests.HelpersUnitTests
 
             // Assert
             Assert.IsInstanceOf<InvalidEnumArgumentException>(ex);
-            Assert.AreEqual(expectedEx.Message, ex.Message);
+            Assert.AreEqual(expectedEx.Message, ex!.Message);
         }
 
         [Test]
@@ -50,7 +48,7 @@ namespace KYS.Library.Tests.HelpersUnitTests
             Assert.AreEqual(3, flattenedDict.Count);
             Assert.AreEqual("TestItem", flattenedDict["Name"]);
             Assert.AreEqual(42L, flattenedDict["Value"]); // JValue.Value<object>() often returns long for int
-            Assert.AreEqual(testDate, Helpers.ParseDateFromIso8601(flattenedDict["Date"].ToString())); // Expect DateTime due to serializer settings
+            Assert.AreEqual(testDate, Helpers.ParseDateFromIso8601(flattenedDict["Date"]!.ToString()!)); // Expect DateTime due to serializer settings
         }
 
         [Test]
@@ -94,7 +92,7 @@ namespace KYS.Library.Tests.HelpersUnitTests
             Assert.AreEqual("metaValue", flattenedDict["Metadata.key"]);
 
             // Boolean property
-            Assert.IsTrue((bool)flattenedDict["IsActive"]);
+            Assert.IsTrue((bool)flattenedDict["IsActive"]!);
 
             // Null property (value should be null)
             Assert.IsNull(flattenedDict["NullValue"]);
@@ -144,7 +142,7 @@ namespace KYS.Library.Tests.HelpersUnitTests
             Assert.AreEqual("Item1", flattenedDict["[1].Name"]);
             Assert.AreEqual(2L, flattenedDict["[1].Value"]);
             // Note: Date comparison relies on the JsonSerializer settings for RoundtripKind
-            Assert.AreEqual(testDate, Helpers.ParseDateFromIso8601(flattenedDict["[0].Date"].ToString()));
+            Assert.AreEqual(testDate, Helpers.ParseDateFromIso8601(flattenedDict["[0].Date"]!.ToString()!));
         }
 
         [Test]
@@ -183,7 +181,7 @@ namespace KYS.Library.Tests.HelpersUnitTests
             Assert.AreEqual(3, flattenedDict.Count);
             Assert.AreEqual(10L, flattenedDict["[0]"]);
             Assert.AreEqual("ten", flattenedDict["[1]"]);
-            Assert.IsTrue((bool)flattenedDict["[2]"]);
+            Assert.IsTrue((bool)flattenedDict["[2]"]!);
         }
 
         [Test]
@@ -322,20 +320,20 @@ namespace KYS.Library.Tests.HelpersUnitTests
 
         private class SimpleObject
         {
-            public string Name { get; set; }
+            public string Name { get; set; } = null!;
             public int Value { get; set; }
             public DateTime Date { get; set; }
         }
 
         private class NestedObject
         {
-            public string Id { get; set; }
-            public SimpleObject Detail { get; set; }
-            public List<string> Tags { get; set; } = new List<string>();
-            public Dictionary<string, object> Metadata { get; set; }
-            public int[] Counts { get; set; } = Array.Empty<int>();
+            public string Id { get; set; } = null!;
+            public SimpleObject Detail { get; set; } = null!;
+            public List<string> Tags { get; set; } = [];
+            public Dictionary<string, object> Metadata { get; set; } = [];
+            public int[] Counts { get; set; } = [];
             public bool? IsActive { get; set; }
-            public object NullValue { get; set; }
+            public object? NullValue { get; set; }
         }
     }
 }

@@ -35,5 +35,16 @@ namespace KYS.Library.Tests
             That(() => JsonSerializer.Serialize(actual, _serializerOptions),
                 Is.Not.EqualTo(JsonSerializer.Serialize(expected, _serializerOptions)).IgnoreCase);
         }
+
+        /// <summary>
+        /// Asserts that the (string) portion is started with. Returns without throwing an exception when
+        /// inside a multiple assert block.
+        /// </summary>
+        /// <param name="expected">Expected value to be started with</param>
+        /// <param name="actual">Actual value to be compared</param>
+        public static void StringStartsWith(string expected, string actual)
+        {
+            That(() => actual.StartsWith(expected), Is.True);
+        }
     }
 }

@@ -2,7 +2,6 @@
 using Microsoft.Extensions.Caching.Memory;
 using Moq;
 using NUnit.Framework;
-using System;
 
 namespace KYS.Library.Tests.ExtensionsUnitTests
 {
@@ -18,7 +17,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
             var cacheMock = new Mock<IMemoryCache>();
             var entryMock = new Mock<ICacheEntry>();
 
-            object storedValue = null;
+            object? storedValue = null;
             entryMock.SetupProperty(e => e.Value);
             entryMock
                 .SetupSet(e => e.Value = It.IsAny<object>())
@@ -46,7 +45,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
             var cacheMock = new Mock<IMemoryCache>();
             var entryMock = new Mock<ICacheEntry>();
 
-            object storedValue = null;
+            object? storedValue = null;
             entryMock.SetupProperty(e => e.Value);
             entryMock
                 .SetupSet(e => e.Value = It.IsAny<object>())
@@ -71,13 +70,13 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
             string key = "myKey";
 
             var cacheMock = new Mock<IMemoryCache>();
-            object dummy;
+            object? dummy;
             cacheMock
                 .Setup(c => c.TryGetValue(key, out dummy))
                 .Returns(false);
 
             // Act
-            var result = cacheMock.Object.Get(key, out string value);
+            var result = cacheMock.Object.Get(key, out string? _);
 
             // Assert
             cacheMock.Verify(c => c.TryGetValue(key, out dummy), Times.Once);
@@ -89,7 +88,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         {
             // Arrange
             string key = "myKey";
-            object cacheValue = "myValue";
+            object? cacheValue = "myValue";
 
             var cacheMock = new Mock<IMemoryCache>();
             cacheMock

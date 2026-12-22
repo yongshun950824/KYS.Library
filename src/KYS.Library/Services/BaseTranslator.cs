@@ -1,7 +1,4 @@
-using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
 using CSharpFunctionalExtensions;
 using KYS.Library.Extensions;
 
@@ -39,7 +36,7 @@ namespace KYS.Library.Services
         /// <param name="input">A key for the resource.</param>
         /// <param name="culture">The culture chosen for the translation. By default, uses the current culture if it is not provided.</param>
         /// <returns>A <see cref="Result{T}"/> containing the translated text.</returns>
-        Result<string> Translate(string input, CultureInfo culture = null);
+        Result<string> Translate(string input, CultureInfo? culture = null);
     }
 
     /// <summary>
@@ -54,7 +51,7 @@ namespace KYS.Library.Services
         /// </summary>
         /// <param name="currentCulture">The <see cref="CultureInfo"/> instance represents the current culture.</param>
         /// <param name="cultures">The list of available <see cref="CultureInfo"/> instance(s).</param>
-        protected BaseTranslator(CultureInfo currentCulture = null, List<CultureInfo> cultures = null)
+        protected BaseTranslator(CultureInfo? currentCulture = null, List<CultureInfo>? cultures = null)
         {
             Cultures = InitCultureInfos(cultures);
             CurrentCulture = InitCurrentCulture(currentCulture);
@@ -73,29 +70,29 @@ namespace KYS.Library.Services
         /// <summary>
         /// Get the list of available cultures.
         /// </summary>
-        public List<LanguageResources> LanguageResources { get; private set; }
+        public List<LanguageResources> LanguageResources { get; private set; } = [];
 
         /// <summary>
         /// Gets the lookup for translations.
         /// </summary>
-        protected Dictionary<string, Dictionary<string, string>> CultureLookups { get; private set; }
+        protected Dictionary<string, Dictionary<string, string>> CultureLookups { get; private set; } = [];
 
         /// <summary>
         /// Gets the lookup for English translations.
         /// </summary>
-        protected Dictionary<string, string> EnglishLookup { get; private set; }
+        protected Dictionary<string, string> EnglishLookup { get; private set; } = new Dictionary<string, string>();
 
         /// <summary>
         /// Gets the lookup for resource translations.
         /// </summary>
-        protected Dictionary<string, Dictionary<string, Dictionary<string, string>>> ResourceLookups { get; private set; }
+        protected Dictionary<string, Dictionary<string, Dictionary<string, string>>> ResourceLookups { get; private set; } = [];
 
         /// <summary>
         /// Initialize provided culture as current culture. Otherwise, use current culture of the system.
         /// </summary>
         /// <param name="currentCulture">Provided culture to be used as current culture.</param>
         /// <returns>The <see cref="CultureInfo"/> instance if provided or current culture.</returns>
-        protected static CultureInfo InitCurrentCulture(CultureInfo currentCulture)
+        protected static CultureInfo InitCurrentCulture(CultureInfo? currentCulture)
         {
             return currentCulture ?? CultureInfo.CurrentCulture;
         }
@@ -105,7 +102,7 @@ namespace KYS.Library.Services
         /// </summary>
         /// <param name="cultures">The list of available <see cref="CultureInfo"/> instance(s).</param>
         /// <returns>The list of available culture(s).</returns>
-        protected static List<CultureInfo> InitCultureInfos(List<CultureInfo> cultures)
+        protected static List<CultureInfo> InitCultureInfos(List<CultureInfo>? cultures)
         {
             if (cultures.IsNullOrEmpty())
             {
@@ -113,7 +110,7 @@ namespace KYS.Library.Services
                     .ToList();
             }
 
-            cultures.Insert(0, CultureInfo.InvariantCulture);
+            cultures!.Insert(0, CultureInfo.InvariantCulture);
 
             return cultures;
         }
@@ -135,13 +132,13 @@ namespace KYS.Library.Services
         /// <returns>A <see cref="Result{T}"/> containing the translated text.</returns>
         public Result<string> Translate(string input, string cultureName)
         {
-            CultureInfo culture = null;
+            CultureInfo? culture = null;
             if (!String.IsNullOrEmpty(cultureName))
             {
                 culture = new CultureInfo(cultureName);
             }
 
-            return Translate(input, culture);
+            return Translate(input, culture!);
         }
 
         /// <summary>
@@ -150,12 +147,12 @@ namespace KYS.Library.Services
         /// <param name="input">A key for the resource.</param>
         /// <param name="culture">The culture chosen for the translation. By default, uses the current culture if it is not provided.</param>
         /// <returns>A <see cref="Result{T}"/> containing the translated text.</returns>
-        public Result<string> Translate(string input, CultureInfo culture = null)
+        public Result<string> Translate(string input, CultureInfo? culture = null)
         {
             culture ??= CurrentCulture;
 
             if (CultureLookups.TryGetValue(culture.Name, out var cultureDict)
-                && cultureDict.TryGetValue(input, out string translatedText))
+                && cultureDict.TryGetValue(input, out string? translatedText))
             {
                 return Result.Success(translatedText);
             }
@@ -170,7 +167,7 @@ namespace KYS.Library.Services
         /// <returns>A <see cref="Result{T}"/> containing the translated English text.</returns>
         public Result<string> TranslateToEnglish(string input)
         {
-            if (EnglishLookup.TryGetValue(input, out string translatedText))
+            if (EnglishLookup.TryGetValue(input, out string? translatedText))
             {
                 return Result.Success(translatedText);
             }
@@ -253,10 +250,10 @@ namespace KYS.Library.Services
         /// <summary>
         /// Gets or sets the culture name.
         /// </summary>
-        public string CultureName { get; set; }
+        public required string CultureName { get; set; }
         /// <summary>
         /// Gets or sets the key-value pairs with the resource file name and its languages in key-value pair. 
         /// </summary>
-        public Dictionary<string, Dictionary<string, string>> Resources { get; set; }
+        public Dictionary<string, Dictionary<string, string>> Resources { get; set; } = [];
     }
 }

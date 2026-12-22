@@ -1,7 +1,4 @@
-﻿using System;
-using System.IO;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Text;
 using KYS.Library.Helpers;
 using NUnit.Framework;
 
@@ -46,7 +43,7 @@ namespace KYS.Library.Tests.HelpersUnitTests
         public void WriteStringIntoStream_WithNullString_ShouldReturnNull()
         {
             // Arrange
-            string input = null;
+            string input = null!;
 
             // Act
             using Stream stream = StreamHelper.WriteStringIntoStream(input);
@@ -102,7 +99,7 @@ namespace KYS.Library.Tests.HelpersUnitTests
         public void ToMemoryStream_WithNullInput_ShouldThrowNullReferenceException()
         {
             // Arrange
-            byte[] input = null;
+            byte[] input = null!;
 
             // Act
             var result = StreamHelper.ToMemoryStream(input);
@@ -145,7 +142,7 @@ namespace KYS.Library.Tests.HelpersUnitTests
         public void ToByteArray_WithNullInput_ShouldThrowNullReferenceException()
         {
             // Arrange
-            MemoryStream ms = null;
+            MemoryStream ms = null!;
 
             // Act & Assert
             Assert.Throws<NullReferenceException>(() => StreamHelper.ToByteArray(ms));
@@ -194,10 +191,41 @@ namespace KYS.Library.Tests.HelpersUnitTests
         }
 
         [Test]
+        public void ToBase64_WithNullValue_ShouldReturnResultFailure()
+        {
+            // Arrange
+            Stream stream = null!;
+
+            // Act
+            var result = StreamHelper.ToBase64(stream);
+
+            // Assert
+            Assert.IsFalse(result.IsSuccess);
+            Assert.AreEqual(DomainErrors.CannotBeNull("stream"), result.Error);
+        }
+
+        [Test]
+        public void ToBase64_WithStream_ShouldReturnBase64()
+        {
+            // Arrange
+            var value = "Hello World!";
+            var bytes = Encoding.UTF8.GetBytes(value);
+            var expectedBase64 = Convert.ToBase64String(bytes);
+            using var stream = new MemoryStream(bytes);
+
+            // Act
+            var result = StreamHelper.ToBase64(stream);
+
+            // Assert
+            Assert.IsTrue(result.IsSuccess);
+            Assert.AreEqual(expectedBase64, result.Value);
+        }
+
+        [Test]
         public async Task ToBase64Async_WithNullValue_ShouldReturnResultFailure()
         {
             // Arrange
-            Stream stream = null;
+            Stream stream = null!;
 
             // Act
             var result = await StreamHelper.ToBase64Async(stream);

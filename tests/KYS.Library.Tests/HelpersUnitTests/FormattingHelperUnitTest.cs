@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using KYS.Library.Helpers;
+﻿using KYS.Library.Helpers;
 using NUnit.Framework;
 using static KYS.Library.Helpers.FormattingHelper;
 
@@ -8,12 +6,6 @@ namespace KYS.Library.Tests.HelpersUnitTests
 {
     internal class FormattingHelperUnitTest
     {
-        [SetUp]
-        public void Setup()
-        {
-
-        }
-
         public static IEnumerable<dynamic> TestCases
         {
             get
@@ -55,7 +47,7 @@ namespace KYS.Library.Tests.HelpersUnitTests
         public void Convert_WithNullString_ShouldReturnResultSuccessWithOriginalValue()
         {
             // Arrange
-            string input = null;
+            string input = null!;
 
             // Act
             var result = FormattingHelper.Convert(input, Formatting.SnakeCase);

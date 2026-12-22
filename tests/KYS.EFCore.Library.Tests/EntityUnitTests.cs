@@ -1,4 +1,3 @@
-using System;
 using NUnit.Framework;
 
 namespace KYS.EFCore.Library.Tests;
@@ -240,8 +239,8 @@ public class EntityUnitTests
     public void RelationalOperators_Equal_WithNullEntities_ShouldReturnTrue()
     {
         // Arrange
-        TestEntity? e1 = null;
-        TestEntity? e2 = null;
+        TestEntity? e1 = null!;
+        TestEntity? e2 = null!;
 
         // Act & Assert
         Assert.IsTrue(e1 == e2);
@@ -251,7 +250,7 @@ public class EntityUnitTests
     public void RelationalOperators_Equal_WithOneNullEntity_ShouldReturnFalse()
     {
         // Arrange
-        TestEntity? e1 = null;
+        TestEntity? e1 = null!;
         var e2 = new TestEntity();
         e2.SetId(1);
 

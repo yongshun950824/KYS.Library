@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
+﻿using System.ComponentModel.DataAnnotations;
 using Newtonsoft.Json;
 using NUnit.Framework;
 using JsonObjectAttribute = KYS.Library.Validations.JsonObjectAttribute;
@@ -10,16 +7,11 @@ namespace KYS.Library.Tests.ValidationsUnitTests
 {
     public class JsonObjectAttributeUnitTest
     {
-        [SetUp]
-        public void Setup()
-        {
-        }
-
         public static IEnumerable<TestCaseData> TestCases
         {
             get
             {
-                List<List<object>> testCases =
+                List<List<object?>> testCases =
                 [
                     #region Valid JSON object case
                     [
@@ -77,9 +69,14 @@ namespace KYS.Library.Tests.ValidationsUnitTests
                         $"Prop is invalid JSON object. Please provide a valid JSON object."
                     ],
                     [
+                        new ValidationWithNotAllowNullOrEmptyAndMessageModel { Prop = null },
+                        false,
+                        "The value cannot be null or empty."
+                    ],
+                    [
                         new ValidationWithNotAllowNullOrEmptyAndMessageModel { Prop = "" },
                         false,
-                        $"Prop is invalid JSON object. Please provide a valid JSON object."
+                        "The value cannot be null or empty."
                     ],
                     [
                         new ValidationWithNotAllowNullOrEmptyAndMessageModel { Prop = "{ \"PropOne\": \"Missing comma\" \"PropTwo\": null }" },
@@ -151,39 +148,39 @@ namespace KYS.Library.Tests.ValidationsUnitTests
 
             // Assert
             Assert.IsInstanceOf<InvalidOperationException>(ex);
-            Assert.That($"{nameof(JsonObjectAttribute)} can be only applied to string properties.", Is.EqualTo(ex.Message));
+            Assert.That($"{nameof(JsonObjectAttribute)} can be only applied to string properties.", Is.EqualTo(ex!.Message));
         }
 
         public class ValidationModel
         {
             [JsonObject]
-            public string Prop { get; set; }
+            public string? Prop { get; set; }
         }
 
         public class ValidationWithNonStringModel
         {
             [JsonObject]
-            public object Prop { get; set; }
+            public object? Prop { get; set; }
         }
 
         public class ValidationWithAllowNullOrEmptyModel
         {
             [JsonObject(IsAllowNullOrEmpty = true)]
-            public string Prop { get; set; }
+            public string? Prop { get; set; }
         }
 
         public class ValidationWithMessageModel
         {
             // [JsonObject(ErrorMessage = "Prop is invalid JSON object. Please provide a valid JSON object.")]
             [JsonObject("Prop is invalid JSON object. Please provide a valid JSON object.")]
-            public string Prop { get; set; }
+            public string? Prop { get; set; }
         }
 
         public class ValidationWithNotAllowNullOrEmptyAndMessageModel
         {
             // [JsonObject(IsAllowNullOrEmpty = false, ErrorMessage = "Prop is invalid JSON object. Please provide a valid JSON object.")]
             [JsonObject(false, "Prop is invalid JSON object. Please provide a valid JSON object.")]
-            public string Prop { get; set; }
+            public string? Prop { get; set; }
         }
     }
 }

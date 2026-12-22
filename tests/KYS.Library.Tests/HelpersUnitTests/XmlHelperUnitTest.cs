@@ -1,8 +1,5 @@
 ﻿using KYS.Library.Helpers;
 using NUnit.Framework;
-using System;
-using System.Collections.Generic;
-using System.IO;
 using System.Text.Json;
 using System.Xml;
 using System.Xml.Linq;
@@ -11,10 +8,10 @@ namespace KYS.Library.Tests.HelpersUnitTests
 {
     internal class XmlHelperUnitTest
     {
-        private string _outputDir;
-        private Person _person;
-        private string _personXml;
-        private XDocument _personXDoc;
+        private string _outputDir = null!;
+        private Person _person = null!;
+        private string _personXml = null!;
+        private XDocument _personXDoc = null!;
 
         [SetUp]
         public void SetUp()
@@ -200,7 +197,7 @@ namespace KYS.Library.Tests.HelpersUnitTests
             Person expectedResult = _person;
 
             // Act
-            Person result = XmlHelper.Deserialize<Person>(xmlDocument);
+            Person? result = XmlHelper.Deserialize<Person>(xmlDocument);
 
             // Assert
             Assert.IsNotNull(result);
@@ -216,7 +213,7 @@ namespace KYS.Library.Tests.HelpersUnitTests
             Person expectedResult = _person;
 
             // Act
-            Person result = XmlHelper.Deserialize<Person>(xDocument);
+            Person? result = XmlHelper.Deserialize<Person>(xDocument);
 
             // Assert
             Assert.IsNotNull(result);
@@ -227,15 +224,15 @@ namespace KYS.Library.Tests.HelpersUnitTests
 
     public class Person
     {
-        public string Name { get; set; }
+        public string Name { get; set; } = null!;
         public int Age { get; set; }
-        public List<Car> Cars { get; set; }
+        public List<Car> Cars { get; set; } = [];
     }
 
     public class Car
     {
-        public string Brand { get; set; }
-        public string Model { get; set; }
-        public string VehicleRegistrationNo { get; set; }
+        public string Brand { get; set; } = null!;
+        public string Model { get; set; } = null!;
+        public string VehicleRegistrationNo { get; set; } = null!;
     }
 }

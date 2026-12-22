@@ -11,7 +11,7 @@ namespace KYS.EFCore.Library.Tests.DbContextUnitTests;
 public class ApplicationDbContextUnitTests
 {
     private SqliteConnection? _connection;
-    private TestApplicationDbContext? _context;
+    private TestApplicationDbContext _context = null!;
 
     [SetUp]
     public void Setup()
@@ -40,7 +40,7 @@ public class ApplicationDbContextUnitTests
         // Arrange
         var userId = Guid.NewGuid();
         var category = new Category { Name = "Electronics" };
-        _context!.Categories.Add(category);
+        _context.Categories.Add(category);
 
         // Act
         var result = await _context.SaveChangesWithAuditAsync(userId);
@@ -62,7 +62,7 @@ public class ApplicationDbContextUnitTests
         // Arrange
         var userId = Guid.NewGuid();
         var category = new Category { Name = "Electronics" };
-        _context!.Categories.Add(category);
+        _context.Categories.Add(category);
 
         // Diagnostic: ensure EF treats GeneratedCode as a temporary, store-generated value
         _context.ChangeTracker.DetectChanges();
@@ -85,7 +85,7 @@ public class ApplicationDbContextUnitTests
 
         // The GeneratedCode is a non-primary, DB-generated column that should
         // be captured into the audit record's JSON payload (NewValues branch).
-        Assert.IsTrue(actionLog.RecordValue.Contains("GeneratedCode"),
+        Assert.IsTrue(actionLog.RecordValue!.Contains("GeneratedCode"),
             "RecordValue should contain the GeneratedCode field populated by the database.");
     }
 
@@ -95,7 +95,7 @@ public class ApplicationDbContextUnitTests
         // Arrange
         var userId = Guid.NewGuid();
         var category = new Category { Name = "Electronics" };
-        _context!.Categories.Add(category);
+        _context.Categories.Add(category);
 
         // Act
         var result = await _context.SaveChangesWithAuditAsync(userId, Formatting.SnakeCase);
@@ -117,7 +117,7 @@ public class ApplicationDbContextUnitTests
         // Arrange
         var userId = Guid.NewGuid();
         var category = new Category { Name = "Electronics" };
-        _context!.Categories.Add(category);
+        _context.Categories.Add(category);
         await _context.SaveChangesAsync();
 
         // Clear action logs
@@ -151,7 +151,7 @@ public class ApplicationDbContextUnitTests
         // Arrange
         var userId = Guid.NewGuid();
         var category = new Category { Name = "Books" };
-        _context!.Categories.Add(category);
+        _context.Categories.Add(category);
         await _context.SaveChangesAsync();
 
         // Clear action logs and detach to simulate a fresh tracked update
@@ -181,7 +181,7 @@ public class ApplicationDbContextUnitTests
         // Arrange
         var userId = Guid.NewGuid();
         var category = new Category { Name = "Electronics" };
-        _context!.Categories.Add(category);
+        _context.Categories.Add(category);
         await _context.SaveChangesAsync();
 
         // Clear action logs
@@ -214,7 +214,7 @@ public class ApplicationDbContextUnitTests
         // Arrange
         var userId = Guid.NewGuid();
         var category = new Category { Name = "Electronics" };
-        _context!.Categories.Add(category);
+        _context.Categories.Add(category);
         await _context.SaveChangesAsync();
 
         // Clear action logs
@@ -245,8 +245,8 @@ public class ApplicationDbContextUnitTests
         var userId = Guid.NewGuid();
         var category1 = new Category { Name = "Electronics" };
         var category2 = new Category { Name = "Books" };
-        _context!.Categories.Add(category1);
-        _context!.Categories.Add(category2);
+        _context.Categories.Add(category1);
+        _context.Categories.Add(category2);
 
         // Act
         var result = await _context.SaveChangesWithAuditAsync(userId);
@@ -263,7 +263,7 @@ public class ApplicationDbContextUnitTests
     {
         // Arrange
         var category = new Category { Name = "Electronics" };
-        _context!.Categories.Add(category);
+        _context.Categories.Add(category);
         await _context.SaveChangesAsync();
 
         // Clear action logs
@@ -284,7 +284,7 @@ public class ApplicationDbContextUnitTests
     {
         // Arrange
         var category = new Category { Name = "Electronics" };
-        _context!.Categories.Add(category);
+        _context.Categories.Add(category);
 
         // Act & Assert
         var exception = await Assert.ThrowsAsync<InvalidOperationException>(
@@ -300,7 +300,7 @@ public class ApplicationDbContextUnitTests
     {
         // Arrange
         var category = new Category { Name = "Electronics" };
-        _context!.Categories.Add(category);
+        _context.Categories.Add(category);
 
         // Act
         var result = await _context.SaveChangesWithAuditAsync(null);
@@ -318,7 +318,7 @@ public class ApplicationDbContextUnitTests
         // Arrange
         var userId = Guid.NewGuid();
         var category = new Category { Name = "Electronics" };
-        _context!.Categories.Add(category);
+        _context.Categories.Add(category);
         await _context.SaveChangesWithAuditAsync();
 
         // Clear action logs
@@ -367,7 +367,7 @@ public class ApplicationDbContextUnitTests
     public async Task SaveChangesWithAuditAsync_NoEntry_ShouldNotInsertActionLogEntry()
     {
         // Ac
-        await _context!.SaveChangesWithAuditAsync();
+        await _context.SaveChangesWithAuditAsync();
 
         // Assert
         var actionLogs = await _context.ActionLog.ToListAsync();

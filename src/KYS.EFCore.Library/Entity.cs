@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-
 namespace KYS.EFCore.Library;
 
 /// <summary>
@@ -9,13 +6,14 @@ namespace KYS.EFCore.Library;
 /// </summary>
 /// <typeparam name="TId">The type of the entity identifier.</typeparam>
 public abstract class Entity<TId> : IEquatable<Entity<TId>>
+    where TId : notnull
 {
-    private List<INotification> _domainEvents;
+    private readonly List<INotification> _domainEvents = [];
 
     /// <summary>
     /// Gets or sets (in derived classes) the identifier of the entity.
     /// </summary>
-    public TId Id { get; protected set; }
+    public TId Id { get; protected set; } = default(TId)!;
 
     /// <summary>
     /// Gets the domain events raised by this entity, or <see langword="null"/> if none have been added yet.
@@ -28,7 +26,6 @@ public abstract class Entity<TId> : IEquatable<Entity<TId>>
     /// <param name="eventItem">The domain event to add.</param>
     public void AddDomainEvent(INotification eventItem)
     {
-        _domainEvents ??= new List<INotification>();
         _domainEvents.Add(eventItem);
     }
 
@@ -63,7 +60,7 @@ public abstract class Entity<TId> : IEquatable<Entity<TId>>
     /// </summary>
     /// <param name="obj">The object to compare with this entity.</param>
     /// <returns><see langword="true"/> if the objects are equal; otherwise <see langword="false"/>.</returns>
-    public override bool Equals(object obj)
+    public override bool Equals(object? obj)
     {
         if (obj is not Entity<TId>)
             return false;
@@ -79,12 +76,12 @@ public abstract class Entity<TId> : IEquatable<Entity<TId>>
     /// </summary>
     /// <param name="other">The entity to compare with this entity.</param>
     /// <returns><see langword="true"/> if the entities are equal; otherwise <see langword="false"/>.</returns>
-    public virtual bool Equals(Entity<TId> other)
+    public virtual bool Equals(Entity<TId>? other)
     {
         if (ReferenceEquals(this, other))
             return true;
 
-        if (GetType() != other.GetType())
+        if (GetType() != other?.GetType())
             return false;
 
         if (other.IsTransient() || IsTransient())
@@ -109,7 +106,7 @@ public abstract class Entity<TId> : IEquatable<Entity<TId>>
     /// <param name="left">The first entity to compare.</param>
     /// <param name="right">The second entity to compare.</param>
     /// <returns><see langword="true"/> if both are <see langword="null"/> or equal; otherwise <see langword="false"/>.</returns>
-    public static bool operator ==(Entity<TId> left, Entity<TId> right)
+    public static bool operator ==(Entity<TId>? left, Entity<TId>? right)
     {
         if (Equals(left, null))
             return Equals(right, null);
@@ -123,7 +120,7 @@ public abstract class Entity<TId> : IEquatable<Entity<TId>>
     /// <param name="left">The first entity to compare.</param>
     /// <param name="right">The second entity to compare.</param>
     /// <returns><see langword="true"/> if the entities are not equal; otherwise <see langword="false"/>.</returns>
-    public static bool operator !=(Entity<TId> left, Entity<TId> right)
+    public static bool operator !=(Entity<TId>? left, Entity<TId>? right)
     {
         return !(left == right);
     }

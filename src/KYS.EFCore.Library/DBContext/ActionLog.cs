@@ -1,5 +1,4 @@
-﻿using System;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace KYS.EFCore.Library.DBContext
 {
@@ -20,7 +19,7 @@ namespace KYS.EFCore.Library.DBContext
         /// <br /><br />
         /// For entities with a composite key, only the first key value is recorded.
         /// </summary>
-        public string ReferenceId { get; set; }
+        public required string ReferenceId { get; set; }
         /// <summary>
         /// Gets or sets the name of the audited entity.
         /// <br /><br />
@@ -28,7 +27,7 @@ namespace KYS.EFCore.Library.DBContext
         /// optionally converted with the <see cref="KYS.Library.Helpers.FormattingHelper.Formatting"/> passed to
         /// <see cref="ApplicationDbContext.SaveChangesWithAuditAsync"/>.
         /// </summary>
-        public string ReferenceTable { get; set; }
+        public required string ReferenceTable { get; set; }
         /// <summary>
         /// Gets or sets the kind of change that was recorded. Persisted as a string (maximum 10 characters).
         /// </summary>
@@ -38,19 +37,19 @@ namespace KYS.EFCore.Library.DBContext
         /// <br /><br />
         /// Only populated when <see cref="ActionType"/> is <see cref="AuditAction.Update"/>.
         /// </summary>
-        public string ColumnName { get; set; }
+        public string? ColumnName { get; set; }
         /// <summary>
         /// Gets or sets the value of <see cref="ColumnName"/> before the update, converted to a string.
         /// <br /><br />
         /// Only populated when <see cref="ActionType"/> is <see cref="AuditAction.Update"/>.
         /// </summary>
-        public string ColumnOldValue { get; set; }
+        public string? ColumnOldValue { get; set; }
         /// <summary>
         /// Gets or sets the value of <see cref="ColumnName"/> after the update, converted to a string.
         /// <br /><br />
         /// Only populated when <see cref="ActionType"/> is <see cref="AuditAction.Update"/>.
         /// </summary>
-        public string ColumnNewValue { get; set; }
+        public string? ColumnNewValue { get; set; }
         /// <summary>
         /// Gets or sets a JSON snapshot of the audited entity.
         /// <br /><br />
@@ -59,7 +58,7 @@ namespace KYS.EFCore.Library.DBContext
         /// for <see cref="AuditAction.Update"/> it is <see langword="null"/>.
         /// Stored as a <c>json</c> column on PostgreSQL.
         /// </summary>
-        public string RecordValue { get; set; }
+        public string? RecordValue { get; set; }
         /// <summary>
         /// Gets or sets the date and time (UTC) at which the audit record was created.
         /// </summary>

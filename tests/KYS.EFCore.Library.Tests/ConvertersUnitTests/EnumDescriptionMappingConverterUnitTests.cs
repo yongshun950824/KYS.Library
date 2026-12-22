@@ -7,7 +7,7 @@ namespace KYS.EFCore.Library.Tests.ConvertersUnitTests;
 public class EnumDescriptionMappingConverterUnitTests
 {
     #region Enum
-    private enum TestEnum
+    private enum Foo
     {
         [System.ComponentModel.Description("Alpha Description")]
         Alpha,
@@ -20,24 +20,24 @@ public class EnumDescriptionMappingConverterUnitTests
     public void ConvertToProvider_ShouldReturnDescriptionForEnum()
     {
         // Arrange
-        ValueConverter<TestEnum, string> conv = new EnumDescriptionMappingConverter<TestEnum>();
+        ValueConverter<Foo, string> conv = new EnumDescriptionMappingConverter<Foo>();
         var toProvider = conv.ConvertToProviderExpression.Compile();
 
         // Act / Assert
-        Assert.AreEqual("Alpha Description", toProvider(TestEnum.Alpha));
-        Assert.AreEqual("Beta Description", toProvider(TestEnum.Beta));
+        Assert.AreEqual("Alpha Description", toProvider(Foo.Alpha));
+        Assert.AreEqual("Beta Description", toProvider(Foo.Beta));
     }
 
     [Test]
     public void ConvertFromProvider_ShouldReturnEnumForDescription()
     {
         // Arrange
-        ValueConverter<TestEnum, string> conv = new EnumDescriptionMappingConverter<TestEnum>();
+        ValueConverter<Foo, string> conv = new EnumDescriptionMappingConverter<Foo>();
         var fromProvider = conv.ConvertFromProviderExpression.Compile();
 
         // Act & Assert
-        Assert.AreEqual(TestEnum.Alpha, fromProvider("Alpha Description"));
-        Assert.AreEqual(TestEnum.Beta, fromProvider("Beta Description"));
+        Assert.AreEqual(Foo.Alpha, fromProvider("Alpha Description"));
+        Assert.AreEqual(Foo.Beta, fromProvider("Beta Description"));
     }
 }
 

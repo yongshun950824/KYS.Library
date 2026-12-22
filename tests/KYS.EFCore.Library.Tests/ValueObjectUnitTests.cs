@@ -101,7 +101,7 @@ public class ValueObjectUnitTests
     {
         // Arrange
         var address1 = new Address("123 Main St", "Anytown");
-        Address? address2 = null;
+        Address? address2 = null!;
 
         // Act & Assert
         Assert.IsFalse(address1 == address2);
@@ -111,8 +111,8 @@ public class ValueObjectUnitTests
     public void RelationalOperator_Equal_WithBothNull_ShouldBeEqual()
     {
         // Arrange
-        Address? address1 = null;
-        Address? address2 = null;
+        Address? address1 = null!;
+        Address? address2 = null!;
 
         // Act & Assert
         Assert.IsTrue(address1 == address2);
@@ -134,8 +134,8 @@ public class ValueObjectUnitTests
     public void RelationalOperator_NotEqual_WithBothNull_ShouldBeEqual()
     {
         // Arrange
-        Address? address1 = null;
-        Address? address2 = null;
+        Address? address1 = null!;
+        Address? address2 = null!;
 
         // Act & Assert
         Assert.IsFalse(address1 != address2);

@@ -1,14 +1,11 @@
 ﻿using KYS.Library.Extensions;
 using NUnit.Framework;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace KYS.Library.Tests.ExtensionsUnitTests
 {
     internal class IEnumerableExtensionsUnitTest
     {
-        private List<int> _numbers;
+        private List<int> _numbers = null!;
 
         [SetUp]
         public void Setup()
@@ -46,10 +43,10 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         public void Trim_WithNullOrWhitespaceEntries_ShouldReturnTrimmedElements()
         {
             // Arrange
-            string[] inputList = ["A", "B", "C", null, String.Empty];
+            string?[] inputList = ["A", "B", "C", null, String.Empty];
 
             // Act
-            IEnumerable<string> result = inputList.Trim();
+            IEnumerable<string?> result = inputList.Trim();
 
             // Assert
             Assert.AreEqual(3, result.Count());
@@ -163,7 +160,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         public void ToString_WithArrayOfObjectsAndRemoveEmptyItem_ShouldReturnString()
         {
             // Arrange
-            Item[] inputList = [null, new Item("A"), new Item("B")];
+            Item?[] inputList = [null, new Item("A"), new Item("B")];
 
             // Act
             string result = IEnumerableExtensions.ToString(inputList, removeEmptyItem: true);
@@ -241,7 +238,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         public void Paging_WithNullEnumerable_ShouldReturnNull()
         {
             // Arrange
-            IEnumerable<int> input = null;
+            IEnumerable<int>? input = null;
 
             // Act
             var result = input.Paging(1, 5);
@@ -260,7 +257,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
             var result = input.Paging(1, 5, out int totalCount);
 
             // Assert
-            Assert.IsEmpty(result);
+            Assert.IsEmpty(result!);
             Assert.AreEqual(0, totalCount);
         }
 
@@ -271,7 +268,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
             int[] expectedResult = [1, 2, 3];
 
             // Act
-            var result = _numbers.Paging(1, 3, out int totalCount)
+            var result = _numbers.Paging(1, 3, out int totalCount)!
                 .ToList();
 
             // Assert
@@ -286,7 +283,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
             int[] expectedResult = [4, 5, 6];
 
             // Act
-            var result = _numbers.Paging(2, 3, out int totalCount)
+            var result = _numbers.Paging(2, 3, out int totalCount)!
                 .ToList();
 
             // Assert
@@ -301,7 +298,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
             int[] expectedResult = [1, 2, 3, 4];
 
             // Act
-            var result = _numbers.Paging(0, 4, true, out int totalCount)
+            var result = _numbers.Paging(0, 4, true, out int totalCount)!
                 .ToList();
 
             // Assert
@@ -313,7 +310,8 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         public void Paging_PageNumberOutOfRange_ShouldReturnEmptyAndZeroTotalCount()
         {
             // Act
-            var result = _numbers.Paging(5, 5, out int totalCount).ToList();
+            var result = _numbers.Paging(5, 5, out int totalCount)!
+                .ToList();
 
             // Assert
             Assert.AreEqual(0, totalCount);
@@ -368,7 +366,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
             // Arrange
             string[] inputList = ["Level 21", "Level 1", "Level 10", "Level 9"];
             string[] orderList = ["Level 1", "Level 9"];
-            string[] expectedResult = ["Level 1", "Level 9", "Level 10", "Level 21" ];
+            string[] expectedResult = ["Level 1", "Level 9", "Level 10", "Level 21"];
 
             // Act
             IEnumerable<string> actualResult = inputList.OrderBy(x => x, orderList);

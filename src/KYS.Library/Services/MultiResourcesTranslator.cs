@@ -1,9 +1,5 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections;
 using System.Globalization;
-using System.IO;
-using System.Linq;
 using System.Reflection;
 using System.Resources;
 using CSharpFunctionalExtensions;
@@ -22,7 +18,7 @@ namespace KYS.Library.Services
         /// <param name="resourceType">The resource file to be used.</param>
         /// <param name="culture">The culture chosen for the translation. By default, uses the current culture if it is not provided.</param>
         /// <returns>A <see cref="Result{T}"/> containing the translated English text.</returns>
-        Result<string> Translate(string input, Type resourceType, CultureInfo culture = null);
+        Result<string> Translate(string input, Type resourceType, CultureInfo? culture = null);
     }
 
     /// <summary>
@@ -39,8 +35,8 @@ namespace KYS.Library.Services
         /// <param name="currentCulture">The <see cref="CultureInfo"/> instance represents the current culture.</param>
         /// <param name="cultures">The list of available <see cref="CultureInfo"/> instance(s).</param>
         protected MultiResourcesTranslator(Assembly assembly,
-            CultureInfo currentCulture = null,
-            List<CultureInfo> cultures = null) : base(currentCulture, cultures)
+            CultureInfo? currentCulture = null,
+            List<CultureInfo>? cultures = null) : base(currentCulture, cultures)
         {
             _assembly = assembly;
         }
@@ -65,8 +61,8 @@ namespace KYS.Library.Services
         /// <param name="currentCulture">The <see cref="CultureInfo"/> instance represents the current culture.</param>
         /// <param name="cultures">The list of available <see cref="CultureInfo"/> instance(s).</param>
         /// <returns>A <see cref="Result{T}"/> containing the created translator instance.</returns>
-        public static Result<MultiResourcesTranslator> Create(CultureInfo currentCulture = null,
-            List<CultureInfo> cultures = null)
+        public static Result<MultiResourcesTranslator> Create(CultureInfo? currentCulture = null,
+            List<CultureInfo>? cultures = null)
         {
             var instance = new MultiResourcesTranslator(Assembly.GetExecutingAssembly(),
                 currentCulture,
@@ -82,9 +78,9 @@ namespace KYS.Library.Services
         /// <param name="currentCulture">The <see cref="CultureInfo"/> instance represents the current culture.</param>
         /// <param name="cultures">The list of available <see cref="CultureInfo"/> instance(s).</param>
         /// <returns>A <see cref="Result{T}"/> containing the created translator instance.</returns>
-        public static Result<MultiResourcesTranslator> Create(Assembly assembly = null,
-            CultureInfo currentCulture = null,
-            List<CultureInfo> cultures = null)
+        public static Result<MultiResourcesTranslator> Create(Assembly? assembly = null,
+            CultureInfo? currentCulture = null,
+            List<CultureInfo>? cultures = null)
         {
             var instance = new MultiResourcesTranslator(assembly ?? Assembly.GetExecutingAssembly(),
                 currentCulture,
@@ -101,15 +97,15 @@ namespace KYS.Library.Services
         /// <param name="resourceType">The resource file to be used.</param>
         /// <param name="culture">The culture chosen for the translation. By default, uses the current culture if it is not provided.</param>
         /// <returns>A <see cref="Result{T}"/> containing the translated text. Otherwise, returns the original value if <c>isReturnedOriginalValue</c> is true.</returns>
-        public Result<string> Translate(string input, Type resourceType, CultureInfo culture = null)
+        public Result<string> Translate(string input, Type resourceType, CultureInfo? culture = null)
         {
             culture ??= CurrentCulture;
 
-            Dictionary<string, string> resourceSet = null;
+            Dictionary<string, string>? resourceSet = null;
 
             if (ResourceLookups.TryGetValue(culture.Name, out var cultureLookup) &&
-                cultureLookup.TryGetValue(resourceType.FullName, out resourceSet) &&
-                resourceSet.TryGetValue(input, out string translatedText))
+                cultureLookup.TryGetValue(resourceType.FullName!, out resourceSet) &&
+                resourceSet.TryGetValue(input, out string? translatedText))
             {
                 return Result.Success(translatedText);
             }
@@ -177,11 +173,12 @@ namespace KYS.Library.Services
 
         private static Maybe<Dictionary<string, string>> LoadResource(ResourceManager resourceManager, CultureInfo culture)
         {
-            ResourceSet rs = resourceManager.GetResourceSet(culture, true, false);
+            ResourceSet? rs = resourceManager.GetResourceSet(culture, true, false);
             if (rs != null)
             {
-                return new Dictionary<string, string>(rs.Cast<DictionaryEntry>()
-                    .ToDictionary(k => k.Key.ToString(), v => v.Value.ToString()));
+                return new Dictionary<string, string>(
+                    rs.Cast<DictionaryEntry>()
+                        .ToDictionary(k => k.Key.ToString()!, v => v.Value!.ToString()!));
             }
 
             return Maybe.None;

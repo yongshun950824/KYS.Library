@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
+﻿using System.Globalization;
 using System.Reflection;
 using System.Text.Encodings.Web;
 using System.Text.Json;
@@ -21,11 +18,6 @@ namespace KYS.Library.Tests.ServicesUnitTests
         };
 
         private const string UNSUPPORTED_LANGUAGE_ERROR_MESSAGE = "Provided {0} doesn't support for {1} language translation.";
-
-        [SetUp]
-        public void Setup()
-        {
-        }
 
         [Test]
         public void Create_WithoutInitializeCulture_ShouldReturnCurrentCulture()
@@ -123,7 +115,7 @@ namespace KYS.Library.Tests.ServicesUnitTests
 
             // Act
             var result = SingleResourceTranslator.Create(
-                typeof(Resource).FullName,
+                typeof(Resource).FullName!,
                 Assembly.GetExecutingAssembly(),
                 cultureInfo
             );

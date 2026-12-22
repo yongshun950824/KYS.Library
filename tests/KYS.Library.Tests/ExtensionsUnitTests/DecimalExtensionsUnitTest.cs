@@ -5,12 +5,6 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
 {
     internal class DecimalExtensionsUnitTest
     {
-        [SetUp]
-        public void Setup()
-        {
-
-        }
-
         [Test]
         public void Round_WithAnyValues_ShouldReturnDecimalRoundUpToZeroDecimalPlace()
         {

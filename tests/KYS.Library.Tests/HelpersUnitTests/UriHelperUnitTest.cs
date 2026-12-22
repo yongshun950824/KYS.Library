@@ -1,6 +1,5 @@
 ﻿using KYS.Library.Helpers;
 using NUnit.Framework;
-using System.Collections.Generic;
 using System.Web;
 
 namespace KYS.Library.Tests.HelpersUnitTests
@@ -11,7 +10,7 @@ namespace KYS.Library.Tests.HelpersUnitTests
         public void ToQueryParams_WithMultipleParameters_ShouldReturnCorrectlyFormattedString()
         {
             // Arrange
-            var queryParams = new Dictionary<string, string>
+            var queryParams = new Dictionary<string, string?>
             {
                 { "param1", "value1" },
                 { "param2", "value with spaces" },
@@ -33,7 +32,7 @@ namespace KYS.Library.Tests.HelpersUnitTests
         public void ToQueryParams_WithNoParameters_ShouldReturnEmptyString()
         {
             // Arrange
-            var queryParams = new Dictionary<string, string>();
+            var queryParams = new Dictionary<string, string?>();
 
             // Act
             string result = queryParams.ToQueryParams();
@@ -46,7 +45,7 @@ namespace KYS.Library.Tests.HelpersUnitTests
         public void ToQueryParams_WithOneParameter_ShouldReturnCorrectlyFormattedString()
         {
             // Arrange
-            var queryParams = new Dictionary<string, string>
+            var queryParams = new Dictionary<string, string?>
             {
                 { "key", "single_value" }
             };
@@ -63,7 +62,7 @@ namespace KYS.Library.Tests.HelpersUnitTests
         {
             // Arrange
             var rawValue = "A value with = and & and /";
-            var queryParams = new Dictionary<string, string>
+            var queryParams = new Dictionary<string, string?>
             {
                 { "q", rawValue }
             };
@@ -83,7 +82,7 @@ namespace KYS.Library.Tests.HelpersUnitTests
         {
             // Arrange
             string baseUri = "https://api.example.com/data";
-            var queryParams = new Dictionary<string, string>
+            var queryParams = new Dictionary<string, string?>
             {
                 { "id", "123" },
                 { "sort", "desc" }
@@ -101,7 +100,7 @@ namespace KYS.Library.Tests.HelpersUnitTests
         {
             // Arrange
             string baseUri = "http://test.com/search";
-            var queryParams = new Dictionary<string, string>
+            var queryParams = new Dictionary<string, string?>
             {
                 { "q", "search term" }
             };
@@ -121,7 +120,7 @@ namespace KYS.Library.Tests.HelpersUnitTests
         {
             // Arrange
             string baseUri = "http://test.com/resource";
-            var queryParams = new Dictionary<string, string>();
+            var queryParams = new Dictionary<string, string?>();
 
             // Act
             string result = queryParams.BuildUriWithQueryParams(baseUri);
@@ -164,10 +163,10 @@ namespace KYS.Library.Tests.HelpersUnitTests
 
         private class TestObject
         {
-            public string Name { get; set; }
+            public string Name { get; set; } = null!;
             public int Count { get; set; }
             public bool IsActive { get; set; }
-            public string NullProperty { get; set; }
+            public string? NullProperty { get; set; }
         }
     }
 }

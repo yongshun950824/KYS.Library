@@ -1,7 +1,6 @@
-﻿using KYS.Library.Extensions;
-using System;
-using System.Collections;
+﻿using System.Collections;
 using System.ComponentModel.DataAnnotations;
+using KYS.Library.Extensions;
 
 namespace KYS.Library.Validations
 {
@@ -33,7 +32,7 @@ namespace KYS.Library.Validations
         /// </summary>
         /// <param name="value">The value of the object to validate.</param>
         /// <returns><see langword="true"/> if the specified value is valid; otherwise, <see langword="false"/>.</returns>
-        public override bool IsValid(object value)
+        public override bool IsValid(object? value)
         {
             var enumerable = value as IEnumerable;
 

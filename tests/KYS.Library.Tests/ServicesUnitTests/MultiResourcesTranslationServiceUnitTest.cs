@@ -1,10 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
+﻿using System.Globalization;
 using System.Reflection;
-using System.Text.Encodings.Web;
-using System.Text.Json;
 using CSharpFunctionalExtensions;
 using KYS.Library.Services;
 using KYS.Library.Tests.Resources;
@@ -14,19 +9,8 @@ namespace KYS.Library.Tests.ServicesUnitTests
 {
     public class MultiResourcesTranslationServiceUnitTest
     {
-        private static readonly JsonSerializerOptions _serializerOptions = new()
-        {
-            Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
-            WriteIndented = true
-        };
-
         private const string UNSUPPORTED_LANGUAGE_ERROR_MESSAGE = "Provided {0} doesn't support for {1} language translation.";
         private const string UNSUPPORTED_LANGUAGE_FOR_RESOURCE_ERROR_MESSAGE = "Provided {0} doesn't support for {1} language translation in {2}.";
-
-        [SetUp]
-        public void Setup()
-        {
-        }
 
         [Test]
         public void Create_WithoutInitializeCulture_ShouldGetCurrentCulture()
@@ -152,7 +136,6 @@ namespace KYS.Library.Tests.ServicesUnitTests
                 currentCulture: new CultureInfo("th-TH"),
                 cultures: [new CultureInfo("th-TH"), new CultureInfo("zh-CN")]
             ).Value;
-            string notExpectedValue = JsonSerializer.Serialize(new { }, _serializerOptions);   // Empty object
 
             // Act
             var languages = translationService.GetLanguages();
