@@ -96,7 +96,7 @@
 
   <h1 id="KYS_Library_Extensions_EnumExtensions" data-uid="KYS.Library.Extensions.EnumExtensions" class="text-break">
     <span dir="auto">Class EnumExtensions</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/EnumExtensions.cs/#L13"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/EnumExtensions.cs/#L10"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -163,8 +163,8 @@
   <a id="KYS_Library_Extensions_EnumExtensions_EnumMemberValueToEnum_" data-uid="KYS.Library.Extensions.EnumExtensions.EnumMemberValueToEnum*" data-overload></a>
 
   <h3 id="KYS_Library_Extensions_EnumExtensions_EnumMemberValueToEnum__1_System_String_" data-uid="KYS.Library.Extensions.EnumExtensions.EnumMemberValueToEnum``1(System.String)">
-    <span dir="auto">EnumMemberValueToEnum&lt;TEnum&gt;(string)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/EnumExtensions.cs/#L109"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">EnumMemberValueToEnum&lt;TEnum&gt;(string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/EnumExtensions.cs/#L112"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Obtain the <code>TEnum</code> member by matching the value in the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.runtime.serialization.enummemberattribute">EnumMemberAttribute</a>.
@@ -174,20 +174,20 @@ If the <code>TEnum</code> member doesn't apply <a class="xref" href="https://lea
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static TEnum EnumMemberValueToEnum&lt;TEnum&gt;(this string value) where TEnum : struct, Enum</code></pre>
+    <pre><code class="lang-csharp hljs">public static TEnum? EnumMemberValueToEnum&lt;TEnum&gt;(this string? value) where TEnum : struct, Enum</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd><p>The <code>value</code> that is either from <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.runtime.serialization.enummemberattribute">EnumMemberAttribute</a> or <code>TEnum</code> member's name.</p>
+    <dd><p>The nullable value that is either from <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.runtime.serialization.enummemberattribute">EnumMemberAttribute</a> or <code>TEnum</code> member's name.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">TEnum</span></dt>
-    <dd><p>Matched <code>TEnum</code> member.</p>
+    <dt>TEnum?</dt>
+    <dd><p>Matched <code>TEnum</code> member, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when <code class="paramref">value</code> is null or empty.</p>
 </dd>
   </dl>
 
@@ -214,41 +214,36 @@ If the <code>TEnum</code> member doesn't apply <a class="xref" href="https://lea
 
   <a id="KYS_Library_Extensions_EnumExtensions_GetEnumMemberValue_" data-uid="KYS.Library.Extensions.EnumExtensions.GetEnumMemberValue*" data-overload></a>
 
-  <h3 id="KYS_Library_Extensions_EnumExtensions_GetEnumMemberValue__1___0_" data-uid="KYS.Library.Extensions.EnumExtensions.GetEnumMemberValue``1(``0)">
-    <span dir="auto">GetEnumMemberValue&lt;TEnum&gt;(TEnum)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/EnumExtensions.cs/#L84"><i class="bi bi-code-slash"></i></a>
+  <h3 id="KYS_Library_Extensions_EnumExtensions_GetEnumMemberValue_System_Enum_" data-uid="KYS.Library.Extensions.EnumExtensions.GetEnumMemberValue(System.Enum)">
+    <span dir="auto">GetEnumMemberValue(Enum?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/EnumExtensions.cs/#L85"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Get value from the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.runtime.serialization.enummemberattribute">EnumMemberAttribute</a>.
 <br>
-If the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.enum">Enum</a> member doesn't apply <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.runtime.serialization.enummemberattribute">EnumMemberAttribute</a>, returns the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.enum">Enum</a> value.</p>
+If the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.enum">Enum</a> member doesn't apply <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.runtime.serialization.enummemberattribute">EnumMemberAttribute</a>, returns the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.enum">Enum</a> value.
+If the enum is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>, returns <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static string GetEnumMemberValue&lt;TEnum&gt;(this TEnum @enum) where TEnum : struct, Enum</code></pre>
+    <pre><code class="lang-csharp hljs">public static string? GetEnumMemberValue(this Enum? @enum)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>enum</code> <span class="xref">TEnum</span></dt>
-    <dd><p>The <code>TEnum</code> instance this method extends.</p>
+    <dt><code>enum</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.enum">Enum</a></dt>
+    <dd><p>The <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.enum">Enum</a> instance this method extends.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd><p>Value from the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.runtime.serialization.enummemberattribute">EnumMemberAttribute</a> or its value for the <code>TEnum</code> member.</p>
+    <dd><p>Value from the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.runtime.serialization.enummemberattribute">EnumMemberAttribute</a>, the enum member name, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when the enum is null.</p>
 </dd>
   </dl>
 
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TEnum</code></dt>
-    <dd><p>The type inherits <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.enum">Enum</a>.</p>
-</dd>
-  </dl>
 
 
 
@@ -263,7 +258,7 @@ If the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.enum"
 
   <h3 id="KYS_Library_Extensions_EnumExtensions_GetEnumNames__1" data-uid="KYS.Library.Extensions.EnumExtensions.GetEnumNames``1">
     <span dir="auto">GetEnumNames&lt;TEnum&gt;()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/EnumExtensions.cs/#L36"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/EnumExtensions.cs/#L33"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Obtain all the name(s) from the <code>TEnum</code> member(s).</p>
@@ -271,7 +266,7 @@ If the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.enum"
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;string&gt; GetEnumNames&lt;TEnum&gt;() where TEnum : Enum</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;string&gt; GetEnumNames&lt;TEnum&gt;() where TEnum : struct, Enum</code></pre>
   </div>
 
 
@@ -302,7 +297,7 @@ If the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.enum"
 
   <h3 id="KYS_Library_Extensions_EnumExtensions_GetEnumValues__1" data-uid="KYS.Library.Extensions.EnumExtensions.GetEnumValues``1">
     <span dir="auto">GetEnumValues&lt;TEnum&gt;()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/EnumExtensions.cs/#L20"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/EnumExtensions.cs/#L17"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Obtain all <code>TEnum</code> member(s).</p>
@@ -310,7 +305,7 @@ If the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.enum"
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TEnum&gt; GetEnumValues&lt;TEnum&gt;() where TEnum : Enum</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TEnum&gt; GetEnumValues&lt;TEnum&gt;() where TEnum : struct, Enum</code></pre>
   </div>
 
 
@@ -340,8 +335,8 @@ If the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.enum"
   <a id="KYS_Library_Extensions_EnumExtensions_GetValueByDescription_" data-uid="KYS.Library.Extensions.EnumExtensions.GetValueByDescription*" data-overload></a>
 
   <h3 id="KYS_Library_Extensions_EnumExtensions_GetValueByDescription__1_System_String_" data-uid="KYS.Library.Extensions.EnumExtensions.GetValueByDescription``1(System.String)">
-    <span dir="auto">GetValueByDescription&lt;TEnum&gt;(string)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/EnumExtensions.cs/#L133"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">GetValueByDescription&lt;TEnum&gt;(string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/EnumExtensions.cs/#L139"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Get <code>TEnum</code> member by description.</p>
@@ -349,20 +344,20 @@ If the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.enum"
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static TEnum GetValueByDescription&lt;TEnum&gt;(string value) where TEnum : Enum</code></pre>
+    <pre><code class="lang-csharp hljs">public static TEnum? GetValueByDescription&lt;TEnum&gt;(string? value) where TEnum : struct, Enum</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd><p>The <code>value</code> that is either from <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.descriptionattribute">DescriptionAttribute</a> or <code>TEnum</code> member's name.</p>
+    <dd><p>The nullable value that is either from <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.descriptionattribute">DescriptionAttribute</a> or <code>TEnum</code> member's name.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">TEnum</span></dt>
-    <dd><p>Matched <code>TEnum</code> member.</p>
+    <dt>TEnum?</dt>
+    <dd><p>Matched <code>TEnum</code> member, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when <code class="paramref">value</code> is null or empty.</p>
 </dd>
   </dl>
 
@@ -385,31 +380,32 @@ If the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.enum"
   <a id="KYS_Library_Extensions_EnumExtensions_ToDescription_" data-uid="KYS.Library.Extensions.EnumExtensions.ToDescription*" data-overload></a>
 
   <h3 id="KYS_Library_Extensions_EnumExtensions_ToDescription_System_Enum_" data-uid="KYS.Library.Extensions.EnumExtensions.ToDescription(System.Enum)">
-    <span dir="auto">ToDescription(Enum)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/EnumExtensions.cs/#L54"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">ToDescription(Enum?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/EnumExtensions.cs/#L53"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Obtain value from the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.descriptionattribute">DescriptionAttribute</a> for the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.enum">Enum</a> member.
 <br>
-If the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.enum">Enum</a> member doesn't apply <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.descriptionattribute">DescriptionAttribute</a>, returns the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.enum">Enum</a> value.</p>
+If the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.enum">Enum</a> member doesn't apply <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.descriptionattribute">DescriptionAttribute</a>, returns the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.enum">Enum</a> value.
+If the enum is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>, returns <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static string ToDescription(this Enum value)</code></pre>
+    <pre><code class="lang-csharp hljs">public static string? ToDescription(this Enum? value)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.enum">Enum</a></dt>
-    <dd><p>The <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.enum">Enum</a> instance this method extends.</p>
+    <dd><p>The nullable <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.enum">Enum</a> instance this method extends.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd><p>Value from the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.descriptionattribute">DescriptionAttribute</a> or its value for <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.enum">Enum</a> member.</p>
+    <dd><p>Value from the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.descriptionattribute">DescriptionAttribute</a>, the enum member name, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when the enum is null.</p>
 </dd>
   </dl>
 
@@ -427,7 +423,7 @@ If the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.enum"
 
   <h3 id="KYS_Library_Extensions_EnumExtensions_ToDictionary__1" data-uid="KYS.Library.Extensions.EnumExtensions.ToDictionary``1">
     <span dir="auto">ToDictionary&lt;TEnum&gt;()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/EnumExtensions.cs/#L68"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/EnumExtensions.cs/#L70"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Obtain key-value pair with key: <code>TEnum</code> member and value: description of the <code>TEnum</code> member.</p>
@@ -435,7 +431,7 @@ If the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.enum"
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Dictionary&lt;TEnum, string&gt; ToDictionary&lt;TEnum&gt;() where TEnum : Enum</code></pre>
+    <pre><code class="lang-csharp hljs">public static Dictionary&lt;TEnum, string&gt; ToDictionary&lt;TEnum&gt;() where TEnum : struct, Enum</code></pre>
   </div>
 
 
@@ -466,7 +462,7 @@ If the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.enum"
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/EnumExtensions.cs/#L13" class="edit-link">Edit this page</a>
+          <a href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/EnumExtensions.cs/#L10" class="edit-link">Edit this page</a>
         </div>
 
 

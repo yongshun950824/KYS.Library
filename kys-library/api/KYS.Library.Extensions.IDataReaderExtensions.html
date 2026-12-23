@@ -96,7 +96,7 @@
 
   <h1 id="KYS_Library_Extensions_IDataReaderExtensions" data-uid="KYS.Library.Extensions.IDataReaderExtensions" class="text-break">
     <span dir="auto">Class IDataReaderExtensions</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/IDataReaderExtensions.cs/#L9"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/IDataReaderExtensions.cs/#L8"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -163,8 +163,8 @@
   <a id="KYS_Library_Extensions_IDataReaderExtensions_SafeGetValue_" data-uid="KYS.Library.Extensions.IDataReaderExtensions.SafeGetValue*" data-overload></a>
 
   <h3 id="KYS_Library_Extensions_IDataReaderExtensions_SafeGetValue__1_System_Data_IDataReader_System_String___0_" data-uid="KYS.Library.Extensions.IDataReaderExtensions.SafeGetValue``1(System.Data.IDataReader,System.String,``0)">
-    <span dir="auto">SafeGetValue&lt;T&gt;(IDataReader, string, T)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/IDataReaderExtensions.cs/#L21"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">SafeGetValue&lt;T&gt;(IDataReader, string, T?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/IDataReaderExtensions.cs/#L20"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Safely retrieves the value from the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.data.idatareader">IDataReader</a> instance for the specified column.
@@ -174,7 +174,7 @@ Handles DBNull, type conversion, and provides specialized validation for <a clas
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static T SafeGetValue&lt;T&gt;(this IDataReader reader, string columnName, T defaultValue = default)</code></pre>
+    <pre><code class="lang-csharp hljs">public static T? SafeGetValue&lt;T&gt;(this IDataReader reader, string columnName, T? defaultValue = default)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -186,14 +186,14 @@ Handles DBNull, type conversion, and provides specialized validation for <a clas
     <dd><p>The name for the data column.</p>
 </dd>
     <dt><code>defaultValue</code> <span class="xref">T</span></dt>
-    <dd><p>The returned value when the column is <code>DBNull</code> or contains an out-of-range DateTime.</p>
+    <dd><p>The nullable returned value when the column is <code>DBNull</code> or contains an out-of-range DateTime.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">T</span></dt>
-    <dd><p>The value from the column cast to <code class="typeparamref">T</code>. Or <code class="paramref">defaultValue</code> if the column is null or an invalid date.</p>
+    <dd><p>The value from the column cast to <code class="typeparamref">T</code>, or <code class="paramref">defaultValue</code> if the column is null or an invalid date.</p>
 </dd>
   </dl>
 
@@ -217,7 +217,7 @@ Handles DBNull, type conversion, and provides specialized validation for <a clas
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/IDataReaderExtensions.cs/#L9" class="edit-link">Edit this page</a>
+          <a href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/IDataReaderExtensions.cs/#L8" class="edit-link">Edit this page</a>
         </div>
 
 

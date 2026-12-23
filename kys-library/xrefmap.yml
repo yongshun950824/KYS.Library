@@ -46,13 +46,13 @@ references:
   fullName: KYS.Library.Extensions.CacheExtensions.Get
   nameWithType: CacheExtensions.Get
 - uid: KYS.Library.Extensions.CacheExtensions.Get``1(Microsoft.Extensions.Caching.Memory.IMemoryCache,System.String,``0@)
-  name: Get<T>(IMemoryCache, string, out T)
+  name: Get<T>(IMemoryCache, string, out T?)
   href: api/KYS.Library.Extensions.CacheExtensions.html#KYS_Library_Extensions_CacheExtensions_Get__1_Microsoft_Extensions_Caching_Memory_IMemoryCache_System_String___0__
   commentId: M:KYS.Library.Extensions.CacheExtensions.Get``1(Microsoft.Extensions.Caching.Memory.IMemoryCache,System.String,``0@)
   name.vb: Get(Of T)(IMemoryCache, String, T)
-  fullName: KYS.Library.Extensions.CacheExtensions.Get<T>(Microsoft.Extensions.Caching.Memory.IMemoryCache, string, out T)
+  fullName: KYS.Library.Extensions.CacheExtensions.Get<T>(Microsoft.Extensions.Caching.Memory.IMemoryCache, string, out T?)
   fullName.vb: KYS.Library.Extensions.CacheExtensions.Get(Of T)(Microsoft.Extensions.Caching.Memory.IMemoryCache, String, T)
-  nameWithType: CacheExtensions.Get<T>(IMemoryCache, string, out T)
+  nameWithType: CacheExtensions.Get<T>(IMemoryCache, string, out T?)
   nameWithType.vb: CacheExtensions.Get(Of T)(IMemoryCache, String, T)
 - uid: KYS.Library.Extensions.DataTableExtensions
   name: DataTableExtensions
@@ -195,13 +195,13 @@ references:
   fullName: KYS.Library.Extensions.DateTimeExtensions.GetLastDateOfYear
   nameWithType: DateTimeExtensions.GetLastDateOfYear
 - uid: KYS.Library.Extensions.DateTimeExtensions.ToIso8601String(System.DateTime,System.Globalization.CultureInfo)
-  name: ToIso8601String(DateTime, CultureInfo)
+  name: ToIso8601String(DateTime, CultureInfo?)
   href: api/KYS.Library.Extensions.DateTimeExtensions.html#KYS_Library_Extensions_DateTimeExtensions_ToIso8601String_System_DateTime_System_Globalization_CultureInfo_
   commentId: M:KYS.Library.Extensions.DateTimeExtensions.ToIso8601String(System.DateTime,System.Globalization.CultureInfo)
   name.vb: ToIso8601String(Date, CultureInfo)
-  fullName: KYS.Library.Extensions.DateTimeExtensions.ToIso8601String(System.DateTime, System.Globalization.CultureInfo)
+  fullName: KYS.Library.Extensions.DateTimeExtensions.ToIso8601String(System.DateTime, System.Globalization.CultureInfo?)
   fullName.vb: KYS.Library.Extensions.DateTimeExtensions.ToIso8601String(Date, System.Globalization.CultureInfo)
-  nameWithType: DateTimeExtensions.ToIso8601String(DateTime, CultureInfo)
+  nameWithType: DateTimeExtensions.ToIso8601String(DateTime, CultureInfo?)
   nameWithType.vb: DateTimeExtensions.ToIso8601String(Date, CultureInfo)
 - uid: KYS.Library.Extensions.DateTimeExtensions.ToIso8601String*
   name: ToIso8601String
@@ -246,14 +246,23 @@ references:
   fullName: KYS.Library.Extensions.EnumExtensions.EnumMemberValueToEnum
   nameWithType: EnumExtensions.EnumMemberValueToEnum
 - uid: KYS.Library.Extensions.EnumExtensions.EnumMemberValueToEnum``1(System.String)
-  name: EnumMemberValueToEnum<TEnum>(string)
+  name: EnumMemberValueToEnum<TEnum>(string?)
   href: api/KYS.Library.Extensions.EnumExtensions.html#KYS_Library_Extensions_EnumExtensions_EnumMemberValueToEnum__1_System_String_
   commentId: M:KYS.Library.Extensions.EnumExtensions.EnumMemberValueToEnum``1(System.String)
   name.vb: EnumMemberValueToEnum(Of TEnum)(String)
-  fullName: KYS.Library.Extensions.EnumExtensions.EnumMemberValueToEnum<TEnum>(string)
+  fullName: KYS.Library.Extensions.EnumExtensions.EnumMemberValueToEnum<TEnum>(string?)
   fullName.vb: KYS.Library.Extensions.EnumExtensions.EnumMemberValueToEnum(Of TEnum)(String)
-  nameWithType: EnumExtensions.EnumMemberValueToEnum<TEnum>(string)
+  nameWithType: EnumExtensions.EnumMemberValueToEnum<TEnum>(string?)
   nameWithType.vb: EnumExtensions.EnumMemberValueToEnum(Of TEnum)(String)
+- uid: KYS.Library.Extensions.EnumExtensions.GetEnumMemberValue(System.Enum)
+  name: GetEnumMemberValue(Enum?)
+  href: api/KYS.Library.Extensions.EnumExtensions.html#KYS_Library_Extensions_EnumExtensions_GetEnumMemberValue_System_Enum_
+  commentId: M:KYS.Library.Extensions.EnumExtensions.GetEnumMemberValue(System.Enum)
+  name.vb: GetEnumMemberValue(Enum)
+  fullName: KYS.Library.Extensions.EnumExtensions.GetEnumMemberValue(System.Enum?)
+  fullName.vb: KYS.Library.Extensions.EnumExtensions.GetEnumMemberValue(System.Enum)
+  nameWithType: EnumExtensions.GetEnumMemberValue(Enum?)
+  nameWithType.vb: EnumExtensions.GetEnumMemberValue(Enum)
 - uid: KYS.Library.Extensions.EnumExtensions.GetEnumMemberValue*
   name: GetEnumMemberValue
   href: api/KYS.Library.Extensions.EnumExtensions.html#KYS_Library_Extensions_EnumExtensions_GetEnumMemberValue_
@@ -261,15 +270,6 @@ references:
   isSpec: "True"
   fullName: KYS.Library.Extensions.EnumExtensions.GetEnumMemberValue
   nameWithType: EnumExtensions.GetEnumMemberValue
-- uid: KYS.Library.Extensions.EnumExtensions.GetEnumMemberValue``1(``0)
-  name: GetEnumMemberValue<TEnum>(TEnum)
-  href: api/KYS.Library.Extensions.EnumExtensions.html#KYS_Library_Extensions_EnumExtensions_GetEnumMemberValue__1___0_
-  commentId: M:KYS.Library.Extensions.EnumExtensions.GetEnumMemberValue``1(``0)
-  name.vb: GetEnumMemberValue(Of TEnum)(TEnum)
-  fullName: KYS.Library.Extensions.EnumExtensions.GetEnumMemberValue<TEnum>(TEnum)
-  fullName.vb: KYS.Library.Extensions.EnumExtensions.GetEnumMemberValue(Of TEnum)(TEnum)
-  nameWithType: EnumExtensions.GetEnumMemberValue<TEnum>(TEnum)
-  nameWithType.vb: EnumExtensions.GetEnumMemberValue(Of TEnum)(TEnum)
 - uid: KYS.Library.Extensions.EnumExtensions.GetEnumNames*
   name: GetEnumNames
   href: api/KYS.Library.Extensions.EnumExtensions.html#KYS_Library_Extensions_EnumExtensions_GetEnumNames_
@@ -310,20 +310,23 @@ references:
   fullName: KYS.Library.Extensions.EnumExtensions.GetValueByDescription
   nameWithType: EnumExtensions.GetValueByDescription
 - uid: KYS.Library.Extensions.EnumExtensions.GetValueByDescription``1(System.String)
-  name: GetValueByDescription<TEnum>(string)
+  name: GetValueByDescription<TEnum>(string?)
   href: api/KYS.Library.Extensions.EnumExtensions.html#KYS_Library_Extensions_EnumExtensions_GetValueByDescription__1_System_String_
   commentId: M:KYS.Library.Extensions.EnumExtensions.GetValueByDescription``1(System.String)
   name.vb: GetValueByDescription(Of TEnum)(String)
-  fullName: KYS.Library.Extensions.EnumExtensions.GetValueByDescription<TEnum>(string)
+  fullName: KYS.Library.Extensions.EnumExtensions.GetValueByDescription<TEnum>(string?)
   fullName.vb: KYS.Library.Extensions.EnumExtensions.GetValueByDescription(Of TEnum)(String)
-  nameWithType: EnumExtensions.GetValueByDescription<TEnum>(string)
+  nameWithType: EnumExtensions.GetValueByDescription<TEnum>(string?)
   nameWithType.vb: EnumExtensions.GetValueByDescription(Of TEnum)(String)
 - uid: KYS.Library.Extensions.EnumExtensions.ToDescription(System.Enum)
-  name: ToDescription(Enum)
+  name: ToDescription(Enum?)
   href: api/KYS.Library.Extensions.EnumExtensions.html#KYS_Library_Extensions_EnumExtensions_ToDescription_System_Enum_
   commentId: M:KYS.Library.Extensions.EnumExtensions.ToDescription(System.Enum)
-  fullName: KYS.Library.Extensions.EnumExtensions.ToDescription(System.Enum)
-  nameWithType: EnumExtensions.ToDescription(Enum)
+  name.vb: ToDescription(Enum)
+  fullName: KYS.Library.Extensions.EnumExtensions.ToDescription(System.Enum?)
+  fullName.vb: KYS.Library.Extensions.EnumExtensions.ToDescription(System.Enum)
+  nameWithType: EnumExtensions.ToDescription(Enum?)
+  nameWithType.vb: EnumExtensions.ToDescription(Enum)
 - uid: KYS.Library.Extensions.EnumExtensions.ToDescription*
   name: ToDescription
   href: api/KYS.Library.Extensions.EnumExtensions.html#KYS_Library_Extensions_EnumExtensions_ToDescription_
@@ -361,13 +364,13 @@ references:
   fullName: KYS.Library.Extensions.IConfigurationBuilderExtensions.Bind
   nameWithType: IConfigurationBuilderExtensions.Bind
 - uid: KYS.Library.Extensions.IConfigurationBuilderExtensions.Bind``1(Microsoft.Extensions.Configuration.IConfigurationBuilder,System.String,``0)
-  name: Bind<T>(IConfigurationBuilder, string, T)
+  name: Bind<T>(IConfigurationBuilder, string, T?)
   href: api/KYS.Library.Extensions.IConfigurationBuilderExtensions.html#KYS_Library_Extensions_IConfigurationBuilderExtensions_Bind__1_Microsoft_Extensions_Configuration_IConfigurationBuilder_System_String___0_
   commentId: M:KYS.Library.Extensions.IConfigurationBuilderExtensions.Bind``1(Microsoft.Extensions.Configuration.IConfigurationBuilder,System.String,``0)
   name.vb: Bind(Of T)(IConfigurationBuilder, String, T)
-  fullName: KYS.Library.Extensions.IConfigurationBuilderExtensions.Bind<T>(Microsoft.Extensions.Configuration.IConfigurationBuilder, string, T)
+  fullName: KYS.Library.Extensions.IConfigurationBuilderExtensions.Bind<T>(Microsoft.Extensions.Configuration.IConfigurationBuilder, string, T?)
   fullName.vb: KYS.Library.Extensions.IConfigurationBuilderExtensions.Bind(Of T)(Microsoft.Extensions.Configuration.IConfigurationBuilder, String, T)
-  nameWithType: IConfigurationBuilderExtensions.Bind<T>(IConfigurationBuilder, string, T)
+  nameWithType: IConfigurationBuilderExtensions.Bind<T>(IConfigurationBuilder, string, T?)
   nameWithType.vb: IConfigurationBuilderExtensions.Bind(Of T)(IConfigurationBuilder, String, T)
 - uid: KYS.Library.Extensions.IDataReaderExtensions
   name: IDataReaderExtensions
@@ -383,13 +386,13 @@ references:
   fullName: KYS.Library.Extensions.IDataReaderExtensions.SafeGetValue
   nameWithType: IDataReaderExtensions.SafeGetValue
 - uid: KYS.Library.Extensions.IDataReaderExtensions.SafeGetValue``1(System.Data.IDataReader,System.String,``0)
-  name: SafeGetValue<T>(IDataReader, string, T)
+  name: SafeGetValue<T>(IDataReader, string, T?)
   href: api/KYS.Library.Extensions.IDataReaderExtensions.html#KYS_Library_Extensions_IDataReaderExtensions_SafeGetValue__1_System_Data_IDataReader_System_String___0_
   commentId: M:KYS.Library.Extensions.IDataReaderExtensions.SafeGetValue``1(System.Data.IDataReader,System.String,``0)
   name.vb: SafeGetValue(Of T)(IDataReader, String, T)
-  fullName: KYS.Library.Extensions.IDataReaderExtensions.SafeGetValue<T>(System.Data.IDataReader, string, T)
+  fullName: KYS.Library.Extensions.IDataReaderExtensions.SafeGetValue<T>(System.Data.IDataReader, string, T?)
   fullName.vb: KYS.Library.Extensions.IDataReaderExtensions.SafeGetValue(Of T)(System.Data.IDataReader, String, T)
-  nameWithType: IDataReaderExtensions.SafeGetValue<T>(IDataReader, string, T)
+  nameWithType: IDataReaderExtensions.SafeGetValue<T>(IDataReader, string, T?)
   nameWithType.vb: IDataReaderExtensions.SafeGetValue(Of T)(IDataReader, String, T)
 - uid: KYS.Library.Extensions.IDictionaryExtensions
   name: IDictionaryExtensions

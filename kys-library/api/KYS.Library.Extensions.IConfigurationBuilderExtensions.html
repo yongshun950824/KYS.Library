@@ -96,7 +96,7 @@
 
   <h1 id="KYS_Library_Extensions_IConfigurationBuilderExtensions" data-uid="KYS.Library.Extensions.IConfigurationBuilderExtensions" class="text-break">
     <span dir="auto">Class IConfigurationBuilderExtensions</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/IConfigurationBuilderExtensions.cs/#L16"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/IConfigurationBuilderExtensions.cs/#L13"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -163,8 +163,8 @@
   <a id="KYS_Library_Extensions_IConfigurationBuilderExtensions_Bind_" data-uid="KYS.Library.Extensions.IConfigurationBuilderExtensions.Bind*" data-overload></a>
 
   <h3 id="KYS_Library_Extensions_IConfigurationBuilderExtensions_Bind__1_Microsoft_Extensions_Configuration_IConfigurationBuilder_System_String___0_" data-uid="KYS.Library.Extensions.IConfigurationBuilderExtensions.Bind``1(Microsoft.Extensions.Configuration.IConfigurationBuilder,System.String,``0)">
-    <span dir="auto">Bind&lt;T&gt;(IConfigurationBuilder, string, T)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/IConfigurationBuilderExtensions.cs/#L36"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">Bind&lt;T&gt;(IConfigurationBuilder, string, T?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/IConfigurationBuilderExtensions.cs/#L33"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Bind complex value (object/array) to configuration.
@@ -174,7 +174,7 @@ Inspired from <a href="https://stackoverflow.com/a/79752367/8017690">IConfigurat
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void Bind&lt;T&gt;(this IConfigurationBuilder configurationBuilder, string key, T obj)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void Bind&lt;T&gt;(this IConfigurationBuilder configurationBuilder, string key, T? obj)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -186,7 +186,7 @@ Inspired from <a href="https://stackoverflow.com/a/79752367/8017690">IConfigurat
     <dd><p>The key of the entry to set.</p>
 </dd>
     <dt><code>obj</code> <span class="xref">T</span></dt>
-    <dd><p>The value to associate with the key.</p>
+    <dd><p>The nullable value to associate with the key. A null value adds a null configuration entry.</p>
 </dd>
   </dl>
 
@@ -211,7 +211,7 @@ Inspired from <a href="https://stackoverflow.com/a/79752367/8017690">IConfigurat
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/IConfigurationBuilderExtensions.cs/#L16" class="edit-link">Edit this page</a>
+          <a href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.Library/Extensions/IConfigurationBuilderExtensions.cs/#L13" class="edit-link">Edit this page</a>
         </div>
 
 

@@ -398,7 +398,7 @@ Ordering is important. If one of the <code>preFixes</code> is matched, others wi
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>str</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd><p>The <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a> instance this method extends.</p>
+    <dd><p>The nullable <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a> instance this method extends.</p>
 </dd>
     <dt><code>length</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
     <dd><p>The number of characters to be extracted. Must be positive value and more than zero.</p>
@@ -408,7 +408,7 @@ Ordering is important. If one of the <code>preFixes</code> is matched, others wi
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd><p>Truncated string.</p>
+    <dd><p>The truncated string, the original null or empty string, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when the input is null.</p>
 </dd>
   </dl>
 
