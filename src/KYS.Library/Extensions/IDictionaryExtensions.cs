@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace KYS.Library.Extensions
+﻿namespace KYS.Library.Extensions
 {
     /// <summary>
     /// Provides extension methods for working with <see cref="IDictionary{TKey, TValue}" />.
@@ -35,9 +32,7 @@ namespace KYS.Library.Extensions
             TKey key,
             Func<TValue> valueProvider)
         {
-            TValue value;
-
-            if (dictionary.TryGetValue(key, out value))
+            if (dictionary.TryGetValue(key, out TValue? value))
             {
                 value = valueProvider();
                 dictionary[key] = value;

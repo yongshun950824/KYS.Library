@@ -19,7 +19,7 @@ namespace KYS.Library.Helpers
         /// <param name="dt">The <see cref="DataTable" /> instance.</param>
         /// <param name="printHeaders">The <see cref="bool" /> value indicates the header to be included.</param>
         /// <param name="delimiter">The separator splits the column.</param>
-        /// <param name="cultureInfo">The culture to be used.</param>
+        /// <param name="cultureInfo">An optional culture to be used.</param>
         /// <returns>A <see cref="Result{T}" /> containing <see cref="byte[]" /> instance which is the file.</returns>
         public static Result<byte[]> WriteToTextFile(DataTable dt,
             bool printHeaders = true,

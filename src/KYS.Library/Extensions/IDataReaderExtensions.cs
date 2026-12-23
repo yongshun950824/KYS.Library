@@ -1,5 +1,4 @@
-﻿using System;
-using System.Data;
+﻿using System.Data;
 
 namespace KYS.Library.Extensions
 {
@@ -16,9 +15,9 @@ namespace KYS.Library.Extensions
         /// <typeparam name="T">The type of returned value and <c>defaultValue</c>.</typeparam>
         /// <param name="reader">The <see cref="IDataReader" /> instance this method extends.</param>
         /// <param name="columnName">The name for the data column.</param>
-        /// <param name="defaultValue">The returned value when the column is <c>DBNull</c> or contains an out-of-range DateTime.</param>
-        /// <returns>The value from the column cast to <typeparamref name="T"/>. Or <paramref name="defaultValue"/> if the column is null or an invalid date.</returns>
-        public static T SafeGetValue<T>(this IDataReader reader, string columnName, T defaultValue = default)
+        /// <param name="defaultValue">The nullable returned value when the column is <c>DBNull</c> or contains an out-of-range DateTime.</param>
+        /// <returns>The value from the column cast to <typeparamref name="T"/>, or <paramref name="defaultValue"/> if the column is null or an invalid date.</returns>
+        public static T? SafeGetValue<T>(this IDataReader reader, string columnName, T? defaultValue = default)
         {
             int ordinal = reader.GetOrdinal(columnName);
 

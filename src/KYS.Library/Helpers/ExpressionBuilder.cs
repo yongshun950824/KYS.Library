@@ -1,8 +1,5 @@
 ﻿using KYS.Library.Extensions;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
 using System.Linq.Expressions;
 using static KYS.Library.Helpers.CompareOperator;
 
@@ -36,7 +33,7 @@ namespace KYS.Library.Helpers
             BinaryExpression[] binaryExpressions = filterCriterias.Select(x => BuildCompareExpression(param, x))
                 .ToArray();
 
-            BinaryExpression combineExpression = BuildAndExpression(binaryExpressions);
+            BinaryExpression? combineExpression = BuildAndExpression(binaryExpressions);
 
             Expression<Func<T, bool>> lambda = combineExpression != null
                 ? Expression.Lambda<Func<T, bool>>(combineExpression, param)
@@ -90,7 +87,7 @@ namespace KYS.Library.Helpers
             BinaryExpression[] binaryExpressions = filterCriterias.Select(x => BuildCompareExpression(param, x))
                 .ToArray();
 
-            BinaryExpression combineExpression = BuildOrExpression(binaryExpressions);
+            BinaryExpression? combineExpression = BuildOrExpression(binaryExpressions);
 
             Expression<Func<T, bool>> lambda = combineExpression != null
                 ? Expression.Lambda<Func<T, bool>>(combineExpression, param)
@@ -139,7 +136,7 @@ namespace KYS.Library.Helpers
             return lambda.Compile();
         }
 
-        private static BinaryExpression BuildAndExpression(params BinaryExpression[] expressions)
+        private static BinaryExpression? BuildAndExpression(params BinaryExpression[] expressions)
         {
             if (expressions.IsNullOrEmpty())
                 return null;
@@ -154,7 +151,7 @@ namespace KYS.Library.Helpers
             return combineExpression;
         }
 
-        private static BinaryExpression BuildOrExpression(params BinaryExpression[] expressions)
+        private static BinaryExpression? BuildOrExpression(params BinaryExpression[] expressions)
         {
             if (expressions.IsNullOrEmpty())
                 return null;
@@ -172,7 +169,7 @@ namespace KYS.Library.Helpers
         private static BinaryExpression BuildCompareExpression<T>(ParameterExpression param, FilterCriteria<T> filterCriteria)
             where T : IComparable
         {
-            var constant = Expression.Constant(filterCriteria.Value);
+            var constant = Expression.Constant(filterCriteria.Value, typeof(T));
             BinaryExpression binaryExpression = filterCriteria.Operator switch
             {
                 CompareOperatorConstants.Equal => Expression.Equal(param, constant),
@@ -203,8 +200,8 @@ namespace KYS.Library.Helpers
         /// </summary>
         public CompareOperatorConstants Operator { get; set; }
         /// <summary>
-        /// Gets or sets the value to be used in the comparison.
+        /// Gets or sets the nullable value to be used in the comparison.
         /// </summary>
-        public T Value { get; set; }
+        public T? Value { get; set; }
     }
 }

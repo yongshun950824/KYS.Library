@@ -16,7 +16,7 @@ namespace KYS.Library.Services
         /// </summary>
         /// <param name="input">A key for the resource.</param>
         /// <param name="resourceType">The resource file to be used.</param>
-        /// <param name="culture">The culture chosen for the translation. By default, uses the current culture if it is not provided.</param>
+        /// <param name="culture">An optional culture chosen for the translation. By default, uses the current culture if it is not provided.</param>
         /// <returns>A <see cref="Result{T}"/> containing the translated English text.</returns>
         Result<string> Translate(string input, Type resourceType, CultureInfo? culture = null);
     }
@@ -32,8 +32,8 @@ namespace KYS.Library.Services
         /// Initializes a new instance of the <see cref="MultiResourcesTranslator"/> class.
         /// </summary>
         /// <param name="assembly">The assembly which the resource files are located.</param>
-        /// <param name="currentCulture">The <see cref="CultureInfo"/> instance represents the current culture.</param>
-        /// <param name="cultures">The list of available <see cref="CultureInfo"/> instance(s).</param>
+        /// <param name="currentCulture">An optional <see cref="CultureInfo"/> instance represents the current culture.</param>
+        /// <param name="cultures">An optional list of available <see cref="CultureInfo"/> instance(s).</param>
         protected MultiResourcesTranslator(Assembly assembly,
             CultureInfo? currentCulture = null,
             List<CultureInfo>? cultures = null) : base(currentCulture, cultures)
@@ -59,7 +59,7 @@ namespace KYS.Library.Services
         /// Creates an instance of <see cref="MultiResourcesTranslator"/> with the specified current culture and available cultures. The assembly will be set to the executing assembly, and the cultures will be loaded from the assembly's resource files.
         /// </summary>
         /// <param name="currentCulture">The <see cref="CultureInfo"/> instance represents the current culture.</param>
-        /// <param name="cultures">The list of available <see cref="CultureInfo"/> instance(s).</param>
+        /// <param name="cultures">An optional list of available <see cref="CultureInfo"/> instance(s).</param>
         /// <returns>A <see cref="Result{T}"/> containing the created translator instance.</returns>
         public static Result<MultiResourcesTranslator> Create(CultureInfo? currentCulture = null,
             List<CultureInfo>? cultures = null)
@@ -75,8 +75,8 @@ namespace KYS.Library.Services
         /// Creates an instance of <see cref="MultiResourcesTranslator"/> with the specified assembly, current culture and available cultures. The cultures will be loaded from the specified assembly's resource files.
         /// </summary>
         /// <param name="assembly">The assembly which the resource files are located.</param>
-        /// <param name="currentCulture">The <see cref="CultureInfo"/> instance represents the current culture.</param>
-        /// <param name="cultures">The list of available <see cref="CultureInfo"/> instance(s).</param>
+        /// <param name="currentCulture">An optional <see cref="CultureInfo"/> instance represents the current culture.</param>
+        /// <param name="cultures">An optional list of available <see cref="CultureInfo"/> instance(s).</param>
         /// <returns>A <see cref="Result{T}"/> containing the created translator instance.</returns>
         public static Result<MultiResourcesTranslator> Create(Assembly? assembly = null,
             CultureInfo? currentCulture = null,
@@ -95,7 +95,7 @@ namespace KYS.Library.Services
         /// </summary>
         /// <param name="input">A key for the resource.</param>
         /// <param name="resourceType">The resource file to be used.</param>
-        /// <param name="culture">The culture chosen for the translation. By default, uses the current culture if it is not provided.</param>
+        /// <param name="culture">An optional culture chosen for the translation. By default, uses the current culture if it is not provided.</param>
         /// <returns>A <see cref="Result{T}"/> containing the translated text. Otherwise, returns the original value if <c>isReturnedOriginalValue</c> is true.</returns>
         public Result<string> Translate(string input, Type resourceType, CultureInfo? culture = null)
         {

@@ -1,5 +1,4 @@
-﻿using System;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Linq.Expressions;
 using System.Reflection;
@@ -17,7 +16,7 @@ namespace KYS.Library.Extensions
         /// If neither attributes are applied, return the property name.
         /// </summary>
         /// <param name="propertyInfo">The <see cref="PropertyInfo"/> instance this method extends.</param>
-        /// <returns>Property name.</returns>
+        /// <returns>The property display name, or <see langword="null" /> if the expression does not reference a property.</returns>
         /// <exception cref="ArgumentNullException"></exception>
         public static string ToName(this PropertyInfo propertyInfo)
         {
@@ -57,7 +56,7 @@ namespace KYS.Library.Extensions
         /// <typeparam name="T">Must be a reference type with a public parameterless constructor.</typeparam>
         /// <param name="propertyExpression">The expression references the property.</param>
         /// <returns>Property name.</returns>
-        public static string GetPropertyDisplayName<T, P>(Expression<Func<T, P>> propertyExpression)
+        public static string? GetPropertyDisplayName<T, P>(Expression<Func<T, P>> propertyExpression)
             where T : new()
         {
             if (propertyExpression.Body is MemberExpression memberExpr

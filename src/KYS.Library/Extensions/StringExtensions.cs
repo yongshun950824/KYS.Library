@@ -101,8 +101,8 @@ namespace KYS.Library.Extensions
         /// <summary>
         /// Convert to invariant string.
         /// </summary>
-        /// <param name="value">The <see cref="object"/> instance this method extends.</param>
-        /// <returns>Converted invariant string.</returns>
+        /// <param name="value">The nullable <see cref="object"/> instance this method extends.</param>
+        /// <returns>The converted invariant string, or <see langword="null" /> when <paramref name="value"/> is null.</returns>
         public static string? ToInvariantString(this object? value)
         {
             if (value is null)
@@ -116,9 +116,9 @@ namespace KYS.Library.Extensions
         /// <summary>
         /// Truncate the <see cref="string" /> value with provided character length.
         /// </summary>
-        /// <param name="str">The <see cref="string" /> instance this method extends.</param>
+        /// <param name="str">The nullable <see cref="string" /> instance this method extends.</param>
         /// <param name="length">The number of characters to be extracted. Must be positive value and more than zero.</param>
-        /// <returns>Truncated string.</returns>
+        /// <returns>The truncated string, the original null or empty string, or <see langword="null" /> when the input is null.</returns>
         public static string? Truncate(this string? str, int length)
         {
             if (length <= 0)

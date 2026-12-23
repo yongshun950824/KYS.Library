@@ -65,7 +65,7 @@ namespace KYS.Library.Helpers
         /// The XML document containing the serialized representation of the object.
         /// </param>
         /// <returns>
-        /// An instance of <typeparamref name="T"/> created from the contents of the XML document.
+        /// An instance of <typeparamref name="T"/> created from the contents of the XML document, or <see langword="null" /> if deserialization returns no object.
         /// </returns>
         public static T? Deserialize<T>(XmlDocument xmlDocument)
             where T : class, new()
@@ -88,7 +88,7 @@ namespace KYS.Library.Helpers
         /// The XML document containing the serialized representation of the object.
         /// </param>
         /// <returns>
-        /// An instance of <typeparamref name="T"/> created from the contents of the XML document.
+        /// An instance of <typeparamref name="T"/> created from the contents of the XML document, or <see langword="null" /> if deserialization returns no object.
         /// </returns>
         public static T? Deserialize<T>(XDocument xDocument)
             where T : class, new()

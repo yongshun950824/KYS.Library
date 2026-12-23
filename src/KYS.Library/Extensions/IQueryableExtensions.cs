@@ -1,7 +1,4 @@
-﻿using System;
-using System.Linq;
-
-namespace KYS.Library.Extensions
+﻿namespace KYS.Library.Extensions
 {
     /// <summary>
     /// Provides extension methods for working with <see cref="IQueryable{T}"/>.

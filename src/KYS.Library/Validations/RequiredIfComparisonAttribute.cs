@@ -39,7 +39,7 @@ namespace KYS.Library.Validations
         /// Initialize new instance of <see cref="RequiredIfComparisonAttribute"/> class.
         /// </summary>
         /// <param name="otherPropertyName">The name of property which the property is used to obtain its value and compare with <see cref="matchedValue"/>.</param>
-        /// <param name="matchedValue">The value which must be matched with the value of <see cref="otherPropertyName"/> to perform the validation.</param>
+        /// <param name="matchedValue">The nullable value which must be matched with the value of <see cref="otherPropertyName"/> to perform the validation.</param>
         public RequiredIfComparisonAttribute(string otherPropertyName, object? matchedValue) : base()
         {
             _otherPropertyName = otherPropertyName;
@@ -50,7 +50,7 @@ namespace KYS.Library.Validations
         /// Initialize new instance of <see cref="RequiredIfComparisonAttribute"/> class.
         /// </summary>
         /// <param name="otherPropertyName">The name of property which the property is used to obtain its value and compare with <see cref="matchedValue"/>.</param>
-        /// <param name="matchedValue">The value which must be matched with the value of <see cref="otherPropertyName"/> to perform the validation.</param>
+        /// <param name="matchedValue">The nullable value which must be matched with the value of <see cref="otherPropertyName"/> to perform the validation.</param>
         /// <param name="errorMessage">The displayed error message when the validation fails.</param>
         public RequiredIfComparisonAttribute(string otherPropertyName, object? matchedValue, string errorMessage) : base(errorMessage)
         {
@@ -63,7 +63,7 @@ namespace KYS.Library.Validations
         /// Initialize new instance of <see cref="RequiredIfComparisonAttribute"/> class.
         /// </summary>
         /// <param name="otherPropertyName">The name of property which the property is used to obtain its value and compare with <see cref="matchedValue"/>.</param>
-        /// <param name="matchedValue">The value which must be matched with the value of <see cref="otherPropertyName"/> to perform the validation.</param>
+        /// <param name="matchedValue">The nullable value which must be matched with the value of <see cref="otherPropertyName"/> to perform the validation.</param>
         /// <param name="operator">The <see cref="CompareOperator.CompareOperatorConstants"/> operator used to compare the values.</param>
         public RequiredIfComparisonAttribute(
             string otherPropertyName,
@@ -79,7 +79,7 @@ namespace KYS.Library.Validations
         /// Initialize new instance of <see cref="RequiredIfComparisonAttribute"/> class.
         /// </summary>
         /// <param name="otherPropertyName">The name of property which the property is used to obtain its value and compare with <see cref="matchedValue"/>.</param>
-        /// <param name="matchedValue">The value which must be matched with the value of <see cref="otherPropertyName"/> to perform the validation.</param>
+        /// <param name="matchedValue">The nullable value which must be matched with the value of <see cref="otherPropertyName"/> to perform the validation.</param>
         /// <param name="operator">The <see cref="CompareOperator.CompareOperatorConstants"/> operator used to compare the values.</param>
         /// <param name="errorMessage">The displayed error message when the validation fails.</param>
         public RequiredIfComparisonAttribute(
@@ -144,7 +144,7 @@ namespace KYS.Library.Validations
                 return _errorMessage;
 
             // Default Error Message: "{Current Property} must be provided when {Other Property} is {operator desc} {value}."
-            return $"{name} must be provided when {_otherPropertyName} is {_operator.ToDescription().ToLower()} {_matchedValue}.";
+            return $"{name} must be provided when {_otherPropertyName} is {_operator.ToDescription()!.ToLower()} {_matchedValue}.";
         }
 
         private bool Validate(ValidationContext validationContext, PropertyInfo otherPropertyInfo)

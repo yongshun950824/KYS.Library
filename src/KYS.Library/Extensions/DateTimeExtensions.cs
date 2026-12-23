@@ -1,5 +1,4 @@
-﻿using System;
-using System.Globalization;
+﻿using System.Globalization;
 
 namespace KYS.Library.Extensions
 {
@@ -13,9 +12,9 @@ namespace KYS.Library.Extensions
         /// Reference: <a href="https://stackoverflow.com/q/114983/8017690">Given a DateTime object, how do I get an ISO 8601 date in string format?</a>
         /// </summary>
         /// <param name="dt">The <see cref="DateTime" /> instance this method extends.</param>
-        /// <param name="cultureInfo">Culture info.</param>
+        /// <param name="cultureInfo">Optional culture info. The invariant culture is used when this value is <see langword="null" />.</param>
         /// <returns>The <see cref="string" /> value displays the <see cref="DateTime" /> in ISO 8601 format.</returns>
-        public static string ToIso8601String(this DateTime dt, CultureInfo cultureInfo = null)
+        public static string ToIso8601String(this DateTime dt, CultureInfo? cultureInfo = null)
         {
             return dt.ToString("O", cultureInfo ?? CultureInfo.InvariantCulture);
         }
@@ -80,7 +79,7 @@ namespace KYS.Library.Extensions
         /// Calculate the age between provided date of birth and calculated date.
         /// </summary>
         /// <param name="dob">The <see cref="DateTime" /> instance this method extends. Provided with date of birth.</param>
-        /// <param name="calculatedDate">The end date to be deducted with the date of birth.</param>
+        /// <param name="calculatedDate">The optional end date to be deducted with the date of birth, defaults to current date.</param>
         /// <returns>Age</returns>
         public static int GetAge(this DateTime dob, DateTime? calculatedDate = null)
         {
