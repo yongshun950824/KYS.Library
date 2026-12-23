@@ -17,6 +17,10 @@ on:
         type: string
         default: "10.0.x"
 
+concurrency: 
+  group: docfx-publish
+  cancel-in-progress: false
+
 jobs:
   build-docs:
     runs-on: ubuntu-latest
