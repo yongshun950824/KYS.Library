@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -89,7 +95,8 @@
 
 
   <h1 id="KYS_EFCore_Library_ValueObject" data-uid="KYS.EFCore.Library.ValueObject" class="text-break">
-Class ValueObject  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/ValueObject.cs/#L11"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">Class ValueObject</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/ValueObject.cs/#L7"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -148,11 +155,11 @@ equality components (see <a class="xref" href="KYS.EFCore.Library.ValueObject.ht
 </h2>
 
 
-  <a id="KYS_EFCore_Library_ValueObject_EqualOperator_" data-uid="KYS.EFCore.Library.ValueObject.EqualOperator*"></a>
+  <a id="KYS_EFCore_Library_ValueObject_EqualOperator_" data-uid="KYS.EFCore.Library.ValueObject.EqualOperator*" data-overload></a>
 
   <h3 id="KYS_EFCore_Library_ValueObject_EqualOperator_KYS_EFCore_Library_ValueObject_KYS_EFCore_Library_ValueObject_" data-uid="KYS.EFCore.Library.ValueObject.EqualOperator(KYS.EFCore.Library.ValueObject,KYS.EFCore.Library.ValueObject)">
-  EqualOperator(ValueObject, ValueObject)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/ValueObject.cs/#L19"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">EqualOperator(ValueObject?, ValueObject?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/ValueObject.cs/#L15"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Helper for implementing <code>operator ==</code> in derived classes.</p>
@@ -160,7 +167,7 @@ equality components (see <a class="xref" href="KYS.EFCore.Library.ValueObject.ht
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">protected static bool EqualOperator(ValueObject left, ValueObject right)</code></pre>
+    <pre><code class="lang-csharp hljs">protected static bool EqualOperator(ValueObject? left, ValueObject? right)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -190,11 +197,11 @@ equality components (see <a class="xref" href="KYS.EFCore.Library.ValueObject.ht
 
 
 
-  <a id="KYS_EFCore_Library_ValueObject_Equals_" data-uid="KYS.EFCore.Library.ValueObject.Equals*"></a>
+  <a id="KYS_EFCore_Library_ValueObject_Equals_" data-uid="KYS.EFCore.Library.ValueObject.Equals*" data-overload></a>
 
   <h3 id="KYS_EFCore_Library_ValueObject_Equals_System_Object_" data-uid="KYS.EFCore.Library.ValueObject.Equals(System.Object)">
-  Equals(object)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/ValueObject.cs/#L51"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">Equals(object?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/ValueObject.cs/#L47"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Determines whether the specified object is a value object of the same type with equal components.</p>
@@ -202,7 +209,7 @@ equality components (see <a class="xref" href="KYS.EFCore.Library.ValueObject.ht
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override bool Equals(object obj)</code></pre>
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -229,11 +236,11 @@ equality components (see <a class="xref" href="KYS.EFCore.Library.ValueObject.ht
 
 
 
-  <a id="KYS_EFCore_Library_ValueObject_GetEqualityComponents_" data-uid="KYS.EFCore.Library.ValueObject.GetEqualityComponents*"></a>
+  <a id="KYS_EFCore_Library_ValueObject_GetEqualityComponents_" data-uid="KYS.EFCore.Library.ValueObject.GetEqualityComponents*" data-overload></a>
 
   <h3 id="KYS_EFCore_Library_ValueObject_GetEqualityComponents" data-uid="KYS.EFCore.Library.ValueObject.GetEqualityComponents">
-  GetEqualityComponents()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/ValueObject.cs/#L44"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">GetEqualityComponents()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/ValueObject.cs/#L40"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Returns the values that define the equality of the value object, always in the same order.</p>
@@ -262,11 +269,11 @@ equality components (see <a class="xref" href="KYS.EFCore.Library.ValueObject.ht
 
 
 
-  <a id="KYS_EFCore_Library_ValueObject_GetHashCode_" data-uid="KYS.EFCore.Library.ValueObject.GetHashCode*"></a>
+  <a id="KYS_EFCore_Library_ValueObject_GetHashCode_" data-uid="KYS.EFCore.Library.ValueObject.GetHashCode*" data-overload></a>
 
   <h3 id="KYS_EFCore_Library_ValueObject_GetHashCode" data-uid="KYS.EFCore.Library.ValueObject.GetHashCode">
-  GetHashCode()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/ValueObject.cs/#L67"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">GetHashCode()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/ValueObject.cs/#L63"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Returns a hash code combined from the hash codes of the equality components.</p>
@@ -295,11 +302,11 @@ equality components (see <a class="xref" href="KYS.EFCore.Library.ValueObject.ht
 
 
 
-  <a id="KYS_EFCore_Library_ValueObject_NotEqualOperator_" data-uid="KYS.EFCore.Library.ValueObject.NotEqualOperator*"></a>
+  <a id="KYS_EFCore_Library_ValueObject_NotEqualOperator_" data-uid="KYS.EFCore.Library.ValueObject.NotEqualOperator*" data-overload></a>
 
   <h3 id="KYS_EFCore_Library_ValueObject_NotEqualOperator_KYS_EFCore_Library_ValueObject_KYS_EFCore_Library_ValueObject_" data-uid="KYS.EFCore.Library.ValueObject.NotEqualOperator(KYS.EFCore.Library.ValueObject,KYS.EFCore.Library.ValueObject)">
-  NotEqualOperator(ValueObject, ValueObject)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/ValueObject.cs/#L35"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">NotEqualOperator(ValueObject?, ValueObject?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/ValueObject.cs/#L31"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Helper for implementing <code>operator !=</code> in derived classes.</p>
@@ -307,7 +314,7 @@ equality components (see <a class="xref" href="KYS.EFCore.Library.ValueObject.ht
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">protected static bool NotEqualOperator(ValueObject left, ValueObject right)</code></pre>
+    <pre><code class="lang-csharp hljs">protected static bool NotEqualOperator(ValueObject? left, ValueObject? right)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -341,7 +348,7 @@ equality components (see <a class="xref" href="KYS.EFCore.Library.ValueObject.ht
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/ValueObject.cs/#L11" class="edit-link">Edit this page</a>
+          <a href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/ValueObject.cs/#L7" class="edit-link">Edit this page</a>
         </div>
 
 

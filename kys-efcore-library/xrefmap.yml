@@ -641,22 +641,22 @@ references:
   nameWithType: Entity<TId>.DomainEvents
   nameWithType.vb: Entity(Of TId).DomainEvents
 - uid: KYS.EFCore.Library.Entity`1.Equals(KYS.EFCore.Library.Entity{`0})
-  name: Equals(Entity<TId>)
+  name: Equals(Entity<TId>?)
   href: api/KYS.EFCore.Library.Entity-1.html#KYS_EFCore_Library_Entity_1_Equals_KYS_EFCore_Library_Entity__0__
   commentId: M:KYS.EFCore.Library.Entity`1.Equals(KYS.EFCore.Library.Entity{`0})
   name.vb: Equals(Entity(Of TId))
-  fullName: KYS.EFCore.Library.Entity<TId>.Equals(KYS.EFCore.Library.Entity<TId>)
+  fullName: KYS.EFCore.Library.Entity<TId>.Equals(KYS.EFCore.Library.Entity<TId>?)
   fullName.vb: KYS.EFCore.Library.Entity(Of TId).Equals(KYS.EFCore.Library.Entity(Of TId))
-  nameWithType: Entity<TId>.Equals(Entity<TId>)
+  nameWithType: Entity<TId>.Equals(Entity<TId>?)
   nameWithType.vb: Entity(Of TId).Equals(Entity(Of TId))
 - uid: KYS.EFCore.Library.Entity`1.Equals(System.Object)
-  name: Equals(object)
+  name: Equals(object?)
   href: api/KYS.EFCore.Library.Entity-1.html#KYS_EFCore_Library_Entity_1_Equals_System_Object_
   commentId: M:KYS.EFCore.Library.Entity`1.Equals(System.Object)
   name.vb: Equals(Object)
-  fullName: KYS.EFCore.Library.Entity<TId>.Equals(object)
+  fullName: KYS.EFCore.Library.Entity<TId>.Equals(object?)
   fullName.vb: KYS.EFCore.Library.Entity(Of TId).Equals(Object)
-  nameWithType: Entity<TId>.Equals(object)
+  nameWithType: Entity<TId>.Equals(object?)
   nameWithType.vb: Entity(Of TId).Equals(Object)
 - uid: KYS.EFCore.Library.Entity`1.Equals*
   name: Equals
@@ -736,13 +736,13 @@ references:
   nameWithType: Entity<TId>.RemoveDomainEvent
   nameWithType.vb: Entity(Of TId).RemoveDomainEvent
 - uid: KYS.EFCore.Library.Entity`1.op_Equality(KYS.EFCore.Library.Entity{`0},KYS.EFCore.Library.Entity{`0})
-  name: operator ==(Entity<TId>, Entity<TId>)
+  name: operator ==(Entity<TId>?, Entity<TId>?)
   href: api/KYS.EFCore.Library.Entity-1.html#KYS_EFCore_Library_Entity_1_op_Equality_KYS_EFCore_Library_Entity__0__KYS_EFCore_Library_Entity__0__
   commentId: M:KYS.EFCore.Library.Entity`1.op_Equality(KYS.EFCore.Library.Entity{`0},KYS.EFCore.Library.Entity{`0})
   name.vb: =(Entity(Of TId), Entity(Of TId))
-  fullName: KYS.EFCore.Library.Entity<TId>.operator ==(KYS.EFCore.Library.Entity<TId>, KYS.EFCore.Library.Entity<TId>)
+  fullName: KYS.EFCore.Library.Entity<TId>.operator ==(KYS.EFCore.Library.Entity<TId>?, KYS.EFCore.Library.Entity<TId>?)
   fullName.vb: KYS.EFCore.Library.Entity(Of TId).=(KYS.EFCore.Library.Entity(Of TId), KYS.EFCore.Library.Entity(Of TId))
-  nameWithType: Entity<TId>.operator ==(Entity<TId>, Entity<TId>)
+  nameWithType: Entity<TId>.operator ==(Entity<TId>?, Entity<TId>?)
   nameWithType.vb: Entity(Of TId).=(Entity(Of TId), Entity(Of TId))
 - uid: KYS.EFCore.Library.Entity`1.op_Equality*
   name: operator ==
@@ -755,13 +755,13 @@ references:
   nameWithType: Entity<TId>.operator ==
   nameWithType.vb: Entity(Of TId).=
 - uid: KYS.EFCore.Library.Entity`1.op_Inequality(KYS.EFCore.Library.Entity{`0},KYS.EFCore.Library.Entity{`0})
-  name: operator !=(Entity<TId>, Entity<TId>)
+  name: operator !=(Entity<TId>?, Entity<TId>?)
   href: api/KYS.EFCore.Library.Entity-1.html#KYS_EFCore_Library_Entity_1_op_Inequality_KYS_EFCore_Library_Entity__0__KYS_EFCore_Library_Entity__0__
   commentId: M:KYS.EFCore.Library.Entity`1.op_Inequality(KYS.EFCore.Library.Entity{`0},KYS.EFCore.Library.Entity{`0})
   name.vb: <>(Entity(Of TId), Entity(Of TId))
-  fullName: KYS.EFCore.Library.Entity<TId>.operator !=(KYS.EFCore.Library.Entity<TId>, KYS.EFCore.Library.Entity<TId>)
+  fullName: KYS.EFCore.Library.Entity<TId>.operator !=(KYS.EFCore.Library.Entity<TId>?, KYS.EFCore.Library.Entity<TId>?)
   fullName.vb: KYS.EFCore.Library.Entity(Of TId).<>(KYS.EFCore.Library.Entity(Of TId), KYS.EFCore.Library.Entity(Of TId))
-  nameWithType: Entity<TId>.operator !=(Entity<TId>, Entity<TId>)
+  nameWithType: Entity<TId>.operator !=(Entity<TId>?, Entity<TId>?)
   nameWithType.vb: Entity(Of TId).<>(Entity(Of TId), Entity(Of TId))
 - uid: KYS.EFCore.Library.Entity`1.op_Inequality*
   name: operator !=
@@ -799,11 +799,14 @@ references:
   nameWithType: Enumeration.Enumeration
   nameWithType.vb: Enumeration.New
 - uid: KYS.EFCore.Library.Enumeration.CompareTo(KYS.EFCore.Library.Enumeration)
-  name: CompareTo(Enumeration)
+  name: CompareTo(Enumeration?)
   href: api/KYS.EFCore.Library.Enumeration.html#KYS_EFCore_Library_Enumeration_CompareTo_KYS_EFCore_Library_Enumeration_
   commentId: M:KYS.EFCore.Library.Enumeration.CompareTo(KYS.EFCore.Library.Enumeration)
-  fullName: KYS.EFCore.Library.Enumeration.CompareTo(KYS.EFCore.Library.Enumeration)
-  nameWithType: Enumeration.CompareTo(Enumeration)
+  name.vb: CompareTo(Enumeration)
+  fullName: KYS.EFCore.Library.Enumeration.CompareTo(KYS.EFCore.Library.Enumeration?)
+  fullName.vb: KYS.EFCore.Library.Enumeration.CompareTo(KYS.EFCore.Library.Enumeration)
+  nameWithType: Enumeration.CompareTo(Enumeration?)
+  nameWithType.vb: Enumeration.CompareTo(Enumeration)
 - uid: KYS.EFCore.Library.Enumeration.CompareTo*
   name: CompareTo
   href: api/KYS.EFCore.Library.Enumeration.html#KYS_EFCore_Library_Enumeration_CompareTo_
@@ -812,19 +815,22 @@ references:
   fullName: KYS.EFCore.Library.Enumeration.CompareTo
   nameWithType: Enumeration.CompareTo
 - uid: KYS.EFCore.Library.Enumeration.Equals(KYS.EFCore.Library.Enumeration)
-  name: Equals(Enumeration)
+  name: Equals(Enumeration?)
   href: api/KYS.EFCore.Library.Enumeration.html#KYS_EFCore_Library_Enumeration_Equals_KYS_EFCore_Library_Enumeration_
   commentId: M:KYS.EFCore.Library.Enumeration.Equals(KYS.EFCore.Library.Enumeration)
-  fullName: KYS.EFCore.Library.Enumeration.Equals(KYS.EFCore.Library.Enumeration)
-  nameWithType: Enumeration.Equals(Enumeration)
+  name.vb: Equals(Enumeration)
+  fullName: KYS.EFCore.Library.Enumeration.Equals(KYS.EFCore.Library.Enumeration?)
+  fullName.vb: KYS.EFCore.Library.Enumeration.Equals(KYS.EFCore.Library.Enumeration)
+  nameWithType: Enumeration.Equals(Enumeration?)
+  nameWithType.vb: Enumeration.Equals(Enumeration)
 - uid: KYS.EFCore.Library.Enumeration.Equals(System.Object)
-  name: Equals(object)
+  name: Equals(object?)
   href: api/KYS.EFCore.Library.Enumeration.html#KYS_EFCore_Library_Enumeration_Equals_System_Object_
   commentId: M:KYS.EFCore.Library.Enumeration.Equals(System.Object)
   name.vb: Equals(Object)
-  fullName: KYS.EFCore.Library.Enumeration.Equals(object)
+  fullName: KYS.EFCore.Library.Enumeration.Equals(object?)
   fullName.vb: KYS.EFCore.Library.Enumeration.Equals(Object)
-  nameWithType: Enumeration.Equals(object)
+  nameWithType: Enumeration.Equals(object?)
   nameWithType.vb: Enumeration.Equals(Object)
 - uid: KYS.EFCore.Library.Enumeration.Equals*
   name: Equals
@@ -902,13 +908,13 @@ references:
   fullName: KYS.EFCore.Library.Enumeration.ToString
   nameWithType: Enumeration.ToString
 - uid: KYS.EFCore.Library.Enumeration.op_Equality(KYS.EFCore.Library.Enumeration,KYS.EFCore.Library.Enumeration)
-  name: operator ==(Enumeration, Enumeration)
+  name: operator ==(Enumeration?, Enumeration?)
   href: api/KYS.EFCore.Library.Enumeration.html#KYS_EFCore_Library_Enumeration_op_Equality_KYS_EFCore_Library_Enumeration_KYS_EFCore_Library_Enumeration_
   commentId: M:KYS.EFCore.Library.Enumeration.op_Equality(KYS.EFCore.Library.Enumeration,KYS.EFCore.Library.Enumeration)
   name.vb: =(Enumeration, Enumeration)
-  fullName: KYS.EFCore.Library.Enumeration.operator ==(KYS.EFCore.Library.Enumeration, KYS.EFCore.Library.Enumeration)
+  fullName: KYS.EFCore.Library.Enumeration.operator ==(KYS.EFCore.Library.Enumeration?, KYS.EFCore.Library.Enumeration?)
   fullName.vb: KYS.EFCore.Library.Enumeration.=(KYS.EFCore.Library.Enumeration, KYS.EFCore.Library.Enumeration)
-  nameWithType: Enumeration.operator ==(Enumeration, Enumeration)
+  nameWithType: Enumeration.operator ==(Enumeration?, Enumeration?)
   nameWithType.vb: Enumeration.=(Enumeration, Enumeration)
 - uid: KYS.EFCore.Library.Enumeration.op_Equality*
   name: operator ==
@@ -921,13 +927,13 @@ references:
   nameWithType: Enumeration.operator ==
   nameWithType.vb: Enumeration.=
 - uid: KYS.EFCore.Library.Enumeration.op_GreaterThan(KYS.EFCore.Library.Enumeration,KYS.EFCore.Library.Enumeration)
-  name: operator >(Enumeration, Enumeration)
+  name: operator >(Enumeration?, Enumeration?)
   href: api/KYS.EFCore.Library.Enumeration.html#KYS_EFCore_Library_Enumeration_op_GreaterThan_KYS_EFCore_Library_Enumeration_KYS_EFCore_Library_Enumeration_
   commentId: M:KYS.EFCore.Library.Enumeration.op_GreaterThan(KYS.EFCore.Library.Enumeration,KYS.EFCore.Library.Enumeration)
   name.vb: '>(Enumeration, Enumeration)'
-  fullName: KYS.EFCore.Library.Enumeration.operator >(KYS.EFCore.Library.Enumeration, KYS.EFCore.Library.Enumeration)
+  fullName: KYS.EFCore.Library.Enumeration.operator >(KYS.EFCore.Library.Enumeration?, KYS.EFCore.Library.Enumeration?)
   fullName.vb: KYS.EFCore.Library.Enumeration.>(KYS.EFCore.Library.Enumeration, KYS.EFCore.Library.Enumeration)
-  nameWithType: Enumeration.operator >(Enumeration, Enumeration)
+  nameWithType: Enumeration.operator >(Enumeration?, Enumeration?)
   nameWithType.vb: Enumeration.>(Enumeration, Enumeration)
 - uid: KYS.EFCore.Library.Enumeration.op_GreaterThan*
   name: operator >
@@ -940,13 +946,13 @@ references:
   nameWithType: Enumeration.operator >
   nameWithType.vb: Enumeration.>
 - uid: KYS.EFCore.Library.Enumeration.op_GreaterThanOrEqual(KYS.EFCore.Library.Enumeration,KYS.EFCore.Library.Enumeration)
-  name: operator >=(Enumeration, Enumeration)
+  name: operator >=(Enumeration?, Enumeration?)
   href: api/KYS.EFCore.Library.Enumeration.html#KYS_EFCore_Library_Enumeration_op_GreaterThanOrEqual_KYS_EFCore_Library_Enumeration_KYS_EFCore_Library_Enumeration_
   commentId: M:KYS.EFCore.Library.Enumeration.op_GreaterThanOrEqual(KYS.EFCore.Library.Enumeration,KYS.EFCore.Library.Enumeration)
   name.vb: '>=(Enumeration, Enumeration)'
-  fullName: KYS.EFCore.Library.Enumeration.operator >=(KYS.EFCore.Library.Enumeration, KYS.EFCore.Library.Enumeration)
+  fullName: KYS.EFCore.Library.Enumeration.operator >=(KYS.EFCore.Library.Enumeration?, KYS.EFCore.Library.Enumeration?)
   fullName.vb: KYS.EFCore.Library.Enumeration.>=(KYS.EFCore.Library.Enumeration, KYS.EFCore.Library.Enumeration)
-  nameWithType: Enumeration.operator >=(Enumeration, Enumeration)
+  nameWithType: Enumeration.operator >=(Enumeration?, Enumeration?)
   nameWithType.vb: Enumeration.>=(Enumeration, Enumeration)
 - uid: KYS.EFCore.Library.Enumeration.op_GreaterThanOrEqual*
   name: operator >=
@@ -959,13 +965,13 @@ references:
   nameWithType: Enumeration.operator >=
   nameWithType.vb: Enumeration.>=
 - uid: KYS.EFCore.Library.Enumeration.op_Inequality(KYS.EFCore.Library.Enumeration,KYS.EFCore.Library.Enumeration)
-  name: operator !=(Enumeration, Enumeration)
+  name: operator !=(Enumeration?, Enumeration?)
   href: api/KYS.EFCore.Library.Enumeration.html#KYS_EFCore_Library_Enumeration_op_Inequality_KYS_EFCore_Library_Enumeration_KYS_EFCore_Library_Enumeration_
   commentId: M:KYS.EFCore.Library.Enumeration.op_Inequality(KYS.EFCore.Library.Enumeration,KYS.EFCore.Library.Enumeration)
   name.vb: <>(Enumeration, Enumeration)
-  fullName: KYS.EFCore.Library.Enumeration.operator !=(KYS.EFCore.Library.Enumeration, KYS.EFCore.Library.Enumeration)
+  fullName: KYS.EFCore.Library.Enumeration.operator !=(KYS.EFCore.Library.Enumeration?, KYS.EFCore.Library.Enumeration?)
   fullName.vb: KYS.EFCore.Library.Enumeration.<>(KYS.EFCore.Library.Enumeration, KYS.EFCore.Library.Enumeration)
-  nameWithType: Enumeration.operator !=(Enumeration, Enumeration)
+  nameWithType: Enumeration.operator !=(Enumeration?, Enumeration?)
   nameWithType.vb: Enumeration.<>(Enumeration, Enumeration)
 - uid: KYS.EFCore.Library.Enumeration.op_Inequality*
   name: operator !=
@@ -978,13 +984,13 @@ references:
   nameWithType: Enumeration.operator !=
   nameWithType.vb: Enumeration.<>
 - uid: KYS.EFCore.Library.Enumeration.op_LessThan(KYS.EFCore.Library.Enumeration,KYS.EFCore.Library.Enumeration)
-  name: operator <(Enumeration, Enumeration)
+  name: operator <(Enumeration?, Enumeration?)
   href: api/KYS.EFCore.Library.Enumeration.html#KYS_EFCore_Library_Enumeration_op_LessThan_KYS_EFCore_Library_Enumeration_KYS_EFCore_Library_Enumeration_
   commentId: M:KYS.EFCore.Library.Enumeration.op_LessThan(KYS.EFCore.Library.Enumeration,KYS.EFCore.Library.Enumeration)
   name.vb: <(Enumeration, Enumeration)
-  fullName: KYS.EFCore.Library.Enumeration.operator <(KYS.EFCore.Library.Enumeration, KYS.EFCore.Library.Enumeration)
+  fullName: KYS.EFCore.Library.Enumeration.operator <(KYS.EFCore.Library.Enumeration?, KYS.EFCore.Library.Enumeration?)
   fullName.vb: KYS.EFCore.Library.Enumeration.<(KYS.EFCore.Library.Enumeration, KYS.EFCore.Library.Enumeration)
-  nameWithType: Enumeration.operator <(Enumeration, Enumeration)
+  nameWithType: Enumeration.operator <(Enumeration?, Enumeration?)
   nameWithType.vb: Enumeration.<(Enumeration, Enumeration)
 - uid: KYS.EFCore.Library.Enumeration.op_LessThan*
   name: operator <
@@ -997,13 +1003,13 @@ references:
   nameWithType: Enumeration.operator <
   nameWithType.vb: Enumeration.<
 - uid: KYS.EFCore.Library.Enumeration.op_LessThanOrEqual(KYS.EFCore.Library.Enumeration,KYS.EFCore.Library.Enumeration)
-  name: operator <=(Enumeration, Enumeration)
+  name: operator <=(Enumeration?, Enumeration?)
   href: api/KYS.EFCore.Library.Enumeration.html#KYS_EFCore_Library_Enumeration_op_LessThanOrEqual_KYS_EFCore_Library_Enumeration_KYS_EFCore_Library_Enumeration_
   commentId: M:KYS.EFCore.Library.Enumeration.op_LessThanOrEqual(KYS.EFCore.Library.Enumeration,KYS.EFCore.Library.Enumeration)
   name.vb: <=(Enumeration, Enumeration)
-  fullName: KYS.EFCore.Library.Enumeration.operator <=(KYS.EFCore.Library.Enumeration, KYS.EFCore.Library.Enumeration)
+  fullName: KYS.EFCore.Library.Enumeration.operator <=(KYS.EFCore.Library.Enumeration?, KYS.EFCore.Library.Enumeration?)
   fullName.vb: KYS.EFCore.Library.Enumeration.<=(KYS.EFCore.Library.Enumeration, KYS.EFCore.Library.Enumeration)
-  nameWithType: Enumeration.operator <=(Enumeration, Enumeration)
+  nameWithType: Enumeration.operator <=(Enumeration?, Enumeration?)
   nameWithType.vb: Enumeration.<=(Enumeration, Enumeration)
 - uid: KYS.EFCore.Library.Enumeration.op_LessThanOrEqual*
   name: operator <=
@@ -1022,11 +1028,14 @@ references:
   fullName: KYS.EFCore.Library.EnumerationComparer
   nameWithType: EnumerationComparer
 - uid: KYS.EFCore.Library.EnumerationComparer.Equals(KYS.EFCore.Library.Enumeration,KYS.EFCore.Library.Enumeration)
-  name: Equals(Enumeration, Enumeration)
+  name: Equals(Enumeration?, Enumeration?)
   href: api/KYS.EFCore.Library.EnumerationComparer.html#KYS_EFCore_Library_EnumerationComparer_Equals_KYS_EFCore_Library_Enumeration_KYS_EFCore_Library_Enumeration_
   commentId: M:KYS.EFCore.Library.EnumerationComparer.Equals(KYS.EFCore.Library.Enumeration,KYS.EFCore.Library.Enumeration)
-  fullName: KYS.EFCore.Library.EnumerationComparer.Equals(KYS.EFCore.Library.Enumeration, KYS.EFCore.Library.Enumeration)
-  nameWithType: EnumerationComparer.Equals(Enumeration, Enumeration)
+  name.vb: Equals(Enumeration, Enumeration)
+  fullName: KYS.EFCore.Library.EnumerationComparer.Equals(KYS.EFCore.Library.Enumeration?, KYS.EFCore.Library.Enumeration?)
+  fullName.vb: KYS.EFCore.Library.EnumerationComparer.Equals(KYS.EFCore.Library.Enumeration, KYS.EFCore.Library.Enumeration)
+  nameWithType: EnumerationComparer.Equals(Enumeration?, Enumeration?)
+  nameWithType.vb: EnumerationComparer.Equals(Enumeration, Enumeration)
 - uid: KYS.EFCore.Library.EnumerationComparer.Equals*
   name: Equals
   href: api/KYS.EFCore.Library.EnumerationComparer.html#KYS_EFCore_Library_EnumerationComparer_Equals_
@@ -1380,11 +1389,14 @@ references:
   fullName: KYS.EFCore.Library.ValueObject
   nameWithType: ValueObject
 - uid: KYS.EFCore.Library.ValueObject.EqualOperator(KYS.EFCore.Library.ValueObject,KYS.EFCore.Library.ValueObject)
-  name: EqualOperator(ValueObject, ValueObject)
+  name: EqualOperator(ValueObject?, ValueObject?)
   href: api/KYS.EFCore.Library.ValueObject.html#KYS_EFCore_Library_ValueObject_EqualOperator_KYS_EFCore_Library_ValueObject_KYS_EFCore_Library_ValueObject_
   commentId: M:KYS.EFCore.Library.ValueObject.EqualOperator(KYS.EFCore.Library.ValueObject,KYS.EFCore.Library.ValueObject)
-  fullName: KYS.EFCore.Library.ValueObject.EqualOperator(KYS.EFCore.Library.ValueObject, KYS.EFCore.Library.ValueObject)
-  nameWithType: ValueObject.EqualOperator(ValueObject, ValueObject)
+  name.vb: EqualOperator(ValueObject, ValueObject)
+  fullName: KYS.EFCore.Library.ValueObject.EqualOperator(KYS.EFCore.Library.ValueObject?, KYS.EFCore.Library.ValueObject?)
+  fullName.vb: KYS.EFCore.Library.ValueObject.EqualOperator(KYS.EFCore.Library.ValueObject, KYS.EFCore.Library.ValueObject)
+  nameWithType: ValueObject.EqualOperator(ValueObject?, ValueObject?)
+  nameWithType.vb: ValueObject.EqualOperator(ValueObject, ValueObject)
 - uid: KYS.EFCore.Library.ValueObject.EqualOperator*
   name: EqualOperator
   href: api/KYS.EFCore.Library.ValueObject.html#KYS_EFCore_Library_ValueObject_EqualOperator_
@@ -1393,13 +1405,13 @@ references:
   fullName: KYS.EFCore.Library.ValueObject.EqualOperator
   nameWithType: ValueObject.EqualOperator
 - uid: KYS.EFCore.Library.ValueObject.Equals(System.Object)
-  name: Equals(object)
+  name: Equals(object?)
   href: api/KYS.EFCore.Library.ValueObject.html#KYS_EFCore_Library_ValueObject_Equals_System_Object_
   commentId: M:KYS.EFCore.Library.ValueObject.Equals(System.Object)
   name.vb: Equals(Object)
-  fullName: KYS.EFCore.Library.ValueObject.Equals(object)
+  fullName: KYS.EFCore.Library.ValueObject.Equals(object?)
   fullName.vb: KYS.EFCore.Library.ValueObject.Equals(Object)
-  nameWithType: ValueObject.Equals(object)
+  nameWithType: ValueObject.Equals(object?)
   nameWithType.vb: ValueObject.Equals(Object)
 - uid: KYS.EFCore.Library.ValueObject.Equals*
   name: Equals
@@ -1435,11 +1447,14 @@ references:
   fullName: KYS.EFCore.Library.ValueObject.GetHashCode
   nameWithType: ValueObject.GetHashCode
 - uid: KYS.EFCore.Library.ValueObject.NotEqualOperator(KYS.EFCore.Library.ValueObject,KYS.EFCore.Library.ValueObject)
-  name: NotEqualOperator(ValueObject, ValueObject)
+  name: NotEqualOperator(ValueObject?, ValueObject?)
   href: api/KYS.EFCore.Library.ValueObject.html#KYS_EFCore_Library_ValueObject_NotEqualOperator_KYS_EFCore_Library_ValueObject_KYS_EFCore_Library_ValueObject_
   commentId: M:KYS.EFCore.Library.ValueObject.NotEqualOperator(KYS.EFCore.Library.ValueObject,KYS.EFCore.Library.ValueObject)
-  fullName: KYS.EFCore.Library.ValueObject.NotEqualOperator(KYS.EFCore.Library.ValueObject, KYS.EFCore.Library.ValueObject)
-  nameWithType: ValueObject.NotEqualOperator(ValueObject, ValueObject)
+  name.vb: NotEqualOperator(ValueObject, ValueObject)
+  fullName: KYS.EFCore.Library.ValueObject.NotEqualOperator(KYS.EFCore.Library.ValueObject?, KYS.EFCore.Library.ValueObject?)
+  fullName.vb: KYS.EFCore.Library.ValueObject.NotEqualOperator(KYS.EFCore.Library.ValueObject, KYS.EFCore.Library.ValueObject)
+  nameWithType: ValueObject.NotEqualOperator(ValueObject?, ValueObject?)
+  nameWithType.vb: ValueObject.NotEqualOperator(ValueObject, ValueObject)
 - uid: KYS.EFCore.Library.ValueObject.NotEqualOperator*
   name: NotEqualOperator
   href: api/KYS.EFCore.Library.ValueObject.html#KYS_EFCore_Library_ValueObject_NotEqualOperator_

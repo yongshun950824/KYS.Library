@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -89,7 +95,8 @@
 
 
   <h1 id="KYS_EFCore_Library_Entity_1" data-uid="KYS.EFCore.Library.Entity`1" class="text-break">
-Class Entity&lt;TId&gt;  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/Entity.cs/#L11"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">Class Entity&lt;TId&gt;</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/Entity.cs/#L8"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -103,7 +110,7 @@ and which can raise domain events.</p>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public abstract class Entity&lt;TId&gt; : IEquatable&lt;Entity&lt;TId&gt;&gt;</code></pre>
+    <pre><code class="lang-csharp hljs">public abstract class Entity&lt;TId&gt; : IEquatable&lt;Entity&lt;TId&gt;&gt; where TId : notnull</code></pre>
   </div>
 
 
@@ -160,11 +167,11 @@ and which can raise domain events.</p>
 </h2>
 
 
-  <a id="KYS_EFCore_Library_Entity_1_DomainEvents_" data-uid="KYS.EFCore.Library.Entity`1.DomainEvents*"></a>
+  <a id="KYS_EFCore_Library_Entity_1_DomainEvents_" data-uid="KYS.EFCore.Library.Entity`1.DomainEvents*" data-overload></a>
 
   <h3 id="KYS_EFCore_Library_Entity_1_DomainEvents" data-uid="KYS.EFCore.Library.Entity`1.DomainEvents">
-  DomainEvents
-  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/Entity.cs/#L23"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">DomainEvents</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/Entity.cs/#L21"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets the domain events raised by this entity, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> if none have been added yet.</p>
@@ -192,11 +199,11 @@ and which can raise domain events.</p>
 
 
 
-  <a id="KYS_EFCore_Library_Entity_1_Id_" data-uid="KYS.EFCore.Library.Entity`1.Id*"></a>
+  <a id="KYS_EFCore_Library_Entity_1_Id_" data-uid="KYS.EFCore.Library.Entity`1.Id*" data-overload></a>
 
   <h3 id="KYS_EFCore_Library_Entity_1_Id" data-uid="KYS.EFCore.Library.Entity`1.Id">
-  Id
-  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/Entity.cs/#L18"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">Id</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/Entity.cs/#L16"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets or sets (in derived classes) the identifier of the entity.</p>
@@ -228,11 +235,11 @@ and which can raise domain events.</p>
 </h2>
 
 
-  <a id="KYS_EFCore_Library_Entity_1_AddDomainEvent_" data-uid="KYS.EFCore.Library.Entity`1.AddDomainEvent*"></a>
+  <a id="KYS_EFCore_Library_Entity_1_AddDomainEvent_" data-uid="KYS.EFCore.Library.Entity`1.AddDomainEvent*" data-overload></a>
 
   <h3 id="KYS_EFCore_Library_Entity_1_AddDomainEvent_KYS_EFCore_Library_INotification_" data-uid="KYS.EFCore.Library.Entity`1.AddDomainEvent(KYS.EFCore.Library.INotification)">
-  AddDomainEvent(INotification)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/Entity.cs/#L29"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">AddDomainEvent(INotification)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/Entity.cs/#L27"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Adds a domain event to <a class="xref" href="KYS.EFCore.Library.Entity-1.html#KYS_EFCore_Library_Entity_1_DomainEvents">DomainEvents</a>.</p>
@@ -261,11 +268,11 @@ and which can raise domain events.</p>
 
 
 
-  <a id="KYS_EFCore_Library_Entity_1_ClearDomainEvents_" data-uid="KYS.EFCore.Library.Entity`1.ClearDomainEvents*"></a>
+  <a id="KYS_EFCore_Library_Entity_1_ClearDomainEvents_" data-uid="KYS.EFCore.Library.Entity`1.ClearDomainEvents*" data-overload></a>
 
   <h3 id="KYS_EFCore_Library_Entity_1_ClearDomainEvents" data-uid="KYS.EFCore.Library.Entity`1.ClearDomainEvents">
-  ClearDomainEvents()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/Entity.cs/#L47"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">ClearDomainEvents()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/Entity.cs/#L44"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Removes all domain events from <a class="xref" href="KYS.EFCore.Library.Entity-1.html#KYS_EFCore_Library_Entity_1_DomainEvents">DomainEvents</a>, typically after they have been dispatched.</p>
@@ -288,11 +295,11 @@ and which can raise domain events.</p>
 
 
 
-  <a id="KYS_EFCore_Library_Entity_1_Equals_" data-uid="KYS.EFCore.Library.Entity`1.Equals*"></a>
+  <a id="KYS_EFCore_Library_Entity_1_Equals_" data-uid="KYS.EFCore.Library.Entity`1.Equals*" data-overload></a>
 
   <h3 id="KYS_EFCore_Library_Entity_1_Equals_KYS_EFCore_Library_Entity__0__" data-uid="KYS.EFCore.Library.Entity`1.Equals(KYS.EFCore.Library.Entity{`0})">
-  Equals(Entity&lt;TId&gt;)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/Entity.cs/#L82"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">Equals(Entity&lt;TId&gt;?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/Entity.cs/#L79"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Determines whether the specified entity is equal to this entity.
@@ -303,7 +310,7 @@ neither is transient, and they have the same <a class="xref" href="KYS.EFCore.Li
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public virtual bool Equals(Entity&lt;TId&gt; other)</code></pre>
+    <pre><code class="lang-csharp hljs">public virtual bool Equals(Entity&lt;TId&gt;? other)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -330,11 +337,11 @@ neither is transient, and they have the same <a class="xref" href="KYS.EFCore.Li
 
 
 
-  <a id="KYS_EFCore_Library_Entity_1_Equals_" data-uid="KYS.EFCore.Library.Entity`1.Equals*"></a>
+  <a id="KYS_EFCore_Library_Entity_1_Equals_" data-uid="KYS.EFCore.Library.Entity`1.Equals*" data-overload></a>
 
   <h3 id="KYS_EFCore_Library_Entity_1_Equals_System_Object_" data-uid="KYS.EFCore.Library.Entity`1.Equals(System.Object)">
-  Equals(object)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/Entity.cs/#L66"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">Equals(object?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/Entity.cs/#L63"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Determines whether the specified object is an <a class="xref" href="KYS.EFCore.Library.Entity-1.html">Entity&lt;TId&gt;</a> equal to this entity.</p>
@@ -342,7 +349,7 @@ neither is transient, and they have the same <a class="xref" href="KYS.EFCore.Li
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override bool Equals(object obj)</code></pre>
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -369,11 +376,11 @@ neither is transient, and they have the same <a class="xref" href="KYS.EFCore.Li
 
 
 
-  <a id="KYS_EFCore_Library_Entity_1_GetHashCode_" data-uid="KYS.EFCore.Library.Entity`1.GetHashCode*"></a>
+  <a id="KYS_EFCore_Library_Entity_1_GetHashCode_" data-uid="KYS.EFCore.Library.Entity`1.GetHashCode*" data-overload></a>
 
   <h3 id="KYS_EFCore_Library_Entity_1_GetHashCode" data-uid="KYS.EFCore.Library.Entity`1.GetHashCode">
-  GetHashCode()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/Entity.cs/#L100"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">GetHashCode()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/Entity.cs/#L97"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Returns a hash code for this entity.</p>
@@ -402,11 +409,11 @@ neither is transient, and they have the same <a class="xref" href="KYS.EFCore.Li
 
 
 
-  <a id="KYS_EFCore_Library_Entity_1_IsTransient_" data-uid="KYS.EFCore.Library.Entity`1.IsTransient*"></a>
+  <a id="KYS_EFCore_Library_Entity_1_IsTransient_" data-uid="KYS.EFCore.Library.Entity`1.IsTransient*" data-overload></a>
 
   <h3 id="KYS_EFCore_Library_Entity_1_IsTransient" data-uid="KYS.EFCore.Library.Entity`1.IsTransient">
-  IsTransient()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/Entity.cs/#L56"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">IsTransient()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/Entity.cs/#L53"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Determines whether the entity has not been assigned an identifier yet (e.g. it has not been persisted).</p>
@@ -435,11 +442,11 @@ neither is transient, and they have the same <a class="xref" href="KYS.EFCore.Li
 
 
 
-  <a id="KYS_EFCore_Library_Entity_1_RemoveDomainEvent_" data-uid="KYS.EFCore.Library.Entity`1.RemoveDomainEvent*"></a>
+  <a id="KYS_EFCore_Library_Entity_1_RemoveDomainEvent_" data-uid="KYS.EFCore.Library.Entity`1.RemoveDomainEvent*" data-overload></a>
 
   <h3 id="KYS_EFCore_Library_Entity_1_RemoveDomainEvent_KYS_EFCore_Library_INotification_" data-uid="KYS.EFCore.Library.Entity`1.RemoveDomainEvent(KYS.EFCore.Library.INotification)">
-  RemoveDomainEvent(INotification)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/Entity.cs/#L39"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">RemoveDomainEvent(INotification)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/Entity.cs/#L36"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Removes a domain event from <a class="xref" href="KYS.EFCore.Library.Entity-1.html#KYS_EFCore_Library_Entity_1_DomainEvents">DomainEvents</a>.</p>
@@ -472,11 +479,11 @@ neither is transient, and they have the same <a class="xref" href="KYS.EFCore.Li
 </h2>
 
 
-  <a id="KYS_EFCore_Library_Entity_1_op_Equality_" data-uid="KYS.EFCore.Library.Entity`1.op_Equality*"></a>
+  <a id="KYS_EFCore_Library_Entity_1_op_Equality_" data-uid="KYS.EFCore.Library.Entity`1.op_Equality*" data-overload></a>
 
   <h3 id="KYS_EFCore_Library_Entity_1_op_Equality_KYS_EFCore_Library_Entity__0__KYS_EFCore_Library_Entity__0__" data-uid="KYS.EFCore.Library.Entity`1.op_Equality(KYS.EFCore.Library.Entity{`0},KYS.EFCore.Library.Entity{`0})">
-  operator ==(Entity&lt;TId&gt;, Entity&lt;TId&gt;)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/Entity.cs/#L112"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">operator ==(Entity&lt;TId&gt;?, Entity&lt;TId&gt;?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/Entity.cs/#L109"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Determines whether two entities are equal.</p>
@@ -484,7 +491,7 @@ neither is transient, and they have the same <a class="xref" href="KYS.EFCore.Li
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool operator ==(Entity&lt;TId&gt; left, Entity&lt;TId&gt; right)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool operator ==(Entity&lt;TId&gt;? left, Entity&lt;TId&gt;? right)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -514,11 +521,11 @@ neither is transient, and they have the same <a class="xref" href="KYS.EFCore.Li
 
 
 
-  <a id="KYS_EFCore_Library_Entity_1_op_Inequality_" data-uid="KYS.EFCore.Library.Entity`1.op_Inequality*"></a>
+  <a id="KYS_EFCore_Library_Entity_1_op_Inequality_" data-uid="KYS.EFCore.Library.Entity`1.op_Inequality*" data-overload></a>
 
   <h3 id="KYS_EFCore_Library_Entity_1_op_Inequality_KYS_EFCore_Library_Entity__0__KYS_EFCore_Library_Entity__0__" data-uid="KYS.EFCore.Library.Entity`1.op_Inequality(KYS.EFCore.Library.Entity{`0},KYS.EFCore.Library.Entity{`0})">
-  operator !=(Entity&lt;TId&gt;, Entity&lt;TId&gt;)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/Entity.cs/#L126"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">operator !=(Entity&lt;TId&gt;?, Entity&lt;TId&gt;?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/Entity.cs/#L123"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Determines whether two entities are not equal.</p>
@@ -526,7 +533,7 @@ neither is transient, and they have the same <a class="xref" href="KYS.EFCore.Li
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool operator !=(Entity&lt;TId&gt; left, Entity&lt;TId&gt; right)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool operator !=(Entity&lt;TId&gt;? left, Entity&lt;TId&gt;? right)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -560,7 +567,7 @@ neither is transient, and they have the same <a class="xref" href="KYS.EFCore.Li
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/Entity.cs/#L11" class="edit-link">Edit this page</a>
+          <a href="https://github.com/yongshun950824/KYS.Library/blob/master/src/KYS.EFCore.Library/Entity.cs/#L8" class="edit-link">Edit this page</a>
         </div>
 
 
