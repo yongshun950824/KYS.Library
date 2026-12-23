@@ -45,7 +45,7 @@ namespace KYS.Library.Validations
         /// <summary>
         /// Determines whether the value from the current property is a valid JSON object.
         /// </summary>
-        /// <param name="value">The value of the object to validate.</param>
+        /// <param name="value">The nullable value of the object to validate.</param>
         /// <param name="validationContext">The <see cref="ValidationContext"/> instance.</param>
         /// <returns>The <see cref="ValidationResult"/> instance containing the result after validation.</returns>
         /// <exception cref="InvalidOperationException"></exception>

@@ -1,4 +1,3 @@
-using System;
 using KYS.Library.Extensions;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
@@ -12,10 +11,9 @@ namespace KYS.EFCore.Library.Converters;
 ///     <item><a href="https://dotnetfiddle.net/xJbloZ">.NET Fiddle Demo</a></item>
 /// </list>
 /// </summary>
-/// <typeparam name="TEnum"></typeparam>
-/// <returns></returns>
-public class EnumDescriptionMappingConverter<TEnum> : ValueConverter<TEnum, string>
-    where TEnum : Enum
+/// <typeparam name="TEnum">The enum type stored through the converter.</typeparam>
+public class EnumDescriptionMappingConverter<TEnum> : ValueConverter<TEnum?, string?>
+    where TEnum : struct, Enum
 {
     public EnumDescriptionMappingConverter()
         : base(

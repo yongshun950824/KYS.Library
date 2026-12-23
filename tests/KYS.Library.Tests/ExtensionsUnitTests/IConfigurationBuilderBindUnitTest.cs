@@ -33,6 +33,38 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         }
 
         [Test]
+        public void Bind_WithNulls_ShouldBindCorrectly()
+        {
+            // Arrange
+            var oldAppName = _configuration[AppName];
+            var oldRetryCount = int.Parse(_configuration[RetryCount] ?? "0");
+
+            var configValue = new
+            {
+                AppName = (string?)null,
+                RetryCount = (int?)null
+            };
+
+            // Act
+            var config = new ConfigurationBuilder();
+
+            config.Bind(AppName, configValue.AppName);
+            config.Bind(RetryCount, configValue.RetryCount);
+
+            var configRoot = config.Build();
+
+            // Assert
+            string? newAppName = configRoot[AppName]!;
+            int? newRetryCount = int.TryParse(configRoot[RetryCount], out var retryCount) ? retryCount : null;
+
+            Assert.AreNotEqual(oldAppName, newAppName);
+            Assert.AreNotEqual(oldRetryCount, newRetryCount);
+
+            Assert.AreEqual(configValue.AppName, newAppName);
+            Assert.AreEqual(configValue.RetryCount, newRetryCount);
+        }
+
+        [Test]
         public void Bind_WithScalarValues_ShouldBindCorrectly()
         {
             // Arrange

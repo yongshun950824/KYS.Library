@@ -30,7 +30,7 @@ namespace KYS.Library.Validations
         /// <summary>
         /// Determines whether the specified value of the object is a <see cref="IEnumerable"/> and neither null nor empty.
         /// </summary>
-        /// <param name="value">The value of the object to validate.</param>
+        /// <param name="value">The nullable value of the object to validate.</param>
         /// <returns><see langword="true"/> if the specified value is valid; otherwise, <see langword="false"/>.</returns>
         public override bool IsValid(object? value)
         {

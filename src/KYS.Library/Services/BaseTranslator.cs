@@ -34,7 +34,7 @@ namespace KYS.Library.Services
         /// Translate to selected language for provided <c>cultureName</c>. By default, translate to current/initialized language.
         /// </summary>
         /// <param name="input">A key for the resource.</param>
-        /// <param name="culture">The culture chosen for the translation. By default, uses the current culture if it is not provided.</param>
+        /// <param name="culture">An optional culture chosen for the translation. By default, uses the current culture if it is not provided.</param>
         /// <returns>A <see cref="Result{T}"/> containing the translated text.</returns>
         Result<string> Translate(string input, CultureInfo? culture = null);
     }
@@ -90,7 +90,7 @@ namespace KYS.Library.Services
         /// <summary>
         /// Initialize provided culture as current culture. Otherwise, use current culture of the system.
         /// </summary>
-        /// <param name="currentCulture">Provided culture to be used as current culture.</param>
+        /// <param name="currentCulture">Optional culture info to be used as current culture.</param>
         /// <returns>The <see cref="CultureInfo"/> instance if provided or current culture.</returns>
         protected static CultureInfo InitCurrentCulture(CultureInfo? currentCulture)
         {
@@ -100,7 +100,7 @@ namespace KYS.Library.Services
         /// <summary>
         /// Initialize supported cultures. Otherwise, use all available cultures.
         /// </summary>
-        /// <param name="cultures">The list of available <see cref="CultureInfo"/> instance(s).</param>
+        /// <param name="cultures">An optional list of available <see cref="CultureInfo"/> instance(s).</param>
         /// <returns>The list of available culture(s).</returns>
         protected static List<CultureInfo> InitCultureInfos(List<CultureInfo>? cultures)
         {
@@ -145,7 +145,7 @@ namespace KYS.Library.Services
         /// Translate to selected language for provided <c>cultureName</c>. By default, translate to current/initialized language.
         /// </summary>
         /// <param name="input">A key for the resource.</param>
-        /// <param name="culture">The culture chosen for the translation. By default, uses the current culture if it is not provided.</param>
+        /// <param name="culture">An optional culture chosen for the translation. By default, uses the current culture if it is not provided.</param>
         /// <returns>A <see cref="Result{T}"/> containing the translated text.</returns>
         public Result<string> Translate(string input, CultureInfo? culture = null)
         {

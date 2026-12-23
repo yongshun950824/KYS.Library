@@ -11,7 +11,7 @@ namespace KYS.Library.Extensions
         /// Check <see cref="IEnumerable{T}"/> instance is null or empty.
         /// </summary>
         /// <typeparam name="T">The type of element in the <c>enumerable</c>.</typeparam>
-        /// <param name="enumerable">The <see cref="IEnumerable{T}"/> instance this method extends.</param>
+        /// <param name="enumerable">The nullable <see cref="IEnumerable{T}"/> instance this method extends.</param>
         /// <returns>The <see cref="bool" /> value indicates the <c>enumerable</c> is null or empty.</returns>
         public static bool IsNullOrEmpty<T>(this IEnumerable<T>? enumerable)
             => enumerable.IsNull()
@@ -38,8 +38,8 @@ namespace KYS.Library.Extensions
         /// <summary>
         /// Remove <see langword="null" /> or empty string from the <c>enumerable</c>.
         /// </summary>
-        /// <param name="enumerable">The <see cref="IEnumerable{T}"/> instance this method extends.</param>
-        /// <returns>The <see cref="IEnumerable{T}"/> instance after removing <see langword="null" /> or empty string.</returns>
+        /// <param name="enumerable">The nullable string elements this method extends.</param>
+        /// <returns>The non-null string elements after removing <see langword="null" /> and empty strings.</returns>
         public static IEnumerable<string> Trim(this IEnumerable<string?> enumerable)
             => enumerable.Where(x => !string.IsNullOrEmpty(x)).OfType<string>();
 
@@ -47,7 +47,7 @@ namespace KYS.Library.Extensions
         /// Check the <see cref="IEnumerable{T}"/> contains duplicate element(s).
         /// </summary>
         /// <typeparam name="T">The type of the element in the <c>enumerable</c>.</typeparam>
-        /// <param name="enumerable">The <see cref="IEnumerable{T}"/> instance this method extends.</param>
+        /// <param name="enumerable">The nullable <see cref="IEnumerable{T}"/> instance this method extends.</param>
         /// <returns>The <see cref="bool" /> value indicates the <c>enumerable</c> contains duplicate element(s).</returns>
         public static bool HasDuplicates<T>(this IEnumerable<T> enumerable)
             => enumerable.Distinct().Count() != enumerable.Count();
@@ -124,7 +124,7 @@ namespace KYS.Library.Extensions
         /// <param name="pageNumber">Page number.</param>
         /// <param name="pageSize">Page size.</param>
         /// <param name="isZeroBasedPageNumber">The <see cref="bool" /> value indicates the page number starts from zero.</param>
-        /// <returns>The <see cref="IEnumerable{T}"/> instance result after pagination.</returns>
+        /// <returns>The paginated <see cref="IEnumerable{T}"/> instance, or <see langword="null" /> when the input is null or empty.</returns>
         public static IEnumerable<T>? Paging<T>(this IEnumerable<T>? enumerable,
             int pageNumber, int pageSize, bool isZeroBasedPageNumber = false)
             => enumerable.Paging(pageNumber, pageSize, isZeroBasedPageNumber, out _);
@@ -137,7 +137,7 @@ namespace KYS.Library.Extensions
         /// <param name="pageNumber">Page number.</param>
         /// <param name="pageSize">Page size.</param>
         /// <param name="totalCount">Total count of the element(s) in the <c>enumerable</c>.</param>
-        /// <returns>The <see cref="IEnumerable{T}"/> instance result after pagination.</returns>
+        /// <returns>The paginated <see cref="IEnumerable{T}"/> instance, or <see langword="null" /> when the input is null or empty.</returns>
         public static IEnumerable<T>? Paging<T>(this IEnumerable<T>? enumerable,
             int pageNumber, int pageSize, out int totalCount)
             => enumerable.Paging(pageNumber, pageSize, false, out totalCount);
@@ -151,7 +151,7 @@ namespace KYS.Library.Extensions
         /// <param name="pageSize">Page size.</param>
         /// <param name="isZeroBasedPageNumber"><c>Boolean</c> indicates the page number starts from zero.</param>
         /// <param name="totalCount">Total count of the element(s) in the <c>enumerable</c>.</param>
-        /// <returns><see cref="IEnumerable{T}"/> instance after pagination.</returns>
+        /// <returns>The paginated <see cref="IEnumerable{T}"/> instance, or <see langword="null" /> when the input is null or empty.</returns>
         public static IEnumerable<T>? Paging<T>(this IEnumerable<T>? enumerable,
             int pageNumber, int pageSize, bool isZeroBasedPageNumber, out int totalCount)
         {

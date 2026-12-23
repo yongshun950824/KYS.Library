@@ -96,7 +96,7 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
                 .Returns(true);
 
             // Act
-            var result = cacheMock.Object.Get(key, out string value);
+            var result = cacheMock.Object.Get(key, out string? value);
 
             // Assert
             cacheMock.Verify(c => c.TryGetValue(key, out cacheValue), Times.Once);

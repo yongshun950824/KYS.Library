@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace KYS.Library.Extensions
+﻿namespace KYS.Library.Extensions
 {
     /// <summary>
     /// Provides extension methods for working with <see cref="decimal" />.

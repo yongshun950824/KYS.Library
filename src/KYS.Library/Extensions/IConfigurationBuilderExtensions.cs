@@ -1,11 +1,8 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using System;
 using System.Collections;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
 using static KYS.Library.Helpers.JsonHelper;
 
 namespace KYS.Library.Extensions
@@ -32,16 +29,20 @@ namespace KYS.Library.Extensions
         /// <typeparam name="T">The type of <c>obj</c>.</typeparam>
         /// <param name="configurationBuilder">The <see cref="IConfigurationBuilder" /> instance this method extends.</param>
         /// <param name="key">The key of the entry to set.</param>
-        /// <param name="obj">The value to associate with the key.</param>
-        public static void Bind<T>(this IConfigurationBuilder configurationBuilder, string key, T obj)
+        /// <param name="obj">The nullable value to associate with the key. A null value adds a null configuration entry.</param>
+        public static void Bind<T>(this IConfigurationBuilder configurationBuilder, string key, T? obj)
         {
-            var dict = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            var dict = new Dictionary<string, string?>(StringComparer.OrdinalIgnoreCase);
 
-            if (obj is string s)
+            if (obj is null)
+            {
+                dict[key] = null;
+            }
+            else if (obj is string s)
             {
                 dict[key] = s;
             }
-            else if (IsScalarLike(obj.GetType()))
+            else if (IsScalarLike<T>())
             {
                 dict[key] = obj.ToInvariantString();
             }
@@ -51,7 +52,7 @@ namespace KYS.Library.Extensions
 
                 var flattenResult = Flatten(jToken, FlattenFormat.DotNet);
                 dict = flattenResult.Value
-                    .Select(x => new KeyValuePair<string, string>(
+                    .Select(x => new KeyValuePair<string, string?>(
                         $"{key}:{x.Key}",
                         x.Value?.ToString()))
                     .ToDictionary();
@@ -59,10 +60,10 @@ namespace KYS.Library.Extensions
             else
             {
                 JToken jToken = JObject.FromObject(obj, _DefaultSerializer);
-                
+
                 var flattenResult = Flatten(jToken, FlattenFormat.DotNet);
                 dict = flattenResult.Value
-                    .Select(x => new KeyValuePair<string, string>(
+                    .Select(x => new KeyValuePair<string, string?>(
                         $"{key}:{x.Key}",
                         x.Value?.ToString()))
                     .ToDictionary();
@@ -71,9 +72,11 @@ namespace KYS.Library.Extensions
             configurationBuilder.AddInMemoryCollection(dict);
         }
 
-        private static bool IsScalarLike(Type t)
+        private static bool IsScalarLike<T>()
         {
+            Type t = typeof(T);
             t = Nullable.GetUnderlyingType(t) ?? t;
+
             return t.IsPrimitive
                 || t.IsEnum
                 || t == typeof(decimal)

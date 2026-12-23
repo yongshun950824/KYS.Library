@@ -18,8 +18,8 @@ namespace KYS.Library.Services
         /// Initializes a new instance of the <see cref="SingleResourceTranslator"/> class.
         /// </summary>
         /// <param name="resourceType">The type for the resource file.</param>
-        /// <param name="currentCulture">The <see cref="CultureInfo"/> instance represents the current culture.</param>
-        /// <param name="cultures">The list of available <see cref="CultureInfo"/> instance(s).</param>
+        /// <param name="currentCulture">An optional <see cref="CultureInfo"/> instance represents the current culture.</param>
+        /// <param name="cultures">An optional list of available <see cref="CultureInfo"/> instance(s).</param>
         private SingleResourceTranslator(Type resourceType,
             CultureInfo? currentCulture = null,
             List<CultureInfo>? cultures = null) : base(currentCulture, cultures)
@@ -32,8 +32,8 @@ namespace KYS.Library.Services
         /// </summary>
         /// <param name="baseName">The name of the resource file.</param>
         /// <param name="assembly">The assembly which the resource file is located.</param>
-        /// <param name="currentCulture">The <see cref="CultureInfo"/> instance represents the current culture.</param>
-        /// <param name="cultures">The list of available <see cref="CultureInfo"/> instance(s).</param>
+        /// <param name="currentCulture">An optional <see cref="CultureInfo"/> instance represents the current culture.</param>
+        /// <param name="cultures">An optional list of available <see cref="CultureInfo"/> instance(s).</param>
         private SingleResourceTranslator(string baseName,
             Assembly assembly,
             CultureInfo? currentCulture = null,
@@ -48,8 +48,8 @@ namespace KYS.Library.Services
         /// Creates an instance of <see cref="SingleResourceTranslator"/> with the specified resource type. The current culture and available cultures will be set to default values.
         /// </summary>
         /// <param name="resourceType">The type for the resource file.</param>
-        /// <param name="currentCulture">The <see cref="CultureInfo"/> instance represents the current culture.</param>
-        /// <param name="cultures">The list of available <see cref="CultureInfo"/> instance(s).</param>
+        /// <param name="currentCulture">An optional <see cref="CultureInfo"/> instance represents the current culture.</param>
+        /// <param name="cultures">An optional list of available <see cref="CultureInfo"/> instance(s).</param>
         /// <returns>A <see cref="Result{T}"/> containing the created translator instance.</returns>
         public static Result<SingleResourceTranslator> Create(Type resourceType, CultureInfo? currentCulture = null, List<CultureInfo>? cultures = null)
         {
@@ -63,8 +63,8 @@ namespace KYS.Library.Services
         /// </summary>
         /// <param name="baseName">The name of the resource file.</param>
         /// <param name="assembly">The assembly which the resource file is located.</param>
-        /// <param name="currentCulture">The <see cref="CultureInfo"/> instance represents the current culture.</param>
-        /// <param name="cultures">The list of available <see cref="CultureInfo"/> instance(s).</param>
+        /// <param name="currentCulture">An optional <see cref="CultureInfo"/> instance represents the current culture.</param>
+        /// <param name="cultures">An optional list of available <see cref="CultureInfo"/> instance(s).</param>
         /// <returns>A <see cref="Result{T}"/> containing the created translator instance.</returns>
         public static Result<SingleResourceTranslator> Create(string baseName,
             Assembly assembly,

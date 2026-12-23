@@ -45,6 +45,19 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
         }
 
         [Test]
+        public void ToDescription_WithNullEnum_ShouldReturnNull()
+        {
+            // Arrange
+            Enum? value = null;
+
+            // Act
+            var actualDescription = value.ToDescription();
+
+            // Assert
+            Assert.IsNull(actualDescription);
+        }
+
+        [Test]
         public void GetEnumNames_ShouldGetAllEnumDescription()
         {
             // Arrange
@@ -85,10 +98,21 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
             Foo expectedValue = Foo.First;
 
             // Arrange
-            Foo actualValue = EnumExtensions.GetValueByDescription<Foo>("1st");
+            Foo? actualValue = EnumExtensions.GetValueByDescription<Foo>("1st");
 
             // Assert
             Assert.AreEqual(expectedValue, actualValue);
+        }
+
+        [TestCase(null)]
+        [TestCase("")]
+        public void GetValueByDescription_WithNullOrEmptyDescription_ShouldReturnNull(string? description)
+        {
+            // Act
+            Foo? actualValue = EnumExtensions.GetValueByDescription<Foo>(description);
+
+            // Assert
+            Assert.IsNull(actualValue);
         }
 
         [Test]
@@ -186,6 +210,30 @@ namespace KYS.Library.Tests.ExtensionsUnitTests
 
             // Assert
             Assert.AreEqual(expectedValue, actualValue);
+        }
+
+        [TestCase(null)]
+        [TestCase("")]
+        public void EnumMemberValueToEnum_WithNullOrEmptyValue_ShouldReturnNull(string? input)
+        {
+            // Act
+            Status? actualValue = EnumExtensions.EnumMemberValueToEnum<Status>(input);
+
+            // Assert
+            Assert.IsNull(actualValue);
+        }
+
+        [Test]
+        public void GetEnumMemberValue_WithNullEnum_ShouldReturnNull()
+        {
+            // Arrange
+            Enum? status = null;
+
+            // Act
+            var actualValue = status.GetEnumMemberValue();
+
+            // Assert
+            Assert.IsNull(actualValue);
         }
 
         enum Foo
