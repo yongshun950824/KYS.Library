@@ -16,22 +16,10 @@ on:
         required: false
         type: string
         default: "10.0.x"
-      os-matrix:
-        required: false
-        type: boolean
-        default: false
 
 jobs:
   build:
-    strategy:
-      matrix:
-        os: >-
-          ${{
-            (inputs.os-matrix && 
-            fromJSON('["ubuntu-latest", "windows-latest", "macos-latest"]') ||
-            fromJSON('["ubuntu-latest"]') 
-          }}
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     permissions:
       contents: read
 
