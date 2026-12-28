@@ -32,4 +32,3 @@ jobs:
       library-project-path: "src/KYS.Library.Qr/KYS.Library.Qr.csproj"
       library-tests-project-path: "tests/KYS.Library.Qr.Tests/KYS.Library.Qr.Tests.csproj"
       dotnet-version: "10.0.x"
-      os-matrix: true
