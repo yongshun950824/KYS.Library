@@ -1,5 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
+  <PropertyGroup>
+    <PackageId>KYS.Library.Excel</PackageId>
+    <Description>Common Excel utilities made by Yong Shun.</Description>
+  </PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="CSharpFunctionalExtensions" />
     <PackageReference Include="EPPlus" />
@@ -8,6 +13,5 @@
   <ItemGroup>
     <ProjectReference Include="..\KYS.Library\KYS.Library.csproj" />
   </ItemGroup>
-
 
 </Project>

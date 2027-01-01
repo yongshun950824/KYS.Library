@@ -30,14 +30,14 @@ namespace KYS.Library.Extensions
 
             if (value is DateTime dt)
             {
-                DateTime fallback = defaultValue switch
+                DateTime? fallback = defaultValue switch
                 {
                     DateTime d => d,
-                    _ => DateTime.Now
+                    _ => null
                 };
 
                 // Prevent getting the out-of-range date, assigned with default value
-                return (T)(object)HandleDate(dt, fallback);
+                return (T?)(object?)HandleDate(dt, fallback);
             }
 
             if (value is T variable)
@@ -45,14 +45,14 @@ namespace KYS.Library.Extensions
                 return variable;
             }
 
-            return (T)Convert.ChangeType(value, typeof(T));
+            return (T?)Convert.ChangeType(value, typeof(T));
         }
 
-        private static DateTime HandleDate(DateTime value, DateTime? defaultValue = null)
+        private static DateTime? HandleDate(DateTime value, DateTime? defaultValue = null)
         {
             if (value == DateTime.MinValue || value == DateTime.MaxValue || value.Year == 1)
             {
-                return defaultValue ?? value;
+                return defaultValue;
             }
 
             return value;

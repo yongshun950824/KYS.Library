@@ -31,27 +31,15 @@ Offers a collection of validation utilities used to enforce consistent input che
 
 ---
 
-## 🚀 Using This Library (Internal Use)
+## 🚀 Using This Library
 
-Since this library is not currently published to NuGet, it can be consumed by:
+Install the package from NuGet:
 
-1. Cloning or downloading the repository
-2. Building the solution
-3. Locating the generated DLLs under:
-   - _KYS.Library/bin/Debug/net8.0/_ or
-   - _KYS.Library/bin/Release/net8.0/_
-4. Adding the DLL references to your project manually:
+```bash
+dotnet add package KYS.Library
+```
 
-- In Visual Studio:  
-  **Project → Add Reference → Browse → Select DLLs**
-- In .NET CLI-based project:
-  ```
-  <ItemGroup>
-    <Reference Include="KYS.Library">
-      <HintPath>path/to/KYS.Library.dll</HintPath>
-    </Reference>
-  </ItemGroup>
-  ```
+Alternatively, use Visual Studio's **Manage NuGet Packages** UI and search for `KYS.Library`.
 
 ---
 

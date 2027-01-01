@@ -1,5 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
+  <PropertyGroup>
+    <PackageId>KYS.Library.Pdf</PackageId>
+    <Description>Common PDF utilities made by Yong Shun.</Description>
+  </PropertyGroup>
+    
   <ItemGroup>
     <PackageReference Include="CSharpFunctionalExtensions" />
     <PackageReference Include="itext7" />

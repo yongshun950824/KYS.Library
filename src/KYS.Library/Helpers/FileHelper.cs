@@ -62,10 +62,7 @@ namespace KYS.Library.Helpers
             if (!File.Exists(filePath))
                 return Result.Failure<MemoryStream>(String.Format(DomainErrors.FileNotFound(filePath)));
 
-            return Result.Try(
-                () => LoadFileToMemoryStreamCore(filePath),
-                ex => ex.Message
-            );
+            return Result.Try(() => LoadFileToMemoryStreamCore(filePath));
         }
 
         internal static MemoryStream LoadFileToMemoryStreamCore(string filePath)

@@ -45,11 +45,7 @@ namespace KYS.Library.Helpers
             where T : class, new()
         {
             return ValidateFlattenFormat(flattenFormat)
-                .Bind(() => Result.Try(
-                    () => Result.Success(FlattenObjectCore(source, flattenFormat)),
-                    ex => ex.Message
-                ))
-                .Bind(result => result);
+                .MapTry(() => FlattenObjectCore(source, flattenFormat));
         }
 
         /// <summary>
@@ -66,11 +62,7 @@ namespace KYS.Library.Helpers
             where T : JToken
         {
             return ValidateFlattenFormat(flattenFormat)
-                .Bind(() => Result.Try(
-                    () => Result.Success(FlattenArrayCore(source, flattenFormat)),
-                    ex => ex.Message
-                ))
-                .Bind(result => result);
+                .MapTry(() => FlattenArrayCore(source, flattenFormat));
         }
 
         /// <summary>
@@ -85,11 +77,7 @@ namespace KYS.Library.Helpers
             FlattenFormat flattenFormat = FlattenFormat.JsonPath)
         {
             return ValidateFlattenFormat(flattenFormat)
-                .Bind(() => Result.Try(
-                    () => Result.Success(FlattenCore(token, flattenFormat)),
-                    ex => ex.Message
-                ))
-                .Bind(result => result);
+                .MapTry(() => FlattenCore(token, flattenFormat));
         }
 
         private static void AddFlattenEntry(Dictionary<string, object?> dict, string key, object? value, FlattenFormat flattenFormat)

@@ -1,4 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>KYS.EFCore.Library</PackageId>
+    <Description>Common EF Core utilities made by Yong Shun.</Description>
+  </PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="CSharpFunctionalExtensions" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" />

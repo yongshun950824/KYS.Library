@@ -150,7 +150,7 @@ namespace KYS.Library.Validations
         private bool Validate(ValidationContext validationContext, PropertyInfo otherPropertyInfo)
         {
             object? referencePropertyValue = otherPropertyInfo.GetValue(validationContext.ObjectInstance, null);
-            bool isValid;
+            bool isValid = false;
 
             if (referencePropertyValue is null)
             {
@@ -171,7 +171,7 @@ namespace KYS.Library.Validations
                     CompareOperator.CompareOperatorConstants.LessThanOrEqual => false,
                     CompareOperator.CompareOperatorConstants.GreaterThan => true,
                     CompareOperator.CompareOperatorConstants.GreaterThanOrEqual => true,
-                    _ => false
+                    _ => throw new InvalidOperationException($"Unsupported operator: {_operator}")
                 };
             }
             else if (referencePropertyValue is IComparable comparableReference
@@ -180,10 +180,6 @@ namespace KYS.Library.Validations
                 Func<IComparable, IComparable, bool> operatorFunc =
                     CompareOperator.GetCompareOperatorFunc(_operator);
                 isValid = operatorFunc(comparableReference, comparableMatched);
-            }
-            else
-            {
-                isValid = false;
             }
 
             return isValid;

@@ -57,17 +57,22 @@ if (result.IsFailure)
 - **SDK:** .NET SDK 10.0.200 or newer (projects target .NET 10.0)
 - **IDE:** Visual Studio 2022 17.12 or newer, or VS Code
 
-The library is not yet on NuGet (Future Plan), you can include it in your solution via Project Reference:
+Install the desired package from NuGet:
 
-1. Clone the repository: `git clone https://github.com/yongshun950824/KYS.Library.git`
-2. Add the desired project to your solution.
-3. Reference it in your project file:
-
-```xml
-<ItemGroup>
-  <ProjectReference Include="..\KYS.Library\src\KYS.Library\KYS.Library.csproj" />
-</ItemGroup>
+```bash
+dotnet add package KYS.Library
 ```
+
+For add-on functionality, install the matching package, for example:
+
+```bash
+dotnet add package KYS.Library.Excel
+dotnet add package KYS.Library.Pdf
+dotnet add package KYS.Library.Qr
+dotnet add package KYS.Library.Zip
+```
+
+Alternatively, use Visual Studio's **Manage NuGet Packages** UI and search for the package name.
 
 ---
 
