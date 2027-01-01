@@ -110,6 +110,21 @@ public class IDataReaderExtensionsUnitTest
     }
 
     [Test]
+    public void SafeGetValue_WithMaxDateTimeColumnAndNoProvideDefaultValue_ShouldReturnFallbackValue()
+    {
+        // Arrange
+        string columnName = "CreatedDate";
+        DateTime outOfRangeDate = DateTime.MaxValue;
+        var reader = SetupMock(columnName, outOfRangeDate).Object;
+
+        // Act
+        var result = reader.SafeGetValue<DateTime?>(columnName);
+
+        // Assert
+        Assert.IsNull(result);
+    }
+
+    [Test]
     public void SafeGetValue_WithNullableDateTimeColumn_ShouldReturnNull()
     {
         // Arrange

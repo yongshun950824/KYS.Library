@@ -16,200 +16,200 @@ namespace KYS.Library.Tests.ValidationsUnitTests
                     #region Equal cases
                     new List<object?>
                     {
-                        new EqualTestModel { Prop1 = 1, Prop2 = "Provided" },
+                        new EqualWithCustomMessageModel { Prop1 = 1, Prop2 = "Provided" },
                         true,
                         0,
                         null
                     },
                     new List<object?>
                     {
-                        new EqualTestModel  { Prop1 = 1 },
+                        new EqualWithCustomMessageModel  { Prop1 = 1 },
                         false,
                         1,
-                        $"{nameof(EqualTestModel.Prop2)} must be provided when {nameof(EqualTestModel.Prop1)} is 1."
+                        $"{nameof(EqualWithCustomMessageModel.Prop2)} must be provided when {nameof(EqualWithCustomMessageModel.Prop1)} is 1."
                     },
                     new List<object?>
                     {
-                        new EqualTestModel { Prop1 = 0 },
+                        new EqualWithCustomMessageModel { Prop1 = 0 },
                         true,
                         0,
                         null
                     },
                     new List<object?>
                     {
-                        new EqualTestModel2 { Prop1 = 1 },
+                        new EqualWithDefaultMessageModel { Prop1 = 1 },
                         false,
                         1,
-                        $"{nameof(EqualTestModel2.Prop2)} must be provided when {nameof(EqualTestModel2.Prop1)} is equal to 1."
+                        $"{nameof(EqualWithDefaultMessageModel.Prop2)} must be provided when {nameof(EqualWithDefaultMessageModel.Prop1)} is equal to 1."
                     },
                     #endregion Equal cases
 
                     #region Less Than cases
                     new List<object?>
                     {
-                        new LessThanTestModel { Prop1 = -1, Prop2 = "Provided" },
+                        new LessThanWithCustomMessageModel { Prop1 = -1, Prop2 = "Provided" },
                         true,
                         0,
                         null
                     },
                     new List<object?>
                     {
-                        new LessThanTestModel { Prop1 = -1 },
+                        new LessThanWithCustomMessageModel { Prop1 = -1 },
                         false,
                         1,
-                        $"{nameof(LessThanTestModel.Prop2)} must be provided when {nameof(LessThanTestModel.Prop1)} is less than 0."
+                        $"{nameof(LessThanWithCustomMessageModel.Prop2)} must be provided when {nameof(LessThanWithCustomMessageModel.Prop1)} is less than 0."
                     },
                     new List<object?>
                     {
-                        new LessThanTestModel { Prop1 = 0 },
+                        new LessThanWithCustomMessageModel { Prop1 = 0 },
                         true,
                         0,
                         null
                     },
                     new List<object?>
                     {
-                        new LessThanTestModel { Prop1 = -1 },
+                        new LessThanWithCustomMessageModel { Prop1 = -1 },
                         false,
                         1,
-                        $"{nameof(LessThanTestModel2.Prop2)} must be provided when {nameof(LessThanTestModel2.Prop1)} is less than 0."
+                        $"{nameof(LessThanWithDefaultMessageModel.Prop2)} must be provided when {nameof(LessThanWithDefaultMessageModel.Prop1)} is less than 0."
                     },
                     #endregion Less Than cases
 
                     #region Less Than Or Equal cases
                     new List<object?>
                     {
-                        new LessThanOrEqualTestModel { Prop1 = 0, Prop2 = "Provided" },
+                        new LessThanOrEqualWithCustomMessageModel { Prop1 = 0, Prop2 = "Provided" },
                         true,
                         0,
                         null
                     },
                     new List<object?>
                     {
-                        new LessThanOrEqualTestModel { Prop1 = 0 },
+                        new LessThanOrEqualWithCustomMessageModel { Prop1 = 0 },
                         false,
                         1,
-                        $"{nameof(LessThanOrEqualTestModel.Prop2)} must be provided when {nameof(LessThanTestModel.Prop1)} is less than or equal to 0."
+                        $"{nameof(LessThanOrEqualWithCustomMessageModel.Prop2)} must be provided when {nameof(LessThanWithCustomMessageModel.Prop1)} is less than or equal to 0."
                     },
                     new List<object?>
                     {
-                        new LessThanOrEqualTestModel { Prop1 = 1 },
+                        new LessThanOrEqualWithCustomMessageModel { Prop1 = 1 },
                         true,
                         0,
                         null
                     },
                     new List<object?>
                     {
-                        new LessThanOrEqualTestModel2 { Prop1 = 0 },
+                        new LessThanOrEqualWithDefaultMessageModel { Prop1 = 0 },
                         false,
                         1,
-                        $"{nameof(LessThanOrEqualTestModel2.Prop2)} must be provided when {nameof(LessThanTestModel2.Prop1)} is less than or equal to 0."
+                        $"{nameof(LessThanOrEqualWithDefaultMessageModel.Prop2)} must be provided when {nameof(LessThanWithDefaultMessageModel.Prop1)} is less than or equal to 0."
                     },
                     #endregion Less Than Or Equal cases
 
                     #region Greater Than cases
                     new List<object?>
                     {
-                        new GreaterThanTestModel { Prop1 = 101, Prop2 = "Provided" },
+                        new GreaterThanWithCustomMessageModel { Prop1 = 101, Prop2 = "Provided" },
                         true,
                         0,
                         null
                     },
                     new List<object?>
                     {
-                        new GreaterThanTestModel { Prop1 = 101 },
+                        new GreaterThanWithCustomMessageModel { Prop1 = 101 },
                         false,
                         1,
-                        $"{nameof(GreaterThanTestModel.Prop2)} must be provided when {nameof(GreaterThanTestModel.Prop1)} is greater than 100."
+                        $"{nameof(GreaterThanWithCustomMessageModel.Prop2)} must be provided when {nameof(GreaterThanWithCustomMessageModel.Prop1)} is greater than 100."
                     },
                     new List<object?>
                     {
-                        new GreaterThanTestModel { Prop1 = 100 },
+                        new GreaterThanWithCustomMessageModel { Prop1 = 100 },
                         true,
                         0,
                         null
                     },
                     new List<object?>
                     {
-                        new GreaterThanTestModel2 { Prop1 = 101 },
+                        new GreaterThanWithDefaultMessageModel { Prop1 = 101 },
                         false,
                         1,
-                        $"{nameof(GreaterThanTestModel2.Prop2)} must be provided when {nameof(GreaterThanTestModel2.Prop1)} is greater than 100."
+                        $"{nameof(GreaterThanWithDefaultMessageModel.Prop2)} must be provided when {nameof(GreaterThanWithDefaultMessageModel.Prop1)} is greater than 100."
                     },
                     #endregion Greater Than cases
 
                     #region Greater Than Or Equal cases
                     new List<object?>
                     {
-                        new GreaterThanOrEqualTestModel { Prop1 = 100, Prop2 = "Provided" },
+                        new GreaterThanOrEqualWithCustomMessageModel { Prop1 = 100, Prop2 = "Provided" },
                         true,
                         0,
                         null
                     },
                     new List<object?>
                     {
-                        new GreaterThanOrEqualTestModel { Prop1 = 100 },
+                        new GreaterThanOrEqualWithCustomMessageModel { Prop1 = 100 },
                         false,
                         1,
-                        $"{nameof(GreaterThanOrEqualTestModel.Prop2)} must be provided when {nameof(GreaterThanOrEqualTestModel.Prop1)} is greater than or equal to 100."
+                        $"{nameof(GreaterThanOrEqualWithCustomMessageModel.Prop2)} must be provided when {nameof(GreaterThanOrEqualWithCustomMessageModel.Prop1)} is greater than or equal to 100."
                     },
                     new List<object?>
                     {
-                        new GreaterThanOrEqualTestModel { Prop1 = 99 },
+                        new GreaterThanOrEqualWithCustomMessageModel { Prop1 = 99 },
                         true,
                         0,
                         null
                     },
                     new List<object?>
                     {
-                        new GreaterThanOrEqualTestModel2 { Prop1 = 100 },
+                        new GreaterThanOrEqualWithDefaultMessageModel { Prop1 = 100 },
                         false,
                         1,
-                        $"{nameof(GreaterThanOrEqualTestModel2.Prop2)} must be provided when {nameof(GreaterThanOrEqualTestModel2.Prop1)} is greater than or equal to 100."
+                        $"{nameof(GreaterThanOrEqualWithDefaultMessageModel.Prop2)} must be provided when {nameof(GreaterThanOrEqualWithDefaultMessageModel.Prop1)} is greater than or equal to 100."
                     },
                     #endregion Greater Than Or Equal cases
 
                     #region Not Equal cases
                     new List<object?>
                     {
-                        new NotEqualTestModel { Prop1 = true, Prop2 = "Provided" },
+                        new NotEqualWithCustomMessageModel { Prop1 = true, Prop2 = "Provided" },
                         true,
                         0,
                         null
                     },
                     new List<object?>
                     {
-                        new NotEqualTestModel { Prop1 = true },
+                        new NotEqualWithCustomMessageModel { Prop1 = true },
                         false,
                         1,
-                        $"{nameof(NotEqualTestModel.Prop2)} must be provided when {nameof(NotEqualTestModel.Prop1)} is not false."
+                        $"{nameof(NotEqualWithCustomMessageModel.Prop2)} must be provided when {nameof(NotEqualWithCustomMessageModel.Prop1)} is not false."
                     },
                     new List<object?>
                     {
-                        new NotEqualTestModel { Prop1 = false },
+                        new NotEqualWithCustomMessageModel { Prop1 = false },
                         true,
                         0,
                         null
                     },
                     new List<object?>
                     {
-                        new NotEqualTestModel2 { Prop1 = true },
+                        new NotEqualWithDefaultMessageModel { Prop1 = true },
                         false,
                         1,
-                        $"{nameof(NotEqualTestModel2.Prop2)} must be provided when {nameof(NotEqualTestModel2.Prop1)} is not equal to False."
+                        $"{nameof(NotEqualWithDefaultMessageModel.Prop2)} must be provided when {nameof(NotEqualWithDefaultMessageModel.Prop1)} is not equal to False."
                     },
                     new List<object?>
                     {
-                        new NotEqualTestModel3 { Prop1 = true },
+                        new NotEqualWithDefaultMessageModelForStringComparison { Prop1 = true },
                         false,
                         1,
-                        $"{nameof(NotEqualTestModel3.Prop2)} must be provided when {nameof(NotEqualTestModel3.Prop1)} is not equal to False."
+                        $"{nameof(NotEqualWithDefaultMessageModelForStringComparison.Prop2)} must be provided when {nameof(NotEqualWithDefaultMessageModelForStringComparison.Prop1)} is not equal to False."
                     },
                     new List<object?>
                     {
-                        new NotEqualTestModel4 { Prop1 = "No" },
+                        new NotEqualWithDefaultMessageModelForStringProperty { Prop1 = "No" },
                         false,
                         1,
-                        $"{nameof(NotEqualTestModel4.Prop2)} must be provided when {nameof(NotEqualTestModel4.Prop1)} is not equal to Yes."
+                        $"{nameof(NotEqualWithDefaultMessageModelForStringProperty.Prop2)} must be provided when {nameof(NotEqualWithDefaultMessageModelForStringProperty.Prop1)} is not equal to Yes."
                     },
                     #endregion Greater Than Or Equal cases
                 };
@@ -252,7 +252,7 @@ namespace KYS.Library.Tests.ValidationsUnitTests
         public void RequiredIfComparisonAttribute_WithNotMatchedOtherPropertyType_ShouldPassValidation()
         {
             // Arrange
-            var testInput = new NotMatchedProp1ValueTypeTestModel { Prop1 = "1", Prop2 = "Provided" };
+            var testInput = new MismatchedOtherPropertyTypeModel { Prop1 = "1", Prop2 = "Provided" };
 
             ValidationContext validationContext = new ValidationContext(testInput);
             List<ValidationResult> results = new List<ValidationResult>();
@@ -268,7 +268,7 @@ namespace KYS.Library.Tests.ValidationsUnitTests
         public void RequiredIfComparisonAttribute_WithSecondConstructorAndValidData_ShouldPassValidation()
         {
             // Arrange
-            var testInput = new EqualTestModel3 { Prop1 = 1, Prop2 = "Provided" };
+            var testInput = new EqualWithDefaultOperatorModel { Prop1 = 1, Prop2 = "Provided" };
 
             ValidationContext validationContext = new ValidationContext(testInput);
             List<ValidationResult> results = new List<ValidationResult>();
@@ -284,7 +284,7 @@ namespace KYS.Library.Tests.ValidationsUnitTests
         public void RequiredIfComparisonAttribute_WithThirdConstructorAndValidData_ShouldPassValidation()
         {
             // Arrange
-            var testInput = new EqualTestModel4 { Prop1 = 1, Prop2 = "Provided" };
+            var testInput = new EqualWithTwoArgumentConstructorModel { Prop1 = 1, Prop2 = "Provided" };
 
             ValidationContext validationContext = new ValidationContext(testInput);
             List<ValidationResult> results = new List<ValidationResult>();
@@ -300,7 +300,7 @@ namespace KYS.Library.Tests.ValidationsUnitTests
         public void RequiredIfComparisonAttribute_WithThirdConstructorAndInvalidData_ShouldFailValidation()
         {
             // Arrange
-            var testInput = new EqualTestModel4 { Prop1 = 1, Prop2 = null };
+            var testInput = new EqualWithTwoArgumentConstructorModel { Prop1 = 1, Prop2 = null };
 
             ValidationContext validationContext = new ValidationContext(testInput);
             List<ValidationResult> results = new List<ValidationResult>();
@@ -317,7 +317,7 @@ namespace KYS.Library.Tests.ValidationsUnitTests
         [Test]
         public void RequiredIfComparisonAttribute_WithNullableValue_ShouldCompareUnderlyingValue()
         {
-            var testInput = new NullableEqualTestModel { Prop1 = 1, Prop2 = null };
+            var testInput = new NullableEqualModel { Prop1 = 1, Prop2 = null };
 
             bool isValid = Validator.TryValidateObject(testInput,
                 new ValidationContext(testInput),
@@ -330,7 +330,7 @@ namespace KYS.Library.Tests.ValidationsUnitTests
         [Test]
         public void RequiredIfComparisonAttribute_WithNullNullableValue_ShouldPassValidation()
         {
-            var testInput = new NullableEqualTestModel { Prop1 = null, Prop2 = null };
+            var testInput = new NullableEqualModel { Prop1 = null, Prop2 = null };
 
             bool isValid = Validator.TryValidateObject(testInput,
                 new ValidationContext(testInput),
@@ -341,9 +341,111 @@ namespace KYS.Library.Tests.ValidationsUnitTests
         }
 
         [Test]
+        public void RequiredIfComparisonAttribute_WithMissingOtherProperty_ShouldPassValidation()
+        {
+            var testInput = new MissingOtherPropertyModel { Prop2 = null };
+
+            bool isValid = Validator.TryValidateObject(testInput,
+                new ValidationContext(testInput),
+                [],
+                true);
+
+            Assert.IsTrue(isValid);
+        }
+
+        [Test]
+        public void RequiredIfComparisonAttribute_WithNullReferenceAndEqualNull_ShouldFailValidation()
+        {
+            var testInput = new NullableEqualWithNullMatchedValueModel { Prop1 = null, Prop2 = null };
+
+            bool isValid = Validator.TryValidateObject(testInput,
+                new ValidationContext(testInput),
+                [],
+                true);
+
+            Assert.IsFalse(isValid);
+        }
+
+        [Test]
+        public void RequiredIfComparisonAttribute_WithNullReferenceAndNotEqualValue_ShouldFailValidation()
+        {
+            var testInput = new NullableNotEqualWithNonNullMatchedValueModel { Prop1 = null, Prop2 = null };
+
+            bool isValid = Validator.TryValidateObject(testInput,
+                new ValidationContext(testInput),
+                [],
+                true);
+
+            Assert.IsFalse(isValid);
+        }
+
+        [TestCaseSource(nameof(NullMatchedValueComparisonTestCases))]
+        public void RequiredIfComparisonAttribute_WithNonNullReferenceAndNullMatchedValue_ShouldApplyOperator(
+            object testInput,
+            bool expectedResult)
+        {
+            bool isValid = Validator.TryValidateObject(testInput,
+                new ValidationContext(testInput),
+                [],
+                true);
+
+            Assert.AreEqual(expectedResult, isValid);
+        }
+
+        public static IEnumerable<TestCaseData> NullMatchedValueComparisonTestCases
+        {
+            get
+            {
+                yield return new TestCaseData(new LessThanWithNullMatchedValueModel(), true);
+                yield return new TestCaseData(new LessThanOrEqualWithNullMatchedValueModel(), true);
+                yield return new TestCaseData(new GreaterThanWithNullMatchedValueModel(), false);
+                yield return new TestCaseData(new GreaterThanOrEqualWithNullMatchedValueModel(), false);
+            }
+        }
+
+        [Test]
+        public void RequiredIfComparisonAttribute_WithEmptyString_ShouldFailValidation()
+        {
+            var testInput = new EqualWithCustomMessageModel { Prop1 = 1, Prop2 = string.Empty };
+
+            bool isValid = Validator.TryValidateObject(testInput,
+                new ValidationContext(testInput),
+                [],
+                true);
+
+            Assert.IsFalse(isValid);
+        }
+
+        [Test]
+        public void RequiredIfComparisonAttribute_WithDefaultObjectInstance_ShouldFailValidation()
+        {
+            var testInput = new DefaultObjectInstanceModel
+            {
+                Prop1 = 1,
+                Prop2 = new DefaultObjectValue()
+            };
+
+            bool isValid = Validator.TryValidateObject(testInput,
+                new ValidationContext(testInput),
+                [],
+                true);
+
+            Assert.IsFalse(isValid);
+        }
+
+        [Test]
+        public void RequiredIfComparisonAttribute_WithUnsupportedOperatorAndNullMatchedValue_ShouldThrow()
+        {
+            var testInput = new UnsupportedOperatorWithNullMatchedValueModel { Prop1 = 1, Prop2 = null };
+
+            Assert.Throws<InvalidOperationException>(() =>
+                Validator.TryValidateObject(testInput, new ValidationContext(testInput), [], true));
+        }
+
+        [Test]
         public void RequiredIfComparisonAttribute_WithNullMatchedValueAndNotEqual_ShouldFailValidation()
         {
-            var testInput = new NullableNotEqualTestModel { Prop1 = 1, Prop2 = null };
+            var testInput = new NullableNotEqualWithNullMatchedValueModel { Prop1 = 1, Prop2 = null };
 
             bool isValid = Validator.TryValidateObject(testInput,
                 new ValidationContext(testInput),
@@ -356,7 +458,7 @@ namespace KYS.Library.Tests.ValidationsUnitTests
         [Test]
         public void RequiredIfComparisonAttribute_WithNullMatchedValueAndBothNull_ShouldPassValidation()
         {
-            var testInput = new NullableNotEqualTestModel { Prop1 = null, Prop2 = null };
+            var testInput = new NullableNotEqualWithNullMatchedValueModel { Prop1 = null, Prop2 = null };
 
             bool isValid = Validator.TryValidateObject(testInput,
                 new ValidationContext(testInput),
@@ -367,7 +469,7 @@ namespace KYS.Library.Tests.ValidationsUnitTests
         }
 
         #region Equal Models
-        private class EqualTestModel
+        private class EqualWithCustomMessageModel
         {
             public int Prop1 { get; set; }
 
@@ -378,7 +480,7 @@ namespace KYS.Library.Tests.ValidationsUnitTests
             public string? Prop2 { get; set; }
         }
 
-        private class EqualTestModel2
+        private class EqualWithDefaultMessageModel
         {
             public int Prop1 { get; set; }
 
@@ -388,7 +490,7 @@ namespace KYS.Library.Tests.ValidationsUnitTests
             public string? Prop2 { get; set; }
         }
 
-        private class NotMatchedProp1ValueTypeTestModel
+        private class MismatchedOtherPropertyTypeModel
         {
             public string Prop1 { get; set; } = null!;
 
@@ -398,7 +500,7 @@ namespace KYS.Library.Tests.ValidationsUnitTests
             public string? Prop2 { get; set; }
         }
 
-        private class EqualTestModel3
+        private class EqualWithDefaultOperatorModel
         {
             public int Prop1 { get; set; }
 
@@ -407,7 +509,7 @@ namespace KYS.Library.Tests.ValidationsUnitTests
             public string? Prop2 { get; set; }
         }
 
-        private class EqualTestModel4
+        private class EqualWithTwoArgumentConstructorModel
         {
             public int Prop1 { get; set; }
 
@@ -417,7 +519,7 @@ namespace KYS.Library.Tests.ValidationsUnitTests
             public string? Prop2 { get; set; }
         }
 
-        private class NullableEqualTestModel
+        private class NullableEqualModel
         {
             public int? Prop1 { get; set; }
 
@@ -427,7 +529,7 @@ namespace KYS.Library.Tests.ValidationsUnitTests
             public string? Prop2 { get; set; }
         }
 
-        private class NullableNotEqualTestModel
+        private class NullableNotEqualWithNullMatchedValueModel
         {
             public int? Prop1 { get; set; }
 
@@ -437,10 +539,51 @@ namespace KYS.Library.Tests.ValidationsUnitTests
             public string? Prop2 { get; set; }
         }
 
+        private class MissingOtherPropertyModel
+        {
+            [RequiredIfComparison(otherPropertyName: "MissingProperty",
+                matchedValue: null)]
+            public string? Prop2 { get; set; }
+        }
+
+        private class NullableEqualWithNullMatchedValueModel
+        {
+            public int? Prop1 { get; set; }
+
+            [RequiredIfComparison(otherPropertyName: nameof(Prop1),
+                matchedValue: null,
+                @operator: CompareOperator.CompareOperatorConstants.Equal)]
+            public string? Prop2 { get; set; }
+        }
+
+        private class NullableNotEqualWithNonNullMatchedValueModel
+        {
+            public int? Prop1 { get; set; }
+
+            [RequiredIfComparison(otherPropertyName: nameof(Prop1),
+                matchedValue: 1,
+                @operator: CompareOperator.CompareOperatorConstants.NotEqual)]
+            public string? Prop2 { get; set; }
+        }
+
+        private class DefaultObjectInstanceModel
+        {
+            public int Prop1 { get; set; }
+
+            [RequiredIfComparison(otherPropertyName: nameof(Prop1),
+                matchedValue: 1)]
+            public DefaultObjectValue? Prop2 { get; set; }
+        }
+
+        private class DefaultObjectValue
+        {
+            public override string ToString() => "Default";
+        }
+
         #endregion Equal Models
 
         #region Less Than Models
-        private class LessThanTestModel
+        private class LessThanWithCustomMessageModel
         {
             public int Prop1 { get; set; }
 
@@ -451,7 +594,7 @@ namespace KYS.Library.Tests.ValidationsUnitTests
             public string? Prop2 { get; set; }
         }
 
-        private class LessThanTestModel2
+        private class LessThanWithDefaultMessageModel
         {
             public int Prop1 { get; set; }
 
@@ -463,7 +606,7 @@ namespace KYS.Library.Tests.ValidationsUnitTests
         #endregion Less Than Models
 
         #region Less Than Or Equal Models
-        private class LessThanOrEqualTestModel
+        private class LessThanOrEqualWithCustomMessageModel
         {
             public int Prop1 { get; set; }
 
@@ -474,7 +617,7 @@ namespace KYS.Library.Tests.ValidationsUnitTests
             public string? Prop2 { get; set; }
         }
 
-        private class LessThanOrEqualTestModel2
+        private class LessThanOrEqualWithDefaultMessageModel
         {
             public int Prop1 { get; set; }
 
@@ -483,10 +626,60 @@ namespace KYS.Library.Tests.ValidationsUnitTests
                 @operator: CompareOperator.CompareOperatorConstants.LessThanOrEqual)]
             public string? Prop2 { get; set; }
         }
+
+        private class LessThanWithNullMatchedValueModel
+        {
+            public int Prop1 { get; set; } = 1;
+
+            [RequiredIfComparison(otherPropertyName: nameof(Prop1),
+                matchedValue: null,
+                @operator: CompareOperator.CompareOperatorConstants.LessThan)]
+            public string? Prop2 { get; set; }
+        }
+
+        private class LessThanOrEqualWithNullMatchedValueModel
+        {
+            public int Prop1 { get; set; } = 1;
+
+            [RequiredIfComparison(otherPropertyName: nameof(Prop1),
+                matchedValue: null,
+                @operator: CompareOperator.CompareOperatorConstants.LessThanOrEqual)]
+            public string? Prop2 { get; set; }
+        }
+
+        private class GreaterThanWithNullMatchedValueModel
+        {
+            public int Prop1 { get; set; } = 1;
+
+            [RequiredIfComparison(otherPropertyName: nameof(Prop1),
+                matchedValue: null,
+                @operator: CompareOperator.CompareOperatorConstants.GreaterThan)]
+            public string? Prop2 { get; set; }
+        }
+
+        private class GreaterThanOrEqualWithNullMatchedValueModel
+        {
+            public int Prop1 { get; set; } = 1;
+
+            [RequiredIfComparison(otherPropertyName: nameof(Prop1),
+                matchedValue: null,
+                @operator: CompareOperator.CompareOperatorConstants.GreaterThanOrEqual)]
+            public string? Prop2 { get; set; }
+        }
+
+        private class UnsupportedOperatorWithNullMatchedValueModel
+        {
+            public int Prop1 { get; set; } = 1;
+
+            [RequiredIfComparison(otherPropertyName: nameof(Prop1),
+                matchedValue: null,
+                @operator: (CompareOperator.CompareOperatorConstants)int.MaxValue)]
+            public string? Prop2 { get; set; }
+        }
         #endregion Less Than Or Equal Models
 
         #region Greater Than Models
-        private class GreaterThanTestModel
+        private class GreaterThanWithCustomMessageModel
         {
             public int Prop1 { get; set; }
 
@@ -497,7 +690,7 @@ namespace KYS.Library.Tests.ValidationsUnitTests
             public string? Prop2 { get; set; }
         }
 
-        private class GreaterThanTestModel2
+        private class GreaterThanWithDefaultMessageModel
         {
             public int Prop1 { get; set; }
 
@@ -509,7 +702,7 @@ namespace KYS.Library.Tests.ValidationsUnitTests
         #endregion Greater Than Models
 
         #region Greater Than Or Equal Models
-        private class GreaterThanOrEqualTestModel
+        private class GreaterThanOrEqualWithCustomMessageModel
         {
             public int Prop1 { get; set; }
 
@@ -520,7 +713,7 @@ namespace KYS.Library.Tests.ValidationsUnitTests
             public string? Prop2 { get; set; }
         }
 
-        private class GreaterThanOrEqualTestModel2
+        private class GreaterThanOrEqualWithDefaultMessageModel
         {
             public int Prop1 { get; set; }
 
@@ -532,7 +725,7 @@ namespace KYS.Library.Tests.ValidationsUnitTests
         #endregion Greater Than Or Equal Models
 
         #region Not Equal Models
-        private class NotEqualTestModel
+        private class NotEqualWithCustomMessageModel
         {
             public bool Prop1 { get; set; }
 
@@ -543,7 +736,7 @@ namespace KYS.Library.Tests.ValidationsUnitTests
             public string? Prop2 { get; set; }
         }
 
-        private class NotEqualTestModel2
+        private class NotEqualWithDefaultMessageModel
         {
             public bool Prop1 { get; set; }
 
@@ -553,7 +746,7 @@ namespace KYS.Library.Tests.ValidationsUnitTests
             public string? Prop2 { get; set; }
         }
 
-        private class NotEqualTestModel3
+        private class NotEqualWithDefaultMessageModelForStringComparison
         {
             public bool Prop1 { get; set; }
 
@@ -563,7 +756,7 @@ namespace KYS.Library.Tests.ValidationsUnitTests
             public string? Prop2 { get; set; }
         }
 
-        private class NotEqualTestModel4
+        private class NotEqualWithDefaultMessageModelForStringProperty
         {
             public string Prop1 { get; set; } = null!;
 

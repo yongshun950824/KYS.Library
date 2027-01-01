@@ -70,32 +70,23 @@ ExcelPackage.LicenseContext = LicenseContext.NonCommercial; // or LicenseContext
 
 ---
 
-## 🚀 Using This Library (Internal Use)
+## 🚀 Using This Library
 
-Since this library is not currently published to NuGet, it can be consumed by:
+Install the Excel package from NuGet:
 
-1. Cloning or downloading the repository
-2. Building the solution
-3. Locating the generated DLLs under:
-   - _KYS.Library.Excel/bin/Debug/net8.0/_ or
-   - _KYS.Library.Excel/bin/Release/net8.0/_
-4. Adding the DLL references to your project manually (**KYS.Library.Excel** depends on **KYS.Library**, so reference both):
+```bash
+dotnet add package KYS.Library.Excel
+```
 
-- In Visual Studio:  
-  **Project → Add Reference → Browse → Select DLLs**
-- In .NET CLI-based project:
-  ```
-  <ItemGroup>
-    <Reference Include="KYS.Library">
-      <HintPath>path/to/KYS.Library.dll</HintPath>
-    </Reference>
-    <Reference Include="KYS.Library.Excel">
-      <HintPath>path/to/KYS.Library.Excel.dll</HintPath>
-    </Reference>
-  </ItemGroup>
-  ```
+Package dependencies:
 
-5. Adding the third-party NuGet packages used by the library: `EPPlus` and `CSharpFunctionalExtensions`.
+- `KYS.Library`
+- `EPPlus`
+- `CSharpFunctionalExtensions`
+
+are restored automatically.
+
+Alternatively, use Visual Studio's **Manage NuGet Packages** UI and search for `KYS.Library.Excel`.
 
 ---
 

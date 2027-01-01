@@ -68,34 +68,23 @@ await context.SaveChangesWithAuditAsync(actionBy: userId, formatting: Formatting
 
 ---
 
-## 🚀 Using This Library (Internal Use)
+## 🚀 Using This Library
 
-Since this library is not currently published to NuGet, it can be consumed by:
+Install the package from NuGet:
 
-1. Cloning or downloading the repository
-2. Building the solution
-3. Locating the generated DLLs under:
-   - _KYS.EFCore.Library/bin/Debug/net8.0/_ or
-   - _KYS.EFCore.Library/bin/Release/net8.0/_
-4. Adding the DLL references to your project manually:
+```bash
+dotnet add package KYS.EFCore.Library
+```
 
-- In Visual Studio:  
-  **Project → Add Reference → Browse → Select DLLs**
-- In .NET CLI-based project:
-  ```
-  <ItemGroup>
-    <Reference Include="KYS.EFCore.Library">
-      <HintPath>path/to/KYS.EFCore.Library.dll</HintPath>
-    </Reference>
-    <Reference Include="KYS.Library">
-      <HintPath>path/to/KYS.Library.dll</HintPath>
-    </Reference>
-  </ItemGroup>
-  ```
+Package dependencies:
 
-> **Note:** `KYS.EFCore.Library` depends on `KYS.Library`, so both DLLs must be referenced.  
-> Manually referenced DLLs do not bring in their NuGet dependencies, so your project must also install:
-> `Microsoft.EntityFrameworkCore` (9.x), `Microsoft.EntityFrameworkCore.Relational` (9.x), `CSharpFunctionalExtensions` and `Newtonsoft.Json`, plus your database provider (e.g. `Npgsql.EntityFrameworkCore.PostgreSQL`).
+- `KYS.Library`
+
+are restored automatically.
+
+Add the EF Core database provider required by your application, for example `Npgsql.EntityFrameworkCore.PostgreSQL`, separately.
+
+Alternatively, use Visual Studio's **Manage NuGet Packages** UI and search for `KYS.EFCore.Library`.
 
 ---
 

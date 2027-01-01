@@ -142,14 +142,15 @@ namespace KYS.Library.Services
                     var result = Result.Try(
                         () => LoadResource(resourceManager, culture),
                         ex => ex
-                    );
-
-                    if (result.IsFailure && result.Error is CultureNotFoundException)
+                    )
+                    .OnFailureCompensate(error => error switch
                     {
                         // Safe to ignore CultureNotFoundException
-                        result = Result.Success<Maybe<Dictionary<string, string>>, Exception>(Maybe.None);
-                    }
-                    else if (result.IsFailure)
+                        CultureNotFoundException => Result.Success<Maybe<Dictionary<string, string>>, Exception>(Maybe.None),
+                        _ => Result.Failure<Maybe<Dictionary<string, string>>, Exception>(error)
+                    });
+
+                    if (result.IsFailure)
                     {
                         return Result.Failure<List<LanguageResources>>(result.Error.Message);
                     }
