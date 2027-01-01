@@ -93,31 +93,11 @@ It provides reusable helpers, extensions, services, and validation tools to redu
 <h3 id="kyslibraryvalidations"><strong>KYS.Library.Validations</strong></h3>
 <p>Offers a collection of validation utilities used to enforce consistent input checks and data validation rules.</p>
 <hr>
-<h2 id="-using-this-library-internal-use">🚀 Using This Library (Internal Use)</h2>
-<p>Since this library is not currently published to NuGet, it can be consumed by:</p>
-<ol>
-<li>Cloning or downloading the repository</li>
-<li>Building the solution</li>
-<li>Locating the generated DLLs under:
-<ul>
-<li><em>KYS.Library/bin/Debug/net8.0/</em> or</li>
-<li><em>KYS.Library/bin/Release/net8.0/</em></li>
-</ul>
-</li>
-<li>Adding the DLL references to your project manually:</li>
-</ol>
-<ul>
-<li>In Visual Studio:<br>
-<strong>Project → Add Reference → Browse → Select DLLs</strong></li>
-<li>In .NET CLI-based project:
-<pre><code>&lt;ItemGroup&gt;
-  &lt;Reference Include=&quot;KYS.Library&quot;&gt;
-    &lt;HintPath&gt;path/to/KYS.Library.dll&lt;/HintPath&gt;
-  &lt;/Reference&gt;
-&lt;/ItemGroup&gt;
+<h2 id="-using-this-library">🚀 Using This Library</h2>
+<p>Install the package from NuGet:</p>
+<pre><code class="lang-bash">dotnet add package KYS.Library
 </code></pre>
-</li>
-</ul>
+<p>Alternatively, use Visual Studio's <strong>Manage NuGet Packages</strong> UI and search for <code>KYS.Library</code>.</p>
 <hr>
 <h2 id="-api-reference">📘 API Reference</h2>
 <p>Detailed class, method, and property documentation is available under the <strong>API</strong> section of this site.<br>
