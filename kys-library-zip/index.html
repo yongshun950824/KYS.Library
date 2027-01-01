@@ -117,37 +117,18 @@ var extractor = new ZipExtractor { Password = &quot;secret&quot; };
 Result unzipped = extractor.Unzip(&quot;output/documents.zip&quot;, &quot;extracted&quot;);
 </code></pre>
 <hr>
-<h2 id="-using-this-library-internal-use">🚀 Using This Library (Internal Use)</h2>
-<p>Since this library is not currently published to NuGet, it can be consumed by:</p>
-<ol>
-<li>Cloning or downloading the repository</li>
-<li>Building the solution</li>
-<li>Locating the generated DLLs under:
-<ul>
-<li><em>KYS.Library.Zip/bin/Debug/net8.0/</em> or</li>
-<li><em>KYS.Library.Zip/bin/Release/net8.0/</em></li>
-</ul>
-</li>
-<li>Adding the DLL references to your project manually (<strong>KYS.Library.Zip</strong> depends on <strong>KYS.Library</strong>, so reference both):</li>
-</ol>
-<ul>
-<li>In Visual Studio:<br>
-<strong>Project → Add Reference → Browse → Select DLLs</strong></li>
-<li>In .NET CLI-based project:
-<pre><code>&lt;ItemGroup&gt;
-  &lt;Reference Include=&quot;KYS.Library&quot;&gt;
-    &lt;HintPath&gt;path/to/KYS.Library.dll&lt;/HintPath&gt;
-  &lt;/Reference&gt;
-  &lt;Reference Include=&quot;KYS.Library.Zip&quot;&gt;
-    &lt;HintPath&gt;path/to/KYS.Library.Zip.dll&lt;/HintPath&gt;
-  &lt;/Reference&gt;
-&lt;/ItemGroup&gt;
+<h2 id="-using-this-library">🚀 Using This Library</h2>
+<p>Install the ZIP package from NuGet:</p>
+<pre><code class="lang-bash">dotnet add package KYS.Library.Zip
 </code></pre>
-</li>
+<p>Package dependencies:</p>
+<ul>
+<li><code>KYS.Library</code></li>
+<li><code>SharpZipLib</code></li>
+<li><code>CSharpFunctionalExtensions</code></li>
 </ul>
-<ol start="5">
-<li>Adding the third-party NuGet packages used by the library: <code>SharpZipLib</code> and <code>CSharpFunctionalExtensions</code>.</li>
-</ol>
+<p>are restored automatically.</p>
+<p>Alternatively, use Visual Studio's <strong>Manage NuGet Packages</strong> UI and search for <code>KYS.Library.Zip</code>.</p>
 <hr>
 <h2 id="-api-reference">📘 API Reference</h2>
 <p>Detailed class, method, and property documentation is available under the <strong>API</strong> section of this site.<br>
