@@ -1,16 +1,21 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-	<ItemGroup>
-		<AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
-			<_Parameter1>KYS.Library.Tests</_Parameter1>
-		</AssemblyAttribute>
+  <PropertyGroup>
+    <PackageId>KYS.Library</PackageId>
+    <Description>Common	.NET utilities made by Yong Shun.</Description>
+  </PropertyGroup>
 
-		<PackageReference Include="CSharpFunctionalExtensions" />
-		<PackageReference Include="CsvHelper" />
-		<PackageReference Include="Microsoft.Data.SqlClient" />
-		<PackageReference Include="Microsoft.Extensions.Caching.Abstractions" />
-		<PackageReference Include="Microsoft.Extensions.Configuration" />
-		<PackageReference Include="Microsoft.Extensions.Configuration.Binder" />
-		<PackageReference Include="Newtonsoft.Json" />
-	</ItemGroup>
+  <ItemGroup>
+	<AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+		<_Parameter1>KYS.Library.Tests</_Parameter1>
+	</AssemblyAttribute>
+
+	<PackageReference Include="CSharpFunctionalExtensions" />
+	<PackageReference Include="CsvHelper" />
+	<PackageReference Include="Microsoft.Data.SqlClient" />
+	<PackageReference Include="Microsoft.Extensions.Caching.Abstractions" />
+	<PackageReference Include="Microsoft.Extensions.Configuration" />
+	<PackageReference Include="Microsoft.Extensions.Configuration.Binder" />
+	<PackageReference Include="Newtonsoft.Json" />
+  </ItemGroup>
 
 </Project>

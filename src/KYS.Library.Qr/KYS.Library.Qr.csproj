@@ -1,5 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
+  <PropertyGroup>
+    <PackageId>KYS.Library.Qr</PackageId>
+    <Description>Common QR utilities made by Yong Shun.</Description>
+  </PropertyGroup>
+    
   <ItemGroup>
   	<AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
 			<_Parameter1>KYS.Library.Qr.Tests</_Parameter1>
