@@ -1,4 +1,4 @@
-name: CI - Build KYS.EFCore Library
+name: CI - Build KYS.EFCore.Library
 permissions:
   contents: read
   pull-requests: read
