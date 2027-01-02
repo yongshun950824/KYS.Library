@@ -1,34 +1,34 @@
 # KYS.Library
 
-Set of helpers, extension methods, services and validations (attributes) to help the developers not to reinvent the wheel.
+A collection of reusable libraries providing common helpers, extension methods, services and application building blocks to simplify daily development tasks.
 
 ---
 
 ## Projects
 
-| Project                      | Build                                          |  Documentation   |            Quality Gate            |        Coverage         |
-| :--------------------------- | :--------------------------------------------- | :--------------: | :--------------------------------: | :---------------------: |
-| [KYS.Library][1]             | [![CI - Build KYS.Library][2]][3]              |  [View Docs][7]  |   [![Quality Gate Status][4]][5]   |   [![Coverage][6]][5]   |
-| [KYS.Library.Excel][61]      | [![CI - Build KYS.Library.Excel][62]][63]      | [View Docs][67]  |  [![Quality Gate Status][64]][65]  |  [![Coverage][66]][65]  |
-| [KYS.Library.Pdf][81]        | [![CI - Build KYS.Library.Pdf][82]][83]        | [View Docs][87]  |  [![Quality Gate Status][84]][85]  |  [![Coverage][86]][85]  |
-| [KYS.Library.Qr][101]        | [![CI - Build KYS.Library.Qr][102]][103]       | [View Docs][107] | [![Quality Gate Status][104]][105] | [![Coverage][106]][105] |
-| [KYS.Library.Zip][121]       | [![CI - Build KYS.Library.Zip][122]][123]      | [View Docs][127] | [![Quality Gate Status][124]][125] | [![Coverage][126]][125] |
-| [KYS.AspNetCore.Library][21] | [![CI - Build KYS.AspNetCore Library][22]][23] | [View Docs][27]  |  [![Quality Gate Status][24]][25]  |  [![Coverage][26]][25]  |
-| [KYS.EFCore.Library][41]     | [![CI - Build KYS.EFCore Library][42]][43]     | [View Docs][47]  |  [![Quality Gate Status][44]][45]  |  [![Coverage][46]][45]  |
+| Project                      | Build                                          |        NuGet         |  Documentation   |            Quality Gate            | Coverage                |
+| :--------------------------- | :--------------------------------------------- | :------------------: | :--------------: | :--------------------------------: | ----------------------- |
+| [KYS.Library][1]             | [![CI - Build KYS.Library][2]][3]              |  [![NuGet][15]][16]  |  [View Docs][7]  |   [![Quality Gate Status][4]][5]   | [![Coverage][6]][5]     |
+| [KYS.Library.Excel][61]      | [![CI - Build KYS.Library.Excel][62]][63]      |  [![NuGet][75]][76]  | [View Docs][67]  |  [![Quality Gate Status][64]][65]  | [![Coverage][66]][65]   |
+| [KYS.Library.Pdf][81]        | [![CI - Build KYS.Library.Pdf][82]][83]        |  [![NuGet][95]][96]  | [View Docs][87]  |  [![Quality Gate Status][84]][85]  | [![Coverage][86]][85]   |
+| [KYS.Library.Qr][101]        | [![CI - Build KYS.Library.Qr][102]][103]       | [![NuGet][115]][116] | [View Docs][107] | [![Quality Gate Status][104]][105] | [![Coverage][106]][105] |
+| [KYS.Library.Zip][121]       | [![CI - Build KYS.Library.Zip][122]][123]      | [![NuGet][135]][136] | [View Docs][127] | [![Quality Gate Status][124]][125] | [![Coverage][126]][125] |
+| [KYS.AspNetCore.Library][21] | [![CI - Build KYS.AspNetCore.Library][22]][23] |  [![NuGet][35]][36]  | [View Docs][27]  |  [![Quality Gate Status][24]][25]  | [![Coverage][26]][25]   |
+| [KYS.EFCore.Library][41]     | [![CI - Build KYS.EFCore.Library][42]][43]     |  [![NuGet][55]][56]  | [View Docs][47]  |  [![Quality Gate Status][44]][45]  | [![Coverage][46]][45]   |
 
 ---
 
 ## 🧰 What's Inside
 
-| Project                    | Highlights                                                                                                                                                                               |
-| :------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **KYS.Library**            | DataTable/file/stream/JSON/XML/SQL/URI helpers, translation services, validation attributes, and extension methods                                                                       |
-| **KYS.Library.Excel**      | DataSet/DataTable to Excel export (`ExcelHelper`, `ExcelDataTableHelper`), column formatting, row styles, and multi-sheet support with EPPlus                                            |
-| **KYS.Library.Pdf**        | HTML-to-PDF conversion, PDF password lock/unlock support, and DataTable-to-PDF rendering with styling via iText                                                                          |
-| **KYS.Library.Qr**         | QR code generation from text/value input, optional logo embedding, and image/data URI output via ZXing + SkiaSharp                                                                       |
-| **KYS.Library.Zip**        | ZIP archive creation/extraction, optional password protection, and file-item packaging through `ZipCreator` and `ZipExtractor`                                                           |
-| **KYS.AspNetCore.Library** | API response model, security headers middlewares (API / Web), `HttpContext` extensions, view result helper, JSON-to-HTML tag helper                                                      |
-| **KYS.EFCore.Library**     | DDD building blocks (`Entity`, `ValueObject`, `Enumeration`, `IAggregateRoot`), Repository / Unit of Work abstractions, Specification pattern, audit logging, enum description converter |
+| Project                          | Highlights                                                                                                                                                                               |
+| :------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [**KYS.Library**][16]            | DataTable/file/stream/JSON/XML/SQL/URI helpers, translation services, validation attributes, and extension methods                                                                       |
+| [**KYS.Library.Excel**][76]      | DataSet/DataTable to Excel export (`ExcelHelper`, `ExcelDataTableHelper`), column formatting, row styles, and multi-sheet support with EPPlus                                            |
+| [**KYS.Library.Pdf**][96]        | HTML-to-PDF conversion, PDF password lock/unlock support, and DataTable-to-PDF rendering with styling via iText                                                                          |
+| [**KYS.Library.Qr**][116]        | QR code generation from text/value input, optional logo embedding, and image/data URI output via ZXing + SkiaSharp                                                                       |
+| [**KYS.Library.Zip**][136]       | ZIP archive creation/extraction, optional password protection, and file-item packaging through `ZipCreator` and `ZipExtractor`                                                           |
+| [**KYS.AspNetCore.Library**][36] | API response model, security headers middlewares (API / Web), `HttpContext` extensions, view result helper, JSON-to-HTML tag helper                                                      |
+| [**KYS.EFCore.Library**][56]     | DDD building blocks (`Entity`, `ValueObject`, `Enumeration`, `IAggregateRoot`), Repository / Unit of Work abstractions, Specification pattern, audit logging, enum description converter |
 
 ---
 
@@ -55,7 +55,6 @@ if (result.IsFailure)
 ### 📋 Prerequisites
 
 - **SDK:** .NET SDK 10.0.200 or newer (projects target .NET 10.0)
-- **IDE:** Visual Studio 2022 17.12 or newer, or VS Code
 
 Install the desired package from NuGet:
 
@@ -72,7 +71,19 @@ dotnet add package KYS.Library.Qr
 dotnet add package KYS.Library.Zip
 ```
 
-Alternatively, use Visual Studio's **Manage NuGet Packages** UI and search for the package name.
+ASP.NET Core integration:
+
+```bash
+dotnet add package KYS.AspNetCore.Library
+```
+
+EF Core integration:
+
+```bash
+dotnet add package KYS.EFCore.Library
+```
+
+Alternatively, install packages using Visual Studio's **Manage NuGet Packages** UI.
 
 ---
 
@@ -99,7 +110,7 @@ if (excel.IsSuccess)
     File.WriteAllBytes("report.xlsx", excel.Value);
 ```
 
-Detailed examples for helpers, extensions, and etc are available in the [Documentation](#projects).
+For more usage examples and detailed API documentation, please refer to the documentation links in the [Projects](#projects) section above.
 
 ---
 
@@ -270,6 +281,11 @@ See [Releases](https://github.com/yongshun950824/KYS.Library/releases) for versi
 
 ---
 
+## Feedback & Contributions
+
+Feedback, bug reports, and suggestions are welcome.
+Please open an issue through the [GitHub Issues](../../issues) page.
+
 [1]: https://github.com/yongshun950824/KYS.Library/tree/master/src/KYS.Library
 [2]: https://github.com/yongshun950824/KYS.Library/actions/workflows/KYS.Library-build.yml/badge.svg
 [3]: https://github.com/yongshun950824/KYS.Library/actions/workflows/KYS.Library-build.yml
@@ -284,6 +300,8 @@ See [Releases](https://github.com/yongshun950824/KYS.Library/releases) for versi
 [12]: https://sonarcloud.io/api/project_badges/measure?project=yongshun950824_kys-library&metric=duplicated_lines_density
 [13]: https://sonarcloud.io/api/project_badges/measure?project=yongshun950824_kys-library&metric=code_smells
 [14]: https://sonarcloud.io/api/project_badges/measure?project=yongshun950824_kys-library&metric=sqale_rating
+[15]: https://img.shields.io/nuget/v/KYS.Library.svg
+[16]: https://www.nuget.org/packages/KYS.Library/
 [21]: https://github.com/yongshun950824/KYS.Library/tree/master/src/KYS.AspNetCore.Library
 [22]: https://github.com/yongshun950824/KYS.Library/actions/workflows/KYS.AspNetCore.Library-build.yml/badge.svg
 [23]: https://github.com/yongshun950824/KYS.Library/actions/workflows/KYS.AspNetCore.Library-build.yml
@@ -298,6 +316,8 @@ See [Releases](https://github.com/yongshun950824/KYS.Library/releases) for versi
 [32]: https://sonarcloud.io/api/project_badges/measure?project=yongshun950824_kys-aspnetcore-library&metric=duplicated_lines_density
 [33]: https://sonarcloud.io/api/project_badges/measure?project=yongshun950824_kys-aspnetcore-library&metric=code_smells
 [34]: https://sonarcloud.io/api/project_badges/measure?project=yongshun950824_kys-aspnetcore-library&metric=sqale_rating
+[35]: https://img.shields.io/nuget/v/KYS.AspNetCore.Library.svg
+[36]: https://www.nuget.org/packages/KYS.AspNetCore.Library/
 [41]: https://github.com/yongshun950824/KYS.Library/tree/master/src/KYS.EFCore.Library
 [42]: https://github.com/yongshun950824/KYS.Library/actions/workflows/KYS.EFCore.Library-build.yml/badge.svg
 [43]: https://github.com/yongshun950824/KYS.Library/actions/workflows/KYS.EFCore.Library-build.yml
@@ -312,6 +332,8 @@ See [Releases](https://github.com/yongshun950824/KYS.Library/releases) for versi
 [52]: https://sonarcloud.io/api/project_badges/measure?project=yongshun950824_kys-efcore-library&metric=duplicated_lines_density
 [53]: https://sonarcloud.io/api/project_badges/measure?project=yongshun950824_kys-efcore-library&metric=code_smells
 [54]: https://sonarcloud.io/api/project_badges/measure?project=yongshun950824_kys-efcore-library&metric=sqale_rating
+[55]: https://img.shields.io/nuget/v/KYS.EFCore.Library.svg
+[56]: https://www.nuget.org/packages/KYS.EFCore.Library/
 [61]: https://github.com/yongshun950824/KYS.Library/tree/master/src/KYS.Library.Excel
 [62]: https://github.com/yongshun950824/KYS.Library/actions/workflows/KYS.Library.Excel-build.yml/badge.svg
 [63]: https://github.com/yongshun950824/KYS.Library/actions/workflows/KYS.Library.Excel-build.yml
@@ -326,6 +348,8 @@ See [Releases](https://github.com/yongshun950824/KYS.Library/releases) for versi
 [72]: https://sonarcloud.io/api/project_badges/measure?project=yongshun950824_kys-library-excel&metric=duplicated_lines_density
 [73]: https://sonarcloud.io/api/project_badges/measure?project=yongshun950824_kys-library-excel&metric=code_smells
 [74]: https://sonarcloud.io/api/project_badges/measure?project=yongshun950824_kys-library-excel&metric=sqale_rating
+[75]: https://img.shields.io/nuget/v/KYS.Library.Excel.svg
+[76]: https://www.nuget.org/packages/KYS.Library.Excel/
 [81]: https://github.com/yongshun950824/KYS.Library/tree/master/src/KYS.Library.Pdf
 [82]: https://github.com/yongshun950824/KYS.Library/actions/workflows/KYS.Library.Pdf-build.yml/badge.svg
 [83]: https://github.com/yongshun950824/KYS.Library/actions/workflows/KYS.Library.Pdf-build.yml
@@ -340,6 +364,8 @@ See [Releases](https://github.com/yongshun950824/KYS.Library/releases) for versi
 [92]: https://sonarcloud.io/api/project_badges/measure?project=yongshun950824_kys-library-pdf&metric=duplicated_lines_density
 [93]: https://sonarcloud.io/api/project_badges/measure?project=yongshun950824_kys-library-pdf&metric=code_smells
 [94]: https://sonarcloud.io/api/project_badges/measure?project=yongshun950824_kys-library-pdf&metric=sqale_rating
+[95]: https://img.shields.io/nuget/v/KYS.Library.Pdf.svg
+[96]: https://www.nuget.org/packages/KYS.Library.Pdf/
 [101]: https://github.com/yongshun950824/KYS.Library/tree/master/src/KYS.Library.Qr
 [102]: https://github.com/yongshun950824/KYS.Library/actions/workflows/KYS.Library.Qr-build.yml/badge.svg
 [103]: https://github.com/yongshun950824/KYS.Library/actions/workflows/KYS.Library.Qr-build.yml
@@ -354,6 +380,8 @@ See [Releases](https://github.com/yongshun950824/KYS.Library/releases) for versi
 [112]: https://sonarcloud.io/api/project_badges/measure?project=yongshun950824_kys-library-qr&metric=duplicated_lines_density
 [113]: https://sonarcloud.io/api/project_badges/measure?project=yongshun950824_kys-library-qr&metric=code_smells
 [114]: https://sonarcloud.io/api/project_badges/measure?project=yongshun950824_kys-library-qr&metric=sqale_rating
+[115]: https://img.shields.io/nuget/v/KYS.Library.Qr.svg
+[116]: https://www.nuget.org/packages/KYS.Library.Qr/
 [121]: https://github.com/yongshun950824/KYS.Library/tree/master/src/KYS.Library.Zip
 [122]: https://github.com/yongshun950824/KYS.Library/actions/workflows/KYS.Library.Zip-build.yml/badge.svg
 [123]: https://github.com/yongshun950824/KYS.Library/actions/workflows/KYS.Library.Zip-build.yml
@@ -368,3 +396,5 @@ See [Releases](https://github.com/yongshun950824/KYS.Library/releases) for versi
 [132]: https://sonarcloud.io/api/project_badges/measure?project=yongshun950824_kys-library-zip&metric=duplicated_lines_density
 [133]: https://sonarcloud.io/api/project_badges/measure?project=yongshun950824_kys-library-zip&metric=code_smells
 [134]: https://sonarcloud.io/api/project_badges/measure?project=yongshun950824_kys-library-zip&metric=sqale_rating
+[135]: https://img.shields.io/nuget/v/KYS.Library.Zip.svg
+[136]: https://www.nuget.org/packages/KYS.Library.Zip/
